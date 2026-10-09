@@ -1,0 +1,1075 @@
+name,url,stars,license,freshness,note
+1rgs/jsonformer,https://github.com/1rgs/jsonformer,3k,MIT,stale,JSON-constrained decoding; early structured-output reference
+2FastLabs/agent-squad,https://github.com/2FastLabs/agent-squad,3k,Apache-2.0,active,multi-agent orchestrator; supervisor-routing patterns for Elsyia
+2noise/ChatTTS,https://github.com/2noise/ChatTTS,36000,CC-BY-NC-4.0,active,conversational TTS; dialogue-style prosody reference
+567-labs/instructor,https://github.com/567-labs/instructor,10k,MIT,active,structured LLM outputs via Pydantic; validation patterns for Elsyia's JSON-mode responses
+78/xiaozhi-esp32,https://github.com/78/xiaozhi-esp32,15000,Apache-2.0,active,ESP32 AI voice chatbot; websocket voice protocol reference
+aaif-goose/goose,https://github.com/aaif-goose/goose,8k,Apache-2.0,active,local-first AI agent; on-machine agent patterns close to Elsyia's design
+abetlen/llama-cpp-python,https://github.com/abetlen/llama-cpp-python,8k,MIT,active,Python bindings for llama.cpp; reference for embedding local inference in Elsyia's backend
+ably/ably-python,https://github.com/ably/ably-pubsub-python,100,Apache-2.0,active,Ably Python: realtime messaging alternative for Elsyia
+abseil/abseil-py,https://github.com/abseil/abseil-py,1k,Apache-2.0,active,absl-py: flags/logging/testing utilities used across Google Python
+actions/checkout,https://github.com/actions/checkout,6k,MIT,active,GitHub checkout action: CI checkout patterns in Elsyia's release workflow
+actions/setup-python,https://github.com/actions/setup-python,3k,MIT,active,setup-python: Python provisioning for Elsyia's CI test jobs
+actions/upload-artifact,https://github.com/actions/upload-artifact,2k,MIT,active,upload-artifact: artifact flow carrying Elsyia installers between CI jobs
+activepieces/activepieces,https://github.com/activepieces/activepieces,15k,MIT,active,open automation pieces; integration patterns for Elsyia's Gmail/Calendar plugins
+adobe/react-spectrum,https://github.com/adobe/react-spectrum,10000,Apache-2.0,active,Adobe component system; react-aria accessibility patterns
+ag2ai/ag2,https://github.com/ag2ai/ag2,5k,MIT,active,AutoGen successor; maintained multi-agent patterns for Elsyia's plugin agents
+agenta-ai/agenta,https://github.com/agenta-ai/agenta,8k,Apache-2.0,active,LLM app playground; prompt-iteration patterns for Elsyia
+AgentOps-AI/agentops,https://github.com/AgentOps-AI/agentops,3k,Apache-2.0,active,agent observability; session-replay patterns for Elsyia's agents
+agno-agi/agno,https://github.com/agno-agi/agno,30k,MPL-2.0,active,high-performance agent framework; memory/tool patterns for Elsyia's agents
+agracio/edge-js,https://github.com/agracio/edge-js,1000,MIT,active,Run .NET and C# in-process from Node; bridge to Windows Runtime APIs for Elsyia
+agronholm/apscheduler,https://github.com/agronholm/apscheduler,3k,MIT,active,APScheduler: in-process scheduling reference for Elsyia timers and reminders without a broker
+ahmetoner/whisper-asr-webservice,https://github.com/ahmetoner/whisper-asr-webservice,3500,MIT,active,REST and websocket ASR service; deployment and concurrency reference
+ai/audio-recorder-polyfill,https://github.com/ai/audio-recorder-polyfill,800,MIT,active,MediaRecorder polyfill; WAV and PCM capture patterns for STT input
+aidenybai/react-scan,https://github.com/aidenybai/react-scan,24000,MIT,active,Visual re-render highlighter; instant overlay performance triage
+Aider-AI/aider,https://github.com/Aider-AI/aider,35k,Apache-2.0,active,AI pair programming CLI; repo-map and edit-loop patterns for agent tool use
+aio-libs/aiohttp,https://github.com/aio-libs/aiohttp,15k,Apache-2.0,active,aiohttp: async HTTP client/server patterns and streaming-response debugging for Elsyia SSE
+airbnb/visx,https://github.com/airbnb/visx,19000,MIT,active,React plus D3 visualization; custom chart patterns
+albertlauncher/albert,https://github.com/albertlauncher/albert,3000,GPL-3.0,active,Desktop launcher; plugin-based overlay architecture
+alemangui/pizzicato,https://github.com/alemangui/pizzicato,3000,MIT,stale,Archived Web Audio effects library; legacy effects reference
+alex8088/electron-vite,https://github.com/alex8088/electron-vite,9000,MIT,active,"electron-vite: Vite-powered Electron scaffolding with fast HMR; reference for main, preload and renderer debugging in Elsyia"
+alexkay/spek,https://github.com/alexkay/spek,2500,GPL-3.0,active,spectrum analyzer; quick audio file inspection
+alextorresdev/custom-electron-titlebar,https://github.com/alextorresdev/custom-electron-titlebar,1500,MIT,active,Frameless custom titlebar; reference for Elsyia's custom overlay chrome
+alibaba/hooks,https://github.com/alibaba/hooks,18000,MIT,active,ahooks library; additional React hook patterns
+allenai/OLMo,https://github.com/allenai/OLMo,3k,Apache-2.0,active,fully open LLM; transparency reference for debugging Elsyia model behavior
+allenai/open-instruct,https://github.com/allenai/open-instruct,4k,Apache-2.0,active,instruction-tuning toolkit; reference for Elsyia's instruction-following behavior
+alphacep/vosk-api,https://github.com/alphacep/vosk-api,9000,Apache-2.0,active,offline Kaldi-based STT; lightweight alternative for command phrases
+amsehili/auditok,https://github.com/amsehili/auditok,800,MIT,active,audio activity detection and segmentation; debug silence-trimming bugs
+andypotato/fingerpose,https://github.com/andypotato/fingerpose,2000,MIT,active,Finger-gesture descriptions; gesture-classification patterns for Elsyia's hand controls
+angular/angular,https://github.com/angular/angular,96000,MIT,active,Full framework; DI and RxJS patterns
+anomalyco/opencode,https://github.com/anomalyco/opencode,212k,MIT,active,OpenCode terminal coding agent (moved from sst org); provider-agnostic agent tool-loop patterns for Elsyia
+ant-design/ant-design,https://github.com/ant-design/ant-design,95000,MIT,active,Enterprise components; complex form and table patterns
+antfu-collective/vite-plugin-inspect,https://github.com/antfu-collective/vite-plugin-inspect,5000,MIT,active,Module-graph inspector; debugging Elsyia's Vite bundle issues
+anthropics/anthropic-sdk-python,https://github.com/anthropics/anthropic-sdk-python,3k,MIT,active,official Anthropic SDK; streaming/tool-use client patterns
+anthropics/anthropic-sdk-typescript,https://github.com/anthropics/anthropic-sdk-typescript,1k,MIT,active,official Anthropic TS SDK; client patterns for Elsyia's Electron-side provider calls
+apache/airflow,https://github.com/apache/airflow,39k,Apache-2.0,active,Airflow: DAG scheduling reference for complex Elsyia automation routines
+casbin/pycasbin,https://github.com/apache/casbin-pycasbin,2k,Apache-2.0,active,pycasbin: authorization-policy patterns if Elsyia plugins need permission scoping
+apache/echarts,https://github.com/apache/echarts,62000,Apache-2.0,active,Rich charting; analytics dashboard patterns
+apache/kafka,https://github.com/apache/kafka,29k,Apache-2.0,active,Kafka: stream-processing reference for high-volume Elsyia event flows
+apiflask/apiflask,https://github.com/apiflask/apiflask,3k,MIT,active,APIFlask: OpenAPI-first patterns for documenting Elsyia's backend contract
+appsmithorg/appsmith,https://github.com/appsmithorg/appsmith,37k,Apache-2.0,active,Appsmith: admin-panel builder for Elsyia's debug console
+ar-js-org/ar.js,https://github.com/ar-js-org/ar.js,18000,MIT,active,WebAR; camera-pose overlay rendering patterns
+Ardour/ardour,https://github.com/Ardour/ardour,3000,GPL-2.0,active,open-source DAW; multitrack audio debugging
+argmaxinc/whisperkit,https://github.com/argmaxinc/argmax-oss-swift,2500,MIT,active,on-device Apple whisper; edge-inference latency reference
+ariakit/ariakit,https://github.com/ariakit/ariakit,8000,MIT,active,Accessible component toolkit; composite widget patterns
+Arize-ai/phoenix,https://github.com/Arize-ai/phoenix,8k,Apache-2.0,active,LLM tracing/evals; span-level debugging for Elsyia's RAG pipeline
+AssemblyAI/assemblyai-python-sdk,https://github.com/AssemblyAI/assemblyai-python-sdk,400,MIT,active,STT SDK; realtime transcript patterns
+assistant-ui/assistant-ui,https://github.com/assistant-ui/assistant-ui,8k,MIT,active,React chat components; production chat-UI patterns for Elsyia's overlay
+asterisk/asterisk,https://github.com/asterisk/asterisk,5000,GPL-2.0,active,open-source PBX; telephony voice pipeline
+asteroid-team/asteroid,https://github.com/asteroid-team/asteroid,3500,MIT,active,speech separation toolkit; multi-speaker separation recipes
+astral-sh/ruff,https://github.com/astral-sh/ruff,40k,MIT,active,Ruff: lint/format rules keeping Elsyia backend code consistent and catching bugs pre-commit
+astral-sh/uv,https://github.com/astral-sh/uv,58k,MIT,active,uv: fast resolver used by Elsyia; lockfile and override patterns that fixed the cryptography incident
+aubio/aubio,https://github.com/aubio/aubio,1500,GPL-3.0,active,pitch and onset detection; lightweight C audio analysis
+audacity/audacity,https://github.com/audacity/audacity,12000,GPL-2.0,active,audio editor; inspect captured mic audio visually
+audeering/opensmile,https://github.com/audeering/opensmile,1500,MIT,active,paralinguistic features; emotion and voice-quality analysis
+AudioKit/AudioKit,https://github.com/AudioKit/AudioKit,13000,MIT,active,iOS audio framework; mobile audio pipeline patterns
+auduno/clmtrackr,https://github.com/auduno/clmtrackr,5000,MIT,stale,Archived facial landmark tracking; legacy landmark reference
+aurelio-labs/semantic-router,https://github.com/aurelio-labs/semantic-router,2k,Apache-2.0,active,semantic intent routing; reference for Elsyia's intent/plugin dispatch
+auth0/auth0-python,https://github.com/auth0/auth0-python,500,MIT,active,Auth0 Python SDK: hosted-auth patterns as a contrast to Elsyia's local OAuth
+authlib/authlib,https://github.com/authlib/authlib,5k,BSD-3,active,Authlib: full OAuth2/OIDC client patterns as a robust alternative for Elsyia auth
+AutoGPTQ/AutoGPTQ,https://github.com/AutoGPTQ/AutoGPTQ,9k,MIT,active,GPTQ quantization toolkit; reference for Elsyia's quantized-model quality issues
+autohotkey/autohotkey,https://github.com/autohotkey/autohotkey,8000,GPL-2.0,active,Windows automation scripting; global hotkey patterns on Windows
+automattic/simplenote-electron,https://github.com/automattic/simplenote-electron,2000,GPL-2.0,active,Small React plus Electron app; sync and conflict-handling patterns
+avwo/whistle,https://github.com/avwo/whistle,10000,MIT,active,Proxy debugger; inspect traffic between Elsyia's frontend and backend
+aws/amazon-chime-sdk-js,https://github.com/aws/amazon-chime-sdk-js,800,Apache-2.0,active,Production WebRTC UI components; meeting device patterns
+axolotl-ai-cloud/axolotl,https://github.com/axolotl-ai-cloud/axolotl,10k,Apache-2.0,active,LLM fine-tuning framework; reference for training Elsyia-specific model behavior
+Azure-Samples/cognitive-services-speech-sdk,https://github.com/Azure-Samples/cognitive-services-speech-sdk,800,MIT,active,Azure speech SDK samples; cloud STT and TTS integration patterns
+baresip/baresip,https://github.com/baresip/baresip,1500,BSD-3-Clause,active,modular SIP client; lightweight voice client
+bastibe/python-soundfile,https://github.com/bastibe/python-soundfile,1500,BSD-3-Clause,active,libsndfile bindings; reliable wav read and write
+bbc/peaks.js,https://github.com/bbc/peaks.js,2000,LGPL-3.0,active,BBC waveform UI; audio overview components
+bbc/waveform-data.js,https://github.com/bbc/waveform-data.js,800,Apache-2.0,active,Waveform data pipeline from the BBC; audio visualization data patterns
+bcoe/c8,https://github.com/bcoe/c8,2000,ISC,active,V8 coverage; coverage for Elsyia's frontend tests
+beekeeper-studio/beekeeper-studio,https://github.com/beekeeper-studio/beekeeper-studio,22000,GPL-3.0,active,Electron SQL client; native-module and driver debugging reference
+beetbox/audioread,https://github.com/beetbox/audioread,800,MIT,active,backend-agnostic decoding; robust audio file loading
+beeware/briefcase,https://github.com/beeware/briefcase,5k,BSD-3,active,Briefcase: app-packaging patterns and Windows installer integration ideas for Elsyia
+benfred/py-spy,https://github.com/benfred/py-spy,12k,MIT,active,py-spy: sample stuck Python processes; diagnose Elsyia backend hangs in production
+benjaminp/six,https://github.com/benjaminp/six,2k,MIT,active,six: py2/3 compat history; irrelevant mostly but common in tracebacks Elsyia inherits
+bentoml/BentoML,https://github.com/bentoml/BentoML,8k,Apache-2.0,active,model serving framework; production serving patterns behind Elsyia
+BerriAI/litellm,https://github.com/BerriAI/litellm,25k,MIT,active,unified LLM gateway; THE reference for Elsyia's Ollama/OpenRouter/Gemini fallback routing
+bigscience-workshop/promptsource,https://github.com/bigscience-workshop/promptsource,1k,Apache-2.0,stale,prompt template toolkit; templating research reference
+bionic-gpt/bionic-gpt,https://github.com/bionic-gpt/bionic-gpt,8k,AGPL-3.0,active,on-premise RAG chat; private-deployment patterns for Elsyia
+bitsandbytes-foundation/bitsandbytes,https://github.com/bitsandbytes-foundation/bitsandbytes,8k,MIT,active,8-bit optimizers/quant; reference for memory-efficient local inference in Elsyia
+bitwarden/clients,https://github.com/bitwarden/clients,17000,GPL-3.0,active,"Security-reviewed Electron desktop; tray, biometrics and auto-lock patterns"
+BlinkDL/RWKV-LM,https://github.com/BlinkDL/RWKV-LM,10k,Apache-2.0,active,RNN-based LLM architecture; alternative local-model reference for Elsyia
+bloomberg/memray,https://github.com/bloomberg/memray,13k,Apache-2.0,active,memray: memory profiling; find leaks in Elsyia's long-running backend
+bmcfee/resampy,https://github.com/bmcfee/resampy,800,ISC,active,high-quality resampling; fix sample-rate mismatch bugs
+bokeh/bokeh,https://github.com/bokeh/bokeh,20k,BSD-3,active,Bokeh: browser-based plots for Elsyia diagnostics
+bolna-ai/bolna,https://github.com/bolna-ai/bolna,1500,MIT,active,voice-AI agents; telephony-grade latency patterns
+bootphon/phonemizer,https://github.com/bootphon/phonemizer,1000,GPL-3.0,active,G2P wrapper; phonemization debugging for TTS frontends
+botpress/botpress,https://github.com/botpress/botpress,15k,Apache-2.0,active,conversational AI platform; bot-builder patterns for Elsyia's skills
+bottlepy/bottle,https://github.com/bottlepy/bottle,9k,MIT,active,Bottle: single-file framework; minimal-API inspiration for tiny Elsyia sidecar services
+braintrustdata/braintrust-sdk-javascript,https://github.com/braintrustdata/braintrust-sdk-javascript,500,Apache-2.0,active,eval SDK; programmatic eval patterns for Elsyia
+brave/brave-browser,https://github.com/brave/brave-browser,19000,MPL-2.0,active,Chromium fork; browser-internals reference for Electron's Chromium
+brentvollebregt/auto-py-to-exe,https://github.com/brentvollebregt/auto-py-to-exe,8k,MIT,active,auto-py-to-exe: GUI for iterating PyInstaller options when debugging Elsyia backend freezes
+browser-use/browser-use,https://github.com/browser-use/browser-use,70k,MIT,active,browser-controlling agents; tool-use loop patterns for Elsyia's plugins
+bshall/knn-vc,https://github.com/bshall/knn-vc,1500,MIT,active,training-free voice conversion; quick voice timbre experiments
+budibase/budibase,https://github.com/budibase/budibase,24k,GPL-3.0,active,Budibase: internal apps; another debug-console option for Elsyia
+burnash/gspread,https://github.com/burnash/gspread,7k,MIT,active,gspread: simpler Sheets client; alternative for Elsyia sheet integrations
+bvaughn/react-window,https://github.com/bvaughn/react-window,27000,MIT,active,List virtualization; long conversation-history rendering
+calcom/cal.com,https://github.com/calcom/cal.diy,38k,AGPL-3.0,active,Cal.com: scheduling-app architecture; reference for Elsyia's calendar plugin UX
+callstack/linaria,https://github.com/callstack/linaria,12000,MIT,stale,Archived zero-runtime CSS-in-JS; legacy reference
+camel-ai/camel,https://github.com/camel-ai/camel,12k,Apache-2.0,active,role-playing multi-agent; communicative-agent patterns for Elsyia
+capricorn86/happy-dom,https://github.com/capricorn86/happy-dom,6000,MIT,active,Lightweight DOM; fast unit tests for Elsyia utilities
+cartesia-ai/cartesia-python,https://github.com/cartesia-ai/cartesia-python,300,MIT,active,Cartesia TTS SDK; low-latency streaming TTS API patterns
+casper-hansen/AutoAWQ,https://github.com/casper-hansen/AutoAWQ,2.5k,MIT,active,AWQ quantization; reference for Elsyia's AWQ model loading quirks
+castorini/honk,https://github.com/castorini/honk,1000,Apache-2.0,active,PyTorch keyword spotting; CNN KWS baseline
+castorini/howl,https://github.com/castorini/howl,800,Apache-2.0,active,wake-word toolkit; dataset and training utilities
+catdad/canvas-confetti,https://github.com/catdad/canvas-confetti,9000,ISC,active,Confetti micro-interactions; celebration effects
+cawa-93/vite-electron-builder,https://github.com/cawa-93/vite-electron-builder,1500,MIT,unknown,Vite plus Electron builder template; alternative scaffolding reference for Elsyia
+ccampbell/mousetrap,https://github.com/ccampbell/mousetrap,11000,Apache-2.0,active,Keyboard shortcut library; key-binding patterns
+celery/celery,https://github.com/celery/celery,24k,BSD-3,active,Celery: background-task patterns for long Elsyia jobs like audio transcription queues
+centrifugal/centrifugo,https://github.com/centrifugal/centrifugo,10k,MIT,active,Centrifugo: self-hosted realtime server; websocket fan-out for Elsyia clients
+cerebroapp/cerebro,https://github.com/cerebroapp/cerebro,9000,MIT,active,Spotlight-style launcher overlay; show and hide global-shortcut UX for Elsyia
+certifi/python-certifi,https://github.com/certifi/python-certifi,1k,MPL-2.0,active,certifi: CA bundle; fixes for SSL verification failures in frozen Elsyia builds
+chaijs/chai,https://github.com/chaijs/chai,8000,MIT,active,Assertion library; BDD assertion patterns
+Chainlit/chainlit,https://github.com/Chainlit/chainlit,8k,Apache-2.0,active,conversational AI UI framework; streaming chat-widget patterns for Elsyia's overlay
+chakra-ui/chakra-ui,https://github.com/chakra-ui/chakra-ui,39000,MIT,active,Composable components; theming and hook patterns
+chakra-ui/panda,https://github.com/chakra-ui/panda,5000,MIT,active,Build-time CSS engine; styling performance patterns
+chakra-ui/zag,https://github.com/chakra-ui/zag,4000,MIT,active,Headless UI state machines; robust component-state patterns
+chartjs/chart.js,https://github.com/chartjs/chart.js,67000,MIT,active,Charts; usage-stats visualization for Elsyia's dashboard
+chatboxai/chatbox,https://github.com/chatboxai/chatbox,35k,GPL-3.0,active,desktop LLM client; Electron-adjacent chat patterns for Elsyia
+ChatGPTNextWeb/NextChat,https://github.com/ChatGPTNextWeb/NextChat,85k,MIT,active,lightweight ChatGPT web UI; minimal streaming-chat reference for Elsyia
+chatwoot/chatwoot,https://github.com/chatwoot/chatwoot,26k,MIT,active,Chatwoot: chat-widget architecture; conversation-UI patterns for Elsyia's overlay
+chidiwilliams/buzz,https://github.com/chidiwilliams/buzz,6000,MIT,active,desktop transcription app; UX reference for offline STT in a desktop shell
+chris-rudmin/opus-recorder,https://github.com/chris-rudmin/opus-recorder,1500,MIT,active,opus in-browser recorder; efficient mic capture for upload
+chrisguttandin/extendable-media-recorder,https://github.com/chrisguttandin/extendable-media-recorder,800,MIT,active,MediaRecorder extensions; wav and opus recording in Electron
+chrisguttandin/standardized-audio-context,https://github.com/chrisguttandin/standardized-audio-context,600,MIT,active,Web Audio polyfill; consistent AudioContext behavior
+chroma-core/chroma,https://github.com/chroma-core/chroma,20k,Apache-2.0,active,embeddable vector DB; reference for Elsyia's local memory store
+clauderic/dnd-kit,https://github.com/clauderic/dnd-kit,12000,MIT,active,Drag and drop; draggable overlay widget patterns
+cline/cline,https://github.com/cline/cline,45k,Apache-2.0,active,autonomous coding agent; plan/act loop patterns for Elsyia's agents
+closeio/mic-recorder-to-mp3,https://github.com/closeio/mic-recorder-to-mp3,600,MIT,active,Mic to MP3 via worker; encoding pipeline reference for Elsyia's mic capture
+cmusphinx/pocketsphinx,https://github.com/cmusphinx/pocketsphinx,2500,BSD-2-Clause,active,tiny offline STT; keyword-spotting patterns for constrained devices
+codemirror/dev,https://github.com/codemirror/dev,8000,MIT,active,CodeMirror 6; code editing and display in Elsyia responses
+cohere-ai/cohere-python,https://github.com/cohere-ai/cohere-python,500,MIT,active,Cohere SDK; rerank/embed client patterns for Elsyia's retrieval
+coleifer/peewee,https://github.com/coleifer/peewee,11k,MIT,active,peewee: tiny ORM alternative for Elsyia's persistence
+coleifer/sqlite-web,https://github.com/coleifer/sqlite-web,3k,MIT,active,sqlite-web: web UI for Elsyia's SQLite during development
+colinhacks/zod,https://github.com/colinhacks/zod,38000,MIT,active,Schema validation; IPC payload and settings validation for Elsyia
+collab-project/videojs-record,https://github.com/collab-project/videojs-record,800,MIT,active,video.js recorder plugin; recording UI patterns
+collabora/WhisperLive,https://github.com/collabora/WhisperLive,2500,MIT,active,websocket live transcription server; reference for streaming STT architecture
+comet-ml/opik,https://github.com/comet-ml/opik,5k,Apache-2.0,active,LLM eval/tracing; experiment-tracking patterns for Elsyia
+commitizen-tools/commitizen,https://github.com/commitizen-tools/commitizen,6k,MIT,active,commitizen: conventional commits; changelog generation for Elsyia releases
+common-voice/common-voice,https://github.com/common-voice/common-voice,3000,MPL-2.0,active,crowdsourced speech dataset; STT eval data
+ComposioHQ/composio,https://github.com/ComposioHQ/composio,8k,Apache-2.0,active,tool integrations for agents; Gmail/Calendar tool patterns matching Elsyia's integrations
+compulim/web-speech-cognitive-services,https://github.com/compulim/web-speech-cognitive-services,800,MIT,active,speech-services polyfill; Web Speech API shims
+conda/conda,https://github.com/conda/conda,8k,BSD-3,active,conda: env management alternative when debugging Elsyia native deps
+confident-ai/deepeval,https://github.com/confident-ai/deepeval,10k,Apache-2.0,active,LLM unit testing; assertion patterns for Elsyia's agent outputs
+Const-me/Whisper,https://github.com/Const-me/Whisper,6000,MIT,active,C# Windows whisper app; Windows audio-capture patterns
+containers/ramalama,https://github.com/containers/ramalama,3k,MIT,active,OCI-based LLM runner; containerized local-model patterns for Elsyia
+continuedev/continue,https://github.com/continuedev/continue,28k,Apache-2.0,active,open coding autopilot; LLM-provider abstraction patterns for Elsyia
+cool-RR/PySnooper,https://github.com/cool-RR/PySnooper,20k,MIT,active,PySnooper: trace decorators; quick function-level debugging in Elsyia services
+coqui-ai/STT,https://github.com/coqui-ai/STT,9000,MPL-2.0,stale,archived Coqui STT; scorer and decoder patterns for custom vocabularies
+coqui-ai/TTS,https://github.com/coqui-ai/TTS,36000,MPL-2.0,active,multi-model TTS toolkit including XTTS cloning; voice-cloning experiments
+corbanbrook/dsp.js,https://github.com/corbanbrook/dsp.js,2000,MIT,stale,Archived digital signal processing; legacy DSP reference
+CorentinJ/Real-Time-Voice-Cloning,https://github.com/CorentinJ/Real-Time-Voice-Cloning,55000,GPL-3.0,stale,SV2TTS voice cloning; speaker-encoder debugging reference
+coreybutler/node-windows,https://github.com/coreybutler/node-windows,2000,MIT,active,Windows services and event log; if Elsyia ever needs a background service
+CPJKU/madmom,https://github.com/CPJKU/madmom,1500,BSD-3-Clause,active,audio ML features; onset and tempo analysis utilities
+crewAIInc/crewAI,https://github.com/crewAIInc/crewAI,30k,MIT,active,role-based multi-agent framework; crew patterns for Elsyia's task agents
+crossbario/autobahn-python,https://github.com/crossbario/autobahn-python,2k,MIT,active,Autobahn: WAMP patterns for routed Elsyia service messaging
+csteinmetz1/pyloudnorm,https://github.com/csteinmetz1/pyloudnorm,1500,MIT,active,loudness normalization; consistent TTS playback levels
+curl/curl,https://github.com/curl/curl,37k,curl,active,curl: the reference HTTP client; reproducing Elsyia backend requests outside Python
+cypress-io/cypress,https://github.com/cypress-io/cypress,49000,MIT,active,E2E framework alternative; component testing patterns
+dagster-io/dagster,https://github.com/dagster-io/dagster,13k,Apache-2.0,active,Dagster: asset-orchestration patterns for Elsyia's scheduled jobs
+daily-co/daily-js,https://github.com/daily-co/daily-js,500,unknown,active,WebRTC embed API; prebuilt device-check UI patterns
+dair-ai/Prompt-Engineering-Guide,https://github.com/dair-ai/Prompt-Engineering-Guide,120k,unknown,active,prompt-engineering bible; technique reference for Elsyia's system prompts
+danielmiessler/fabric,https://github.com/danielmiessler/fabric,30k,MIT,active,prompt pattern CLI; reusable prompt-pattern library for Elsyia's system prompts
+daniilrobnikov/vits2,https://github.com/daniilrobnikov/vits2,800,MIT,active,improved VITS; single-stage training reference
+dask/dask,https://github.com/dask/dask,13k,BSD-3,active,Dask: parallel computing patterns for heavy Elsyia batch jobs
+daswer123/xtts-api-server,https://github.com/daswer123/xtts-api-server,1500,MIT,active,XTTS REST server; serve cloned voices over HTTP
+datalab-to/marker,https://github.com/datalab-to/marker,8k,GPL-3.0,active,PDF-to-markdown converter; reference for Elsyia's document understanding
+date-fns/date-fns,https://github.com/date-fns/date-fns,35000,MIT,active,Date utilities; timestamp formatting for Elsyia transcripts
+DavidDiazGuerra/gpuRIR,https://github.com/DavidDiazGuerra/gpuRIR,500,MIT,active,GPU room impulse responses; reverb augmentation for STT robustness
+daytonaio/daytona,https://github.com/daytonaio/daytona,20k,Apache-2.0,active,dev-environment sandboxes; isolated execution patterns for Elsyia's tools
+dbeaver/dbeaver,https://github.com/dbeaver/dbeaver,42k,Apache-2.0,active,DBeaver: inspect Elsyia's SQLite memory DB when persistence looks wrong
+dcastil/tailwind-merge,https://github.com/dcastil/tailwind-merge,8000,MIT,active,Tailwind class conflict resolution; pairs with component libraries
+declare-lab/tango,https://github.com/declare-lab/tango,1500,MIT,active,text-to-audio diffusion; generative sound for TTS-adjacent features
+deepgram/deepgram-python-sdk,https://github.com/deepgram/deepgram-python-sdk,500,MIT,active,streaming STT SDK; websocket STT integration patterns
+deepset-ai/haystack,https://github.com/deepset-ai/haystack,20k,Apache-2.0,active,modular RAG/NLP framework; pipeline-debugging patterns for Elsyia's retrieval
+deepspeedai/DeepSpeed,https://github.com/deepspeedai/DeepSpeed,35k,Apache-2.0,active,DeepSpeed optimization library; inference/training optimization reference for Elsyia's models
+deezer/spleeter,https://github.com/deezer/spleeter,8000,MIT,active,fast source separation; pretrained vocal isolation
+Delgan/loguru,https://github.com/Delgan/loguru,21k,MIT,active,loguru: ergonomic logging; structured logs that make Elsyia failures diagnosable
+dequelabs/axe-core,https://github.com/dequelabs/axe-core,9000,MPL-2.0,active,Accessibility testing engine; a11y checks for Elsyia's UI
+desktop/desktop,https://github.com/desktop/desktop,20000,MIT,active,GitHub Desktop: exemplary React plus Electron app; renderer debugging and release-flow patterns
+dip/cmdk,https://github.com/dip/cmdk,12000,MIT,stale,Archived command palette; canonical command-menu UX reference
+directus/directus,https://github.com/directus/directus,29k,GPL-3.0,active,Directus: headless CMS patterns if Elsyia serves structured content
+django/django,https://github.com/django/django,83k,BSD-3,active,"Django: batteries-included patterns for admin, auth and ORM if Elsyia ever needs a control plane"
+dmort27/epitran,https://github.com/dmort27/epitran,800,MIT,active,G2P for many languages; multilingual phonemization for TTS
+dnhkng/GlaDOS,https://github.com/dnhkng/GlaDOS,4000,MIT,active,home-assistant voice satellite; piper plus whisper integration example
+docker/build-push-action,https://github.com/docker/build-push-action,4k,Apache-2.0,active,Docker build action: container patterns if Elsyia backend gets containerized
+docling-project/docling,https://github.com/docling-project/docling,25k,MIT,active,advanced document parsing; reference for Elsyia's PDF/doc ingestion
+dorianbrown/rank_bm25,https://github.com/dorianbrown/rank_bm25,1.5k,MIT,stale,BM25 ranking; classic keyword-rerank reference for Elsyia's hybrid search
+dotnet/runtime,https://github.com/dotnet/runtime,16k,MIT,active,dotnet/runtime: .NET reference when Elsyia shells out to Windows tooling
+dottxt-ai/outlines,https://github.com/dottxt-ai/outlines,10k,Apache-2.0,active,structured generation; regex/JSON-schema constrained decoding for Elsyia's tool calls
+doyensec/electronegativity,https://github.com/doyensec/electronegativity,2000,GPL-3.0,active,Electron security scanner; audit Elsyia's Electron configuration
+dphnAI/sonar,https://github.com/dphnAI/sonar,1.8k,AGPL-3.0,active,Sonar = renamed Aphrodite Engine; OpenAI-compatible serving with structured output and tool calling for Elsyia's backend
+dpwe/audfprint,https://github.com/dpwe/audfprint,800,Apache-2.0,active,landmark audio fingerprinting; robust audio matching
+dscripka/openWakeWord,https://github.com/dscripka/openWakeWord,4000,Apache-2.0,active,Elsyia wake-word engine; debug detection thresholds and onnx runtime
+duckdb/duckdb,https://github.com/duckdb/duckdb,31k,MIT,active,DuckDB: analytical SQL on local files; Elsyia memory analytics option
+dust-tt/dust,https://github.com/dust-tt/dust,8k,Apache-2.0,active,agent/data-source platform; assistant-with-tools patterns for Elsyia
+dynaconf/dynaconf,https://github.com/dynaconf/dynaconf,3k,MIT,active,"dynaconf: layered config (env files, vaults) for Elsyia's backend/.env handling"
+e2b-dev/e2b,https://github.com/e2b-dev/e2b,8k,Apache-2.0,active,code-execution sandboxes; safe code-tool patterns for Elsyia's agents
+eduardolundgren/tracking.js,https://github.com/eduardolundgren/tracking.js,8000,MIT,stale,Archived CV library; historical face and color-tracking patterns
+effect-ts/effect,https://github.com/effect-ts/effect,12000,MIT,active,Typed effect system; robust async patterns for backend calls
+elastic/logstash,https://github.com/elastic/logstash,14k,Apache-2.0,active,Logstash: pipeline reference for processing Elsyia crash reports
+electron-react-boilerplate/electron-react-boilerplate,https://github.com/electron-react-boilerplate/electron-react-boilerplate,23000,MIT,active,Canonical React plus TypeScript Electron architecture to compare Elsyia's renderer structure against
+electron-userland/electron-builder,https://github.com/electron-userland/electron-builder,27k,MIT,active,electron-builder: THE packager behind Elsyia's NSIS/AppX/Dmg outputs; target config and AppX manifest debugging
+electron-userland/electron-installer-windows,https://github.com/electron-userland/electron-installer-windows,800,MIT,stale,Windows installer module: Squirrel.Windows wiring patterns under Elsyia's Setup exe
+electron-userland/electron-webpack,https://github.com/electron-userland/electron-webpack,2000,MIT,stale,Archived webpack-based Electron toolchain; legacy build reference only
+electron-userland/electron-windows-store,https://github.com/electron-userland/electron-windows-store,300,MIT,stale,Archived AppX store helpers; legacy packaging reference
+electron-userland/spectron,https://github.com/electron-userland/spectron,3000,MIT,stale,Archived Electron test framework; legacy reference superseded by Playwright
+electron/asar,https://github.com/electron/asar,1000,MIT,active,asar archive internals; useful when debugging bundled asset paths in Elsyia's packaged app
+electron/devtron,https://github.com/electron/devtron,9000,MIT,stale,Archived official DevTools extension; historical reference for Electron inspection patterns
+electron/electron,https://github.com/electron/electron,118000,MIT,active,"Core Electron runtime: API reference for debugging BrowserWindow, IPC, globalShortcut and session behavior behind the Elsyia overlay"
+electron/electron-api-demos,https://github.com/electron/electron-api-demos,8000,MIT,active,"Official interactive API demos; reference for BrowserWindow, desktopCapturer and globalShortcut behavior Elsyia relies on"
+electron/fiddle,https://github.com/electron/fiddle,14000,MIT,active,Rapid Electron API prototyping; reproduce Elsyia window and IPC bugs in isolation
+electron/forge,https://github.com/electron/forge,6000,MIT,active,"Electron Forge: standard build, dev and packaging toolchain patterns around Elsyia's Electron app"
+electron/get,https://github.com/electron/get,400,MIT,active,Electron artifact downloader; reference for managing Electron versions in Elsyia's toolchain
+electron/minimal-repro,https://github.com/electron/minimal-repro,11000,MIT,active,Minimal Electron starter; smallest repro baseline when bisecting Elsyia window bugs
+electron/notarize,https://github.com/electron/notarize,600,Apache-2.0,active,Apple notarization tooling; platform-signing reference alongside Elsyia's Windows packaging
+electron-userland/electron-osx-sign,https://github.com/electron/osx-sign,1k,MIT,active,electron-osx-sign: mac signing patterns for Elsyia's mac builds
+electron-userland/electron-packager,https://github.com/electron/packager,14k,BSD-2,active,electron-packager: lower-level Electron packaging; useful when electron-builder output misbehaves
+electron/rebuild,https://github.com/electron/rebuild,2000,MIT,active,Rebuilds native modules against Electron headers; essential when global-hook modules break in Elsyia
+electron/universal,https://github.com/electron/universal,300,MIT,active,macOS universal binary maker; cross-platform packaging reference
+element-hq/element-desktop,https://github.com/element-hq/element-desktop,600,Apache-2.0,active,Matrix chat Electron shell; VoIP and WebRTC-in-Electron reference
+EleutherAI/lm-evaluation-harness,https://github.com/EleutherAI/lm-evaluation-harness,5k,MIT,active,standard LLM benchmarks; reference for evaluating Elsyia's local models
+elevenlabs/elevenlabs-python,https://github.com/elevenlabs/elevenlabs-python,2500,MIT,active,ElevenLabs TTS SDK; cloud voice fallback integration
+emilkowalski/sonner,https://github.com/emilkowalski/sonner,20000,MIT,active,Toast notifications; toast UX patterns for Elsyia status messages
+encode/broadcaster,https://github.com/encode/broadcaster,800,BSD-3,active,Broadcaster: pub/sub across processes; realtime-event patterns for Elsyia's SSE voice stream
+encode/databases,https://github.com/encode/databases,3k,BSD-3,active,Databases: async DB access patterns if Elsyia adopts async persistence
+encode/django-rest-framework,https://github.com/encode/django-rest-framework,28k,BSD-3,active,DRF: serializer and viewset patterns as a design contrast for Elsyia's API layer
+encode/httpcore,https://github.com/encode/httpcore,1k,BSD-3,active,httpcore: low-level HTTP behind httpx; debugging connection errors to Ollama
+encode/httpx,https://github.com/encode/httpx,14k,BSD-3,active,"HTTPX: async client patterns for Elsyia calling Ollama, OpenRouter, Gemini and Google APIs with retries"
+enricoros/big-agi,https://github.com/enricoros/big-agi,8k,MIT,active,multi-model chat UI; persona/beam chat patterns for Elsyia's overlay
+erew123/alltalk_tts,https://github.com/erew123/alltalk_tts,4000,MIT,active,self-hosted TTS server; OpenAI-compatible TTS endpoint
+EricLBuehler/mistral.rs,https://github.com/EricLBuehler/mistral.rs,6k,MIT,active,Rust LLM runner; fast local inference patterns and API shapes for Elsyia's server layer
+erikbern/ann-benchmarks,https://github.com/erikbern/ann-benchmarks,5k,MIT,active,ANN benchmarks; reference for choosing Elsyia's vector index
+espanso/espanso,https://github.com/espanso/espanso,9000,GPL-3.0,active,Text expander with global hooks; system-wide hotkey architecture
+espeak-ng/espeak-ng,https://github.com/espeak-ng/espeak-ng,4000,GPL-3.0,active,formant synthesizer behind piper phonemes; debug phoneme output
+espnet/espnet,https://github.com/espnet/espnet,12000,Apache-2.0,active,end-to-end speech toolkit; TTS and ASR recipe reference
+eth-sri/lmql,https://github.com/eth-sri/lmql,3k,Apache-2.0,stale,query language for LLMs; constrained-generation research reference
+evanw/esbuild,https://github.com/evanw/esbuild,39000,MIT,active,Fast bundler; build-performance debugging reference
+evidentlyai/evidently,https://github.com/evidentlyai/evidently,28k,Apache-2.0,active,ML monitoring; drift-detection patterns for Elsyia's models
+eyurtsev/kor,https://github.com/eyurtsev/kor,2k,MIT,stale,LLM extraction with Pydantic; early structured-extraction reference
+f/prompts.chat,https://github.com/f/prompts.chat,120k,CC0-1.0,active,prompt collection; persona/prompt patterns for Elsyia's assistant behavior
+fabricjs/fabric.js,https://github.com/fabricjs/fabric.js,27000,MIT,active,Canvas object model; annotation overlay patterns
+facebook/flipper,https://github.com/facebook/flipper,21000,MIT,active,Extensible debugging platform; plugin-based debugger patterns
+facebook/lexical,https://github.com/facebook/lexical,20000,MIT,active,Extensible text editor framework; transcript editing reference
+facebook/stylex,https://github.com/facebook/stylex,8000,MIT,active,Meta CSS system; atomic CSS at scale
+facebookexperimental/recoil,https://github.com/facebookexperimental/recoil,20000,MIT,stale,Archived atomic state library; legacy reference
+facebookresearch/audiocraft,https://github.com/facebookresearch/audiocraft,25000,MIT,active,MusicGen and AudioGen; generative audio patterns
+facebookresearch/audioseal,https://github.com/facebookresearch/audioseal,1500,MIT,active,audio watermarking; detect synthetic speech
+facebookresearch/demucs,https://github.com/facebookresearch/demucs,6000,MIT,active,source separation; isolate voice from background music
+facebookresearch/denoiser,https://github.com/facebookresearch/denoiser,3500,CC-BY-NC-4.0,active,FAIR speech enhancement; baseline for denoising quality
+facebookresearch/encodec,https://github.com/facebookresearch/encodec,4000,CC-BY-NC-4.0,active,neural audio codec; compressed voice streaming
+pytorch/fairseq,https://github.com/facebookresearch/fairseq,28000,MIT,active,wav2vec2 and hubert implementations; self-supervised speech model reference
+facebookresearch/faiss,https://github.com/facebookresearch/faiss,32k,MIT,active,similarity search library; reference for Elsyia's local embedding index
+facebookresearch/seamless_communication,https://github.com/facebookresearch/seamless_communication,9000,CC-BY-NC-4.0,active,SeamlessM4T speech translation; multilingual pipeline reference
+falconry/falcon,https://github.com/falconry/falcon,10k,Apache-2.0,active,Falcon: high-performance API patterns; performance-tuning contrast for Elsyia endpoints
+FalkorDB/FalkorDB,https://github.com/FalkorDB/FalkorDB,3k,unknown,active,graph DB; reference for knowledge-graph memory in Elsyia
+fastapi-users/fastapi-users,https://github.com/fastapi-users/fastapi-users,5k,MIT,active,fastapi-users: auth scaffolding reference if Elsyia adds multi-user or cloud sync
+tiangolo/fastapi,https://github.com/fastapi/fastapi,78k,MIT,active,"FastAPI itself: canonical patterns for the Elsyia backend API, dependency injection and SSE streaming used by the voice pipeline"
+fastapi/fastapi-cli,https://github.com/fastapi/fastapi-cli,1k,MIT,active,FastAPI CLI: dev-server workflow patterns for Elsyia backend development
+tiangolo/full-stack-fastapi-postgresql,https://github.com/fastapi/full-stack-fastapi-template,32k,MIT,stale,Full-stack FastAPI template: docker-compose and env-config patterns for Elsyia backend deployments
+tiangolo/sqlmodel,https://github.com/fastapi/sqlmodel,20k,MIT,active,SQLModel: typed ORM patterns if Elsyia memory moves from JSON files to SQLite/Postgres
+tiangolo/typer,https://github.com/fastapi/typer,17k,MIT,active,Typer: typed CLI framework for Elsyia maintenance scripts
+felixhageloh/uebersicht,https://github.com/felixhageloh/uebersicht,9000,GPL-3.0,active,Desktop widget system; widget overlay concepts for Elsyia's UI
+felixrieseberg/electron-windows-notifications,https://github.com/felixrieseberg/electron-windows-notifications,500,MIT,stale,Archived native toast library; legacy Windows notification reference
+fern-api/fern,https://github.com/fern-api/fern,3k,Apache-2.0,active,Fern: API client generation; keeping Elsyia's backend contract and clients in sync
+feross/simple-peer,https://github.com/feross/simple-peer,20000,MIT,active,Minimal WebRTC wrapper; data and media channel patterns
+ferretdb/ferretdb,https://github.com/ferretdb/ferretdb,24k,Apache-2.0,active,FerretDB: Mongo-compatible on Postgres; alternative Elsyia document store
+festvox/flite,https://github.com/festvox/flite,1000,BSD,active,tiny C TTS engine; embedded TTS footprint reference
+FFmpeg/FFmpeg,https://github.com/FFmpeg/FFmpeg,50000,LGPL-2.1,active,media toolkit; diagnose codec and container issues in captures
+firebase/firebase-admin-python,https://github.com/firebase/firebase-admin-python,1k,Apache-2.0,active,Firebase Admin: push-notification patterns if Elsyia ever adds cloud messaging
+fishaudio/fish-speech,https://github.com/fishaudio/fish-speech,16000,Apache-2.0,active,open voice-cloning TTS; high-fidelity Elsyia voice option
+FlagOpen/FlagEmbedding,https://github.com/FlagOpen/FlagEmbedding,10k,MIT,active,BGE embeddings/rerankers; reference for Elsyia's retrieval quality
+flameshot-org/flameshot,https://github.com/flameshot-org/flameshot,35000,GPL-3.0,active,Screenshot annotation overlay; overlay drawing UX patterns
+flashlight/flashlight,https://github.com/flashlight/flashlight,2500,MIT,active,FAIR sequence modeling; CTC and seq2seq ASR primitives
+facebookresearch/wav2letter,https://github.com/flashlight/wav2letter,7000,MIT,stale,archived FAIR ASR; historical reference for CTC decoders
+floating-ui/floating-ui,https://github.com/floating-ui/floating-ui,32000,MIT,active,Popover and tooltip positioning; overlay panel placement logic
+FlowiseAI/Flowise,https://github.com/FlowiseAI/Flowise,40k,Apache-2.0,active,no-code LLM flows; visual agent-builder patterns for Elsyia's workflows
+fluent/fluent-bit,https://github.com/fluent/fluent-bit,7k,Apache-2.0,active,Fluent Bit: lightweight log forwarding for Elsyia diagnostics
+flutter/flutter,https://github.com/flutter/flutter,170000,BSD-3-Clause,active,Cross-platform UI toolkit with desktop support; alternative UI architecture reference
+formkit/auto-animate,https://github.com/formkit/auto-animate,13000,MIT,active,Zero-config list transitions; transcript animation patterns
+FoundationAgents/MetaGPT,https://github.com/FoundationAgents/MetaGPT,45k,MIT,active,multi-agent SOPs; role-based agent orchestration reference
+foundry376/mailspring,https://github.com/foundry376/mailspring,16000,GPL-3.0,active,Electron mail client; OAuth2 desktop authorization flow reference for Elsyia's Gmail integration
+free-audio/clap,https://github.com/free-audio/clap,1500,MIT,active,CLAP plugin standard; modern audio plugin API
+freetubeapp/freetube,https://github.com/freetubeapp/freetube,13000,AGPL-3.0,active,Local-first Electron app; API-free architecture patterns
+fresc81/node-winreg,https://github.com/fresc81/node-winreg,300,MIT,active,Windows registry access; autostart and settings registry patterns
+garris/backstopjs,https://github.com/garris/backstopjs,6000,MIT,active,Visual regression testing; catch overlay UI regressions
+getsentry/responses,https://github.com/getsentry/responses,3k,Apache-2.0,active,responses: mock requests in tests; alternative HTTP stubbing for Elsyia
+getsentry/sentry-python,https://github.com/getsentry/sentry-python,2k,MIT,active,sentry-python: crash reporting; catch field exceptions from Elsyia's packaged backend
+getzep/zep,https://github.com/getzep/zep,5k,Apache-2.0,active,conversation memory store; temporal memory patterns for Elsyia
+ggerganov/ggml,https://github.com/ggml-org/ggml,22000,MIT,active,tensor backend behind whisper.cpp; debug quantization and crash issues at the inference layer
+ggml-org/llama.cpp,https://github.com/ggml-org/llama.cpp,85k,AGPL-3.0,active,core inference engine under Ollama; helps debug slow/failed local inference Elsyia depends on
+ggerganov/whisper.cpp,https://github.com/ggml-org/whisper.cpp,42000,MIT,active,C++ whisper port; useful for low-latency and edge STT debugging
+ggozad/oterm,https://github.com/ggozad/oterm,2k,MIT,active,terminal Ollama chat client; reference for lightweight streaming UI and session handling
+giampaolo/psutil,https://github.com/giampaolo/psutil,9k,BSD-3,active,giampaolo/psutil: process monitoring; watchdog patterns for Elsyia's backend child process
+gillesdemey/node-record-lpcm16,https://github.com/gillesdemey/node-record-lpcm16,800,MIT,active,record to PCM; feed mic audio to whisper
+git-for-windows/git,https://github.com/git-for-windows/git,6k,GPL-2.0,active,Git for Windows: git behavior specifics when Elsyia tooling shells out on Windows
+gitsquared/edex-ui,https://github.com/gitsquared/edex-ui,40000,GPL-3.0,active,Fullscreen terminal overlay aesthetic; transparent-window rendering inspiration
+goldfire/howler.js,https://github.com/goldfire/howler.js,17000,MIT,active,web audio playback; reliable TTS audio playback
+google-ai-edge/mediapipe,https://github.com/google-ai-edge/mediapipe,30000,Apache-2.0,active,MediaPipe Tasks including audio; hand-tracking plus audio classifier for Elsyia
+google-gemini/gemini-cli,https://github.com/google-gemini/gemini-cli,60k,Apache-2.0,active,terminal Gemini agent; CLI agent-loop and tool patterns
+google/adk-js,https://github.com/google/adk-js,1k,Apache-2.0,active,JS agent dev kit; frontend agent patterns near Elsyia's Electron app
+google/adk-python,https://github.com/google/adk-python,5k,Apache-2.0,active,Google's agent dev kit; session/tool patterns for Elsyia's agents
+google/BIG-bench,https://github.com/google/BIG-bench,5k,Apache-2.0,stale,hard-task LLM benchmark; historical eval reference
+google/lyra,https://github.com/google/lyra,1500,Apache-2.0,active,low-bitrate neural speech codec; compressed voice transport
+google/python-fire,https://github.com/google/python-fire,26k,Apache-2.0,active,python-fire: instant CLIs from objects; quick Elsyia debug commands
+google/sentencepiece,https://github.com/google/sentencepiece,11k,Apache-2.0,active,subword tokenizer; reference for Llama-family tokenization in Elsyia
+google/yapf,https://github.com/google/yapf,14k,Apache-2.0,active,yapf: formatter alternative for Elsyia backend style
+googleapis/google-api-python-client,https://github.com/googleapis/google-api-python-client,9k,Apache-2.0,active,Google API Python client: Gmail/Calendar calls behind Elsyia's OAuth integrations
+googleapis/google-auth-library-python,https://github.com/googleapis/google-auth-library-python,2k,Apache-2.0,active,google-auth: credential and token-refresh handling for Elsyia's desktop OAuth flow
+googleapis/google-auth-library-python-oauthlib,https://github.com/googleapis/google-auth-library-python-oauthlib,800,Apache-2.0,active,Installed-app OAuth flow helpers; exact pattern Elsyia uses for first-run Google authorization
+googleapis/google-cloud-python,https://github.com/googleapis/google-cloud-python,3k,Apache-2.0,active,Google Cloud monorepo: client-construction and retry patterns across Google services Elsyia may use
+googleapis/python-genai,https://github.com/googleapis/python-genai,3k,Apache-2.0,active,unified Google AI SDK; Gemini client patterns for Elsyia's fallback
+googleapis/python-speech,https://github.com/googleapis/python-speech,300,Apache-2.0,active,Google Cloud STT client; API integration reference
+googleapis/release-please,https://github.com/googleapis/release-please,18k,Apache-2.0,active,release-please: release automation used across Google OSS; model for Elsyia's CI
+googlechrome/lighthouse,https://github.com/googlechrome/lighthouse,28000,Apache-2.0,active,Auditing tool; renderer performance and best-practice audits
+googlechrome/omnitone,https://github.com/googlechrome/omnitone,1000,Apache-2.0,stale,Archived ambisonic audio; legacy spatial-audio reference
+googlechrome/web-vitals,https://github.com/googlechrome/web-vitals,23000,Apache-2.0,active,Web performance metrics; overlay performance measurement
+googlechromelabs/carlo,https://github.com/googlechromelabs/carlo,10000,Apache-2.0,stale,Archived Chrome-controlled app runtime; legacy desktop-web reference
+googlechromelabs/ndb,https://github.com/googlechromelabs/ndb,10000,MIT,stale,Archived improved Node debugger; legacy main-process debugging reference
+googleworkspace/python-samples,https://github.com/googleworkspace/python-samples,4k,Apache-2.0,active,Official Gmail/Calendar Python samples: copy-paste-correct API usage for Elsyia plugins
+gradio-app/fastrtc,https://github.com/gradio-app/fastrtc,1500,MIT,active,realtime audio and video for gradio; webrtc audio streaming utilities
+gradio-app/gradio,https://github.com/gradio-app/gradio,35k,Apache-2.0,active,ML demo UI framework; rapid chat-interface prototyping patterns for Elsyia
+grafana/grafana,https://github.com/grafana/grafana,67k,AGPL-3.0,active,Grafana: dashboards if Elsyia ever exposes operational metrics
+griptape-ai/griptape,https://github.com/griptape-ai/griptape,5k,Apache-2.0,active,modular AI framework; structure/tool patterns for Elsyia's backend
+groq/groq-python,https://github.com/groq/groq-python,800,MIT,active,Groq SDK; fast-inference fallback client patterns for Elsyia
+grpc/grpc,https://github.com/grpc/grpc,44k,Apache-2.0,active,gRPC: RPC patterns if Elsyia's Electron↔backend moves beyond HTTP
+gruns/icecream,https://github.com/gruns/icecream,14k,MIT,active,icecream: ergonomic debug printing for Elsyia backend development
+guardrails-ai/guardrails,https://github.com/guardrails-ai/guardrails,6k,Apache-2.0,active,output validation rails; guard patterns for Elsyia's responses
+guidance-ai/guidance,https://github.com/guidance-ai/guidance,20k,MIT,active,guidance language for constrained generation; template patterns for Elsyia's structured output
+gvergnaud/ts-pattern,https://github.com/gvergnaud/ts-pattern,10000,MIT,active,Pattern matching; exhaustive handling of Elsyia's assistant states
+hackingbeauty/react-mic,https://github.com/hackingbeauty/react-mic,1000,MIT,active,react mic component; quick voice-capture UI
+haoheliu/AudioLDM,https://github.com/haoheliu/AudioLDM,3500,MIT,active,text-to-audio diffusion; generative audio reference
+haoheliu/voicefixer,https://github.com/haoheliu/voicefixer,1500,Apache-2.0,active,speech restoration; recover degraded voice captures
+Helicone/helicone,https://github.com/Helicone/helicone,5k,MIT,active,LLM proxy/observability; cost and latency tracking for Elsyia's providers
+heroui-inc/heroui,https://github.com/heroui-inc/heroui,22000,MIT,active,Beautiful React components; design-system reference
+hexgrad/kokoro,https://github.com/hexgrad/kokoro,20000,Apache-2.0,active,82M-param quality TTS; lightweight high-quality voice
+toverainc/willow,https://github.com/HeyWillow/willow,2500,Apache-2.0,active,ESP32 voice satellite; embedded voice pipeline reference
+hgneng/ekho,https://github.com/hgneng/ekho,800,GPL-2.0,active,chinese TTS; CJK phonemization reference
+highlightjs/highlight.js,https://github.com/highlightjs/highlight.js,25000,BSD-3-Clause,active,Syntax highlighting; automatic language detection
+hiukim/mind-ar-js,https://github.com/hiukim/mind-ar-js,4000,MIT,active,Browser AR face tracking; real-time landmark rendering patterns
+hiyouga/LlamaFactory,https://github.com/hiyouga/LlamaFactory,45k,Apache-2.0,active,unified fine-tuning UI/CLI; reference for customizing Elsyia's local models
+hoppscotch/hoppscotch,https://github.com/hoppscotch/hoppscotch,70000,MIT,active,API client; manual testing of Elsyia's FastAPI endpoints
+hovancik/stretchly,https://github.com/hovancik/stretchly,13000,GPL-3.0,active,Break-reminder overlay windows; always-on-top overlay UX reference
+httpie/cli,https://github.com/httpie/cli,35k,BSD-3,active,HTTPie: human-friendly API testing for Elsyia endpoints during debugging
+httptoolkit/httptoolkit,https://github.com/httptoolkit/httptoolkit,3k,unknown,active,HTTP Toolkit: friendly traffic inspection for debugging Elsyia API calls on Windows
+hugapi/hug,https://github.com/hugapi/hug,7k,Apache-2.0,stale,hug: API-versioning ideas; historical reference
+huggingface/accelerate,https://github.com/huggingface/accelerate,9k,Apache-2.0,active,distributed training/inference toolkit; device-placement patterns for Elsyia's local models
+huggingface/alignment-handbook,https://github.com/huggingface/alignment-handbook,5k,Apache-2.0,stale,alignment recipes; background on tuning behavior of Elsyia's fallback models
+huggingface/candle,https://github.com/huggingface/candle,8k,MIT,active,minimal ML framework in Rust; reference for lean inference runtimes behind Elsyia
+huggingface/chat-ui,https://github.com/huggingface/chat-ui,8k,Apache-2.0,active,open chat interface; HuggingChat streaming patterns for Elsyia
+huggingface/distil-whisper,https://github.com/huggingface/distil-whisper,1500,Apache-2.0,active,distilled whisper checkpoints; latency versus accuracy tradeoff reference
+huggingface/huggingface_hub,https://github.com/huggingface/huggingface_hub,3k,Apache-2.0,active,model download/caching client; reference for Elsyia's model-pull and cache behavior
+huggingface/nanotron,https://github.com/huggingface/nanotron,2k,Apache-2.0,active,distributed training library; deep reference for model-parallel behavior
+huggingface/optimum,https://github.com/huggingface/optimum,3k,Apache-2.0,active,optimization toolkit (ONNX/quant); reference for shrinking Elsyia's local models
+huggingface/parler-tts,https://github.com/huggingface/parler-tts,9000,Apache-2.0,active,prompt-controlled TTS; style-prompted voice design
+huggingface/peft,https://github.com/huggingface/peft,17k,Apache-2.0,active,parameter-efficient fine-tuning; reference if Elsyia ever needs lightweight model adaptation
+huggingface/sentence-transformers,https://github.com/huggingface/sentence-transformers,15k,Apache-2.0,active,canonical sentence-transformers repo (now under Hugging Face org); core reference for Elsyia's semantic memory embeddings
+huggingface/smolagents,https://github.com/huggingface/smolagents,20k,Apache-2.0,active,minimal code agents; code-act patterns Elsyia can adapt for tool use
+huggingface/text-embeddings-inference,https://github.com/huggingface/text-embeddings-inference,4k,Apache-2.0,active,Hugging Face embedding inference server; reference for Elsyia's embedding service
+huggingface/text-generation-inference,https://github.com/huggingface/text-generation-inference,10k,Apache-2.0,active,production LLM server; streaming/tokenizer behavior reference when Elsyia's streaming breaks
+huggingface/tokenizers,https://github.com/huggingface/tokenizers,10k,Apache-2.0,active,fast tokenizers; reference for token-count mismatches in Elsyia's context budgeting
+huggingface/transformers,https://github.com/huggingface/transformers,145k,Apache-2.0,active,canonical model/tokenizer library; debugging tokenizer and generation issues in Elsyia's stack
+huggingface/transformers.js,https://github.com/huggingface/transformers.js,17000,Apache-2.0,active,whisper in browser; client-side STT option
+huggingface/trl,https://github.com/huggingface/trl,12k,Apache-2.0,active,post-training/RLHF toolkit; reference for alignment-tuning Elsyia's local models
+huginn/huginn,https://github.com/huginn/huginn,43k,MIT,active,Huginn: agent-based automation; inspiration for Elsyia's scheduled tasks
+hvianna/audioMotion-analyzer,https://github.com/hvianna/audioMotion-analyzer,1500,GPL-3.0,active,JS spectrum analyzer; overlay audio visualizer
+hyperdx/hyperdx,https://github.com/hyperdx/hyperdx,22k,MIT,active,HyperDX: open-source observability; session-replay ideas for Elsyia debugging
+HypothesisWorks/hypothesis,https://github.com/HypothesisWorks/hypothesis,8k,MPL-2.0,active,Hypothesis: property-based tests that catch edge cases in Elsyia's parsers and schedulers
+i18next/react-i18next,https://github.com/i18next/react-i18next,10000,MIT,active,Internationalization; locale patterns for Elsyia
+ianprime0509/pitchy,https://github.com/ianprime0509/pitchy,400,MIT,active,JS pitch detection; browser-side pitch for overlay UI
+ianstormtaylor/slate,https://github.com/ianstormtaylor/slate,30000,MIT,active,Customizable editor framework; document-model patterns
+ibis-project/ibis,https://github.com/ibis-project/ibis,10k,Apache-2.0,active,Ibis: dataframe API portability for Elsyia data tools
+image-js/image-js,https://github.com/image-js/image-js,500,MIT,active,Scientific image processing; typed-array image patterns
+immerjs/immer,https://github.com/immerjs/immer,28000,MIT,active,Immutable updates; reducer patterns for Elsyia state
+ina-foss/inaSpeechSegmenter,https://github.com/ina-foss/inaSpeechSegmenter,1000,MIT,active,"CNN speech, music and noise segmentation; debug segment misclassification"
+index-tts/index-tts,https://github.com/index-tts/index-tts,8000,Apache-2.0,active,industrial zero-shot TTS; cloning-quality reference
+infiniflow/ragflow,https://github.com/infiniflow/ragflow,55k,Apache-2.0,active,production RAG engine; chunking/rerank patterns for Elsyia's knowledge features
+inspirit/jsfeat,https://github.com/inspirit/jsfeat,4000,MIT,stale,Archived CV primitives; historical reference
+instaloader/instaloader,https://github.com/instaloader/instaloader,12k,MIT,active,Instaloader: Instagram download patterns; bulk-media handling reference for Elsyia Reels features
+InternLM/lmdeploy,https://github.com/InternLM/lmdeploy,6k,Apache-2.0,active,TurboMind inference backend; quantization and throughput tuning reference
+InternLM/xtuner,https://github.com/InternLM/xtuner,8k,Apache-2.0,active,efficient fine-tuning toolkit; reference for low-VRAM adaptation
+ivanfioravanti/chatbot-ollama,https://github.com/ivanfioravanti/chatbot-ollama,800,MIT,active,minimal Ollama chat UI; simplest streaming reference for Elsyia
+iver56/audiomentations,https://github.com/iver56/audiomentations,2500,MIT,active,audio augmentation; robustness testing for wake-word and STT
+asteroid-team/torch-audiomentations,https://github.com/iver56/torch-audiomentations,1500,MIT,active,GPU audio augments; fast augmentation in training
+janhq/jan,https://github.com/janhq/jan,35k,AGPL-3.0,active,open-source desktop LLM app; local-first model management patterns relevant to Elsyia's Ollama layer
+jasperproject/jasper-client,https://github.com/jasperproject/jasper-client,3500,MIT,stale,raspberry-pi assistant; classic STT and TTS loop reference
+jaywalnut310/glow-tts,https://github.com/jaywalnut310/glow-tts,2500,MIT,active,flow-based TTS; fast parallel synthesis
+jaywalnut310/vits,https://github.com/jaywalnut310/vits,6000,MIT,active,end-to-end TTS model; train custom voices
+jberg/butterchurn,https://github.com/jberg/butterchurn,3000,MIT,active,Milkdrop WebGL visualizer; GPU audio-visual patterns
+jeeliz/jeelizweboji,https://github.com/jeeliz/jeelizweboji,2000,Apache-2.0,active,WebGL face tracking; GPU landmark pipeline patterns
+jenslind/electron-positioner,https://github.com/jenslind/electron-positioner,unknown,MIT,unknown,Cross-display window positioning; multi-monitor overlay placement
+jeromeetienne/webaudiox,https://github.com/jeromeetienne/webaudiox,2000,MIT,stale,Archived Web Audio helpers; legacy helper patterns
+jestjs/jest,https://github.com/jestjs/jest,44000,MIT,active,Test runner; canonical unit-testing patterns
+jgraph/drawio-desktop,https://github.com/jgraph/drawio-desktop,9000,Apache-2.0,active,Offline-first Electron diagram app; local packaging patterns
+jhj0517/whisper-webui,https://github.com/jhj0517/whisper-webui,4000,MIT,active,gradio UI over whisper and faster-whisper; quick manual STT regression checks
+jiaaro/pydub,https://github.com/jiaaro/pydub,9000,MIT,active,audio slicing and export; debug wav segment handling
+jianfch/stable-ts,https://github.com/jianfch/stable-ts,2500,MIT,active,stabilized whisper timestamps; fix word-timing drift bugs
+jik876/hifi-gan,https://github.com/jik876/hifi-gan,3500,MIT,active,GAN vocoder; waveform quality debugging for TTS backends
+jimp-dev/jimp,https://github.com/jimp-dev/jimp,9000,MIT,active,JS image processing; frame preprocessing patterns for vision input
+jina-ai/serve,https://github.com/jina-ai/serve,22k,Apache-2.0,active,neural search framework; embedding-service patterns for Elsyia
+jitsi/jitsi-meet,https://github.com/jitsi/jitsi-meet,26000,Apache-2.0,active,Full WebRTC app; device selection and failure-handling UX for Elsyia
+jleb/pyaudio,https://github.com/jleb/pyaudio,2500,MIT,stale,classic audio IO; legacy capture code reference
+jmcnamara/XlsxWriter,https://github.com/jmcnamara/XlsxWriter,4k,BSD-2,active,XlsxWriter: Excel export patterns if Elsyia generates reports
+joblib/joblib,https://github.com/joblib/joblib,3k,BSD-3,active,joblib: caching and parallelism for Elsyia's ML-adjacent tasks
+joe-bell/cva,https://github.com/joe-bell/cva,5000,Apache-2.0,active,Class variance authority; component variant APIs
+johannesklauss/react-hotkeys-hook,https://github.com/johannesklauss/react-hotkeys-hook,4000,MIT,active,React hotkey hooks; in-app keyboard shortcut patterns for Elsyia
+jorangreef/sudo-prompt,https://github.com/jorangreef/sudo-prompt,3000,MIT,stale,Archived privilege escalation prompts; legacy reference
+jprichardson/electron-mocha,https://github.com/jprichardson/electron-mocha,400,MIT,stale,Archived Electron unit testing; legacy reference
+jsdom/jsdom,https://github.com/jsdom/jsdom,22000,MIT,active,DOM in Node; baseline test environment
+juce-framework/JUCE,https://github.com/juce-framework/JUCE,8000,GPL-3.0,active,C++ audio framework; native audio IO patterns
+julius-speech/julius,https://github.com/julius-speech/julius,800,BSD,stale,Japanese LVCSR engine; legacy decoder reference
+justadudewhohacks/face-api.js,https://github.com/justadudewhohacks/face-api.js,19000,MIT,active,Browser face detection; face-landmark UI patterns adjacent to hand tracking
+JustAnotherArchivist/snscrape,https://github.com/JustAnotherArchivist/snscrape,9k,GPL-3.0,active,snscrape: social-media scraping patterns; fallback data source ideas for Elsyia integrations
+k2-fsa/sherpa,https://github.com/k2-fsa/sherpa,1500,Apache-2.0,active,next-gen Kaldi ASR; training companion to sherpa-onnx runtime
+k2-fsa/sherpa-onnx,https://github.com/k2-fsa/sherpa-onnx,5000,Apache-2.0,active,onnx ASR plus TTS runtime; piper-compatible TTS with streaming
+kaldi-asr/kaldi,https://github.com/kaldi-asr/kaldi,15000,Apache-2.0,active,classic ASR toolkit; VAD and diarization recipes plus decoder debugging
+kalliope-project/kalliope,https://github.com/kalliope-project/kalliope,1500,MIT,active,modular voice assistant; neuron and brain plugin model
+kan-bayashi/ParallelWaveGAN,https://github.com/kan-bayashi/ParallelWaveGAN,2000,MIT,active,parallel vocoder; multi-speaker vocoding recipes
+karpathy/llama2.c,https://github.com/karpathy/llama2.c,35k,MIT,active,minimal LLM inference in C; educational reference for understanding Elsyia's model internals
+karpathy/llm.c,https://github.com/karpathy/llm.c,25k,MIT,active,LLM training in pure C/CUDA; educational reference for Elsyia's model internals
+karpathy/minGPT,https://github.com/karpathy/minGPT,18k,MIT,stale,minimal GPT in PyTorch; educational reference for transformer behavior
+karpathy/nanoGPT,https://github.com/karpathy/nanoGPT,40k,MIT,stale,minimal GPT trainer; educational reference for how Elsyia's models work
+KaTeX/KaTeX,https://github.com/KaTeX/KaTeX,20000,MIT,active,Fast math typesetting; render math in Elsyia responses
+katspaugh/wavesurfer.js,https://github.com/katspaugh/wavesurfer.js,10000,BSD-3-Clause,active,waveform UI; visualize captured and played audio
+keithito/tacotron,https://github.com/keithito/tacotron,6000,Apache-2.0,active,original tacotron; attention-alignment debugging
+keunwoochoi/kapre,https://github.com/keunwoochoi/kapre,1000,MIT,active,keras audio layers; on-GPU preprocessing patterns
+kevin1024/vcrpy,https://github.com/kevin1024/vcrpy,3k,MIT,active,vcrpy: record/replay HTTP cassettes; deterministic tests for Elsyia's cloud integrations
+keycloak/keycloak,https://github.com/keycloak/keycloak,26k,Apache-2.0,active,Keycloak: identity-server patterns; reference when Elsyia needs multi-user auth
+khoj-ai/khoj,https://github.com/khoj-ai/khoj,25k,AGPL-3.0,active,personal AI copilot; local-first assistant patterns closest to Elsyia
+KinWaiCheuk/nnAudio,https://github.com/KinWaiCheuk/nnAudio,1500,MIT,active,GPU spectrograms; differentiable audio features
+Kitt-AI/snowboy,https://github.com/Kitt-AI/snowboy,6000,Apache-2.0,stale,archived hotword detection; historical embedded wake-word reference
+KittenML/KittenTTS,https://github.com/KittenML/KittenTTS,3000,Apache-2.0,active,25MB CPU TTS; tiny-footprint fallback voice
+kkroening/ffmpeg-python,https://github.com/kkroening/ffmpeg-python,10000,Apache-2.0,active,ffmpeg wrapper; debug audio transcoding pipelines
+encode/starlette,https://github.com/Kludex/starlette,9k,BSD-3,active,"Starlette: ASGI foundation of FastAPI; debugging middleware, routing and background-task behavior in Elsyia"
+encode/uvicorn,https://github.com/Kludex/uvicorn,9k,BSD-3,active,"Uvicorn: production ASGI server config, workers and graceful shutdown for the Elsyia backend process"
+KoljaB/RealtimeSTT,https://github.com/KoljaB/RealtimeSTT,9000,MIT,active,low-latency streaming mic-to-text loop; pattern for Elsyia realtime STT path
+KoljaB/RealtimeTTS,https://github.com/KoljaB/RealtimeTTS,2500,MIT,active,streaming TTS playback; sentence-chunked low-latency audio out
+kong/insomnia,https://github.com/kong/insomnia,34000,Apache-2.0,active,Electron API client; request-debugging UI patterns transferable to Elsyia's backend panel
+konvajs/konva,https://github.com/konvajs/konva,12000,MIT,active,Canvas stage and layers; interactive overlay drawing patterns
+kpu/kenlm,https://github.com/kpu/kenlm,2500,LGPL-3.0,active,fast language models; LM rescoring for STT decoders
+kripken/speak.js,https://github.com/kripken/speak.js,1500,GPL-3.0,stale,espeak in JS; browser TTS fallback patterns
+kserve/kserve,https://github.com/kserve/kserve,5k,Apache-2.0,active,K8s model serving; standardized inference-protocol reference
+kusti8/proton-native,https://github.com/kusti8/proton-native,11000,MIT,stale,Archived React Native desktop; legacy native-widget reference
+kuzudb/kuzu,https://github.com/kuzudb/kuzu,5k,MIT,active,embedded graph DB; lightweight knowledge-graph patterns for Elsyia
+kvcache-ai/ktransformers,https://github.com/kvcache-ai/ktransformers,3k,Apache-2.0,active,expert-mixed local inference; memory-optimization patterns for Elsyia's local model
+kwhat/libuiohook,https://github.com/kwhat/libuiohook,800,MIT,active,C library behind iohook; native hook internals for debugging missed hotkeys
+Kyubyong/g2p,https://github.com/Kyubyong/g2p,1000,MIT,active,english G2P; pronunciation debugging for TTS frontend
+LAION-AI/CLAP,https://github.com/LAION-AI/CLAP,2000,MIT,active,audio-text contrastive model; audio retrieval patterns
+LAION-AI/Open-Assistant,https://github.com/LAION-AI/Open-Assistant,38k,Apache-2.0,stale,open RLHF assistant; historical alignment reference for Elsyia
+lancedb/lancedb,https://github.com/lancedb/lancedb,10k,Apache-2.0,active,serverless vector DB; embedded-retrieval patterns for Elsyia
+langchain-ai/langchain,https://github.com/langchain-ai/langchain,105k,MIT,active,canonical LLM app framework; chain/prompt patterns Elsyia can borrow for its backend
+langchain-ai/langchainjs,https://github.com/langchain-ai/langchainjs,15k,MIT,active,JS LangChain; patterns for Elsyia's Electron-side LLM orchestration
+langchain-ai/langgraph,https://github.com/langchain-ai/langgraph,18k,MIT,active,graph-based agent orchestration; reference for Elsyia's multi-step plugin workflows
+langchain-ai/langmem,https://github.com/langchain-ai/langmem,1k,MIT,active,long-term memory primitives; reference for Elsyia's conversation memory design
+langchain-ai/langsmith-sdk,https://github.com/langchain-ai/langsmith-sdk,500,MIT,active,LangSmith tracing SDK; reference for instrumenting Elsyia's LLM calls
+langchain-ai/openevals,https://github.com/langchain-ai/openevals,500,MIT,active,open eval library; reference for regression-testing Elsyia's responses
+langflow-ai/langflow,https://github.com/langflow-ai/langflow,40k,MIT,active,LangChain visual builder; flow-debugging patterns for Elsyia's pipelines
+langfuse/langfuse,https://github.com/langfuse/langfuse,15k,MIT,active,LLM observability; tracing patterns for debugging Elsyia's LLM calls
+langgenius/dify,https://github.com/langgenius/dify,100k,Apache-2.0,active,LLM app platform; RAG/agent app patterns comparable to Elsyia
+langwatch/langwatch,https://github.com/langwatch/langwatch,2k,Apache-2.0,active,LLM monitoring; quality-guard patterns for Elsyia
+laurent22/joplin,https://github.com/laurent22/joplin,49000,AGPL-3.0,active,Large React plus Electron codebase; state management and data-sync patterns
+leeoniya/uplot,https://github.com/leeoniya/uplot,9000,MIT,active,Tiny fast charts; real-time audio and CPU telemetry charts
+leon-ai/leon,https://github.com/leon-ai/leon,13000,MIT,active,open-source personal assistant; NLU-to-action pipeline reference
+letta-ai/letta,https://github.com/letta-ai/letta,18k,Apache-2.0,active,MemGPT agents with memory; memory-hierarchy patterns for Elsyia
+lhotse-speech/lhotse,https://github.com/lhotse-speech/lhotse,1500,Apache-2.0,active,speech data toolkit; manifests and cuts for STT data pipelines
+LibreChat-AI/LibreChat,https://github.com/LibreChat-AI/LibreChat,28k,MIT,active,multi-model chat UI; provider-switching UI patterns for Elsyia
+librosa/librosa,https://github.com/librosa/librosa,8000,ISC,active,audio analysis standard; debug feature extraction and resampling
+lifeiteng/vall-e,https://github.com/lifeiteng/vall-e,700,MIT,stale,VALL-E reproduction; zero-shot TTS training reference
+Lightning-AI/litgpt,https://github.com/Lightning-AI/litgpt,5k,Apache-2.0,active,hackable LLM training/inference; reference implementation for Elsyia's model experiments
+linkedin/shiv,https://github.com/linkedin/shiv,2k,Apache-2.0,active,Shiv: zipapp-based Python bundles; lightweight alternative when debugging PyInstaller bloat
+linto-ai/whisper-timestamped,https://github.com/linto-ai/whisper-timestamped,2500,MIT,active,word timestamps for whisper; debug subtitle and alignment drift
+lit/lit,https://github.com/lit/lit,19000,BSD-3-Clause,active,Web components; shadow-DOM overlay isolation patterns
+litestar-org/litestar,https://github.com/litestar-org/litestar,11k,Apache-2.0,active,Litestar: modern ASGI framework; controller/DTO patterns portable to Elsyia's FastAPI code
+livekit/agents,https://github.com/livekit/agents,4000,Apache-2.0,active,realtime agents over WebRTC; audio transport for voice pipeline
+livekit/client-sdk-js,https://github.com/livekit/client-sdk-js,1000,Apache-2.0,active,Production WebRTC client; track and device management patterns
+livekit/livekit,https://github.com/livekit/livekit,28000,Apache-2.0,active,Real-time WebRTC stack; production media-server architecture
+llm-attacks/llm-attacks,https://github.com/llm-attacks/llm-attacks,8k,MIT,active,adversarial attack research; threat-model reference for Elsyia's voice input
+lm-sys/FastChat,https://github.com/lm-sys/FastChat,38k,Apache-2.0,stale,FastChat LLM serving/chat arena (original lm-sys org); historical serving and eval reference
+LMMS/lmms,https://github.com/LMMS/lmms,7000,GPL-2.0,active,open-source DAW; audio pipeline reference
+lobehub/lobehub,https://github.com/lobehub/lobehub,65k,Apache-2.0,active,feature-rich chat UI; streaming/markdown chat patterns for Elsyia
+localstack/localstack,https://github.com/localstack/localstack,59k,Apache-2.0,active,LocalStack: mock AWS services when testing Elsyia cloud integrations offline
+lodash/lodash,https://github.com/lodash/lodash,60000,MIT,active,Utility library; canonical data helpers
+logseq/logseq,https://github.com/logseq/logseq,35000,AGPL-3.0,active,Electron knowledge app; global-shortcut capture UX reference
+LostRuins/koboldcpp,https://github.com/LostRuins/koboldcpp,10k,AGPL-3.0,active,llama.cpp distribution with OpenAI-compatible API; fallback-server patterns for Elsyia
+lucide-icons/lucide,https://github.com/lucide-icons/lucide,65000,ISC,active,Icon set; iconography for Elsyia's UI
+lukeed/clsx,https://github.com/lukeed/clsx,9000,MIT,active,Conditional classnames; styling helper
+lundberg/respx,https://github.com/lundberg/respx,1k,BSD-3,active,respx: mock httpx in tests; simulate Ollama/Google API failures for Elsyia
+lv2/lv2,https://github.com/lv2/lv2,500,ISC,active,audio plugin standard; plugin architecture reference
+m-bain/whisperX,https://github.com/m-bain/whisperX,11000,BSD-2-Clause,active,word-level timestamps plus diarization; reference for transcript alignment bugs
+MadcowD/ell,https://github.com/MadcowD/ell,5.8k,MIT,active,ell prompt-programming framework; prompts-as-functions patterns for Elsyia's system prompts
+magenta/ddsp,https://github.com/magenta/ddsp,3500,Apache-2.0,active,differentiable DSP; neural audio synthesis techniques
+magenta/magenta,https://github.com/magenta/magenta,19000,Apache-2.0,active,music and audio ML; generative audio techniques
+MahmoudAshraf97/whisper-diarization,https://github.com/MahmoudAshraf97/whisper-diarization,4000,unknown,stale,whisper plus pyannote diarization recipe for multi-speaker transcript bugs
+mailhog/MailHog,https://github.com/mailhog/MailHog,14k,MIT,stale,MailHog: fake SMTP server; testing Elsyia email features without sending
+mamba-org/mamba,https://github.com/mamba-org/mamba,4k,BSD-3,active,mamba: fast conda solver for Elsyia's scientific stack
+mangiucugna/json_repair,https://github.com/mangiucugna/json_repair,2k,MIT,active,repairs malformed LLM JSON; essential fallback when Elsyia's model emits broken JSON
+mantinedev/mantine,https://github.com/mantinedev/mantine,28000,MIT,active,Full React component suite; hooks plus components
+markedjs/marked,https://github.com/markedjs/marked,32000,MIT,active,Markdown parser; lightweight response rendering
+marktext/marktext,https://github.com/marktext/marktext,46000,MIT,stale,Archived Electron markdown editor; frameless-window UI patterns
+marl/crepe,https://github.com/marl/crepe,2500,MIT,active,deep pitch tracking; debug intonation and prosody issues
+marqo-ai/marqo,https://github.com/marqo-ai/marqo,8k,Apache-2.0,active,tensor search engine; end-to-end vector search patterns
+marshallofsound/electron-devtools-installer,https://github.com/marshallofsound/electron-devtools-installer,1500,MIT,active,Installs React DevTools into Electron; direct aid for debugging Elsyia's React renderer
+marshmallow-code/marshmallow,https://github.com/marshmallow-code/marshmallow,7k,MIT,active,marshmallow: serialization schemas as a contrast to Elsyia's Pydantic models
+martinlaxenaire/curtainsjs,https://github.com/martinlaxenaire/curtainsjs,3000,MIT,active,WebGL planes; distortion effects for overlay transitions
+marytts/marytts,https://github.com/marytts/marytts,1500,LGPL-3.0,active,modular multilingual TTS; unit-selection and HMM reference
+matplotlib/matplotlib,https://github.com/matplotlib/matplotlib,21k,PSF,active,matplotlib: charting if Elsyia visualizes usage stats
+mattdiamond/Recorderjs,https://github.com/mattdiamond/Recorderjs,5000,MIT,stale,classic mic recorder; simple getUserMedia capture reference
+mattermost/mattermost,https://github.com/mattermost/mattermost,30k,AGPL-3.0,active,Mattermost: self-hosted chat patterns; websocket scaling reference for Elsyia
+max-mapper/menubar,https://github.com/max-mapper/menubar,7000,MIT,active,Tray-anchored menubar window; patterns for Elsyia's tray-resident UI
+mckaywrigley/chatbot-ui,https://github.com/mckaywrigley/chatbot-ui,25k,MIT,stale,classic ChatGPT clone; early streaming-chat reference
+mdx-js/mdx,https://github.com/mdx-js/mdx,17000,MIT,active,Markdown plus JSX; rich response rendering
+meetecho/janus-gateway,https://github.com/meetecho/janus-gateway,9000,GPL-3.0,active,WebRTC gateway; plugin-based media server debugging reference
+meetfranz/franz,https://github.com/meetfranz/franz,6000,GPL-3.0,stale,Archived service aggregator; legacy multi-webview reference
+megahertz/electron-log,https://github.com/megahertz/electron-log,2000,MIT,active,Multi-transport structured logging across main and renderer processes for diagnosing Elsyia runtime issues
+meilisearch/meilisearch,https://github.com/meilisearch/meilisearch,50k,MIT,active,instant search engine; fast local search patterns for Elsyia's UI
+mem0ai/mem0,https://github.com/mem0ai/mem0,35k,Apache-2.0,active,long-term AI memory layer; reference architecture for Elsyia's persistent memory
+mem0ai/openmemory,https://github.com/mem0ai/openmemory,8k,Apache-2.0,active,open memory layer; unified memory API patterns for Elsyia
+memcached/memcached,https://github.com/memcached/memcached,13k,BSD-3,active,memcached: alternative cache semantics for Elsyia performance work
+mermaid-js/mermaid,https://github.com/mermaid-js/mermaid,75000,MIT,active,Diagrams from text; diagram rendering in responses
+meta-llama/llama-cookbook,https://github.com/meta-llama/llama-cookbook,18k,MIT,active,official Llama usage recipes; prompt and RAG patterns for Elsyia's llama3.2 default
+meta-pytorch/torchtune,https://github.com/meta-pytorch/torchtune,6k,BSD-3-Clause,active,PyTorch-native LLM fine-tuning; reference for post-training Elsyia's models
+meyda/meyda,https://github.com/meyda/meyda,2500,MIT,active,browser audio features; client-side audio analysis
+mhammond/pywin32,https://github.com/mhammond/pywin32,4k,PSF,active,"pywin32: Win32 API access from Python; window control, registry and COM patterns for Elsyia on Windows"
+microsoft/autogen,https://github.com/microsoft/autogen,35k,MIT,stale,original multi-agent framework; conversation-pattern reference for Elsyia's agent flows
+microsoft/botbuilder-python,https://github.com/microsoft/botbuilder-python,300,MIT,active,BotBuilder Python: dialog patterns portable to Elsyia's assistant loop
+microsoft/DNS-Challenge,https://github.com/microsoft/DNS-Challenge,2500,MIT,active,deep noise suppression datasets and baselines; evaluate denoisers
+microsoft/fast,https://github.com/microsoft/fast,12000,MIT,active,Web component system; design-system component patterns
+microsoft/graphrag,https://github.com/microsoft/graphrag,25k,MIT,active,graph-based RAG; reference for Elsyia's multi-hop memory retrieval
+microsoft/monaco-editor,https://github.com/microsoft/monaco-editor,42000,MIT,active,VS Code editor in the browser; code-block rendering reference
+microsoft/msix-packaging,https://github.com/microsoft/msix-packaging,2k,MIT,active,MSIX SDK: authoritative reference for the .appx container format Elsyia ships to the Store
+microsoft/onnxruntime,https://github.com/microsoft/onnxruntime,15000,MIT,active,runtime behind openWakeWord and piper; debug onnx inference crashes
+microsoft/onnxruntime-genai,https://github.com/microsoft/onnxruntime-genai,2k,MIT,active,ONNX generative AI runtime; alternative local inference path to compare with Ollama
+microsoft/playwright,https://github.com/microsoft/playwright,75000,Apache-2.0,active,E2E testing with first-class Electron support; Elsyia overlay automation
+microsoft/playwright-python,https://github.com/microsoft/playwright-python,8k,Apache-2.0,active,Playwright Python: end-to-end tests driving Elsyia's API like a real client
+microsoft/powertoys,https://github.com/microsoft/powertoys,115000,MIT,active,Windows utilities including Always on Top and Keyboard Manager; directly relevant to Elsyia's Windows features
+microsoft/promptflow,https://github.com/microsoft/promptflow,12k,MIT,active,prompt workflow dev; DAG-based prompt debugging for Elsyia
+microsoft/pyright,https://github.com/microsoft/pyright,14k,MIT,active,microsoft/pyright: type checking Elsyia-adjacent Python; complements mypy
+microsoft/pyrit,https://github.com/microsoft/pyrit,3k,MIT,active,AI red-teaming toolkit; adversarial-test patterns for Elsyia
+microsoft/semantic-kernel,https://github.com/microsoft/semantic-kernel,25k,MIT,active,enterprise agent SDK; planner and plugin patterns for Elsyia
+microsoft/TaskWeaver,https://github.com/microsoft/TaskWeaver,8k,MIT,active,code-first agent framework; plugin/codegen patterns for Elsyia's skills
+microsoft/terminal,https://github.com/microsoft/terminal,96000,MIT,active,Windows Terminal; exemplary Windows desktop app UX
+microsoft/TypeChat,https://github.com/microsoft/TypeChat,8k,MIT,active,natural language to typed objects; schema-driven parsing patterns for Elsyia intents
+microsoft/typescript,https://github.com/microsoft/typescript,105000,Apache-2.0,active,Type system; strict-mode patterns for Elsyia's frontend code
+microsoft/UniSpeech,https://github.com/microsoft/UniSpeech,800,MIT,active,universal speech representations; SSL model reference
+microsoft/vscode,https://github.com/microsoft/vscode,170000,MIT,active,"Gold-standard Electron architecture: window management, IPC and extension-host patterns for Elsyia"
+microsoft/vscode-js-debug,https://github.com/microsoft/vscode-js-debug,3000,MIT,active,JavaScript debugger; breakpoints in Electron main and renderer from VS Code
+microsoft/windowsappsdk,https://github.com/microsoft/windowsappsdk,3000,MIT,active,Windows App SDK; native Windows API reference for Elsyia's platform features
+mikaelbr/node-notifier,https://github.com/mikaelbr/node-notifier,4000,MIT,active,Cross-platform native notifications; Windows toast patterns for Elsyia
+mikepenz/release-changelog-builder-action,https://github.com/mikepenz/release-changelog-builder-action,1k,Apache-2.0,active,changelog builder: release notes generation for Elsyia versions
+mikf/gallery-dl,https://github.com/mikf/gallery-dl,9k,GPL-2.0,active,gallery-dl: media download patterns for Elsyia's Instagram/social media handling
+milkdown/milkdown,https://github.com/milkdown/milkdown,11000,MIT,active,Plugin-driven markdown editor; editor architecture patterns
+ming024/FastSpeech2,https://github.com/ming024/FastSpeech2,2500,MIT,active,non-autoregressive TTS; speed and robustness reference
+minio/minio,https://github.com/minio/minio,54k,AGPL-3.0,active,MinIO: S3-compatible local storage; artifact-store patterns for Elsyia recordings
+Mintplex-Labs/anything-llm,https://github.com/Mintplex-Labs/anything-llm,45k,MIT,active,all-in-one RAG desktop app; closest open analog to Elsyia's local-first assistant
+mir-dataset-loaders/mirdata,https://github.com/mir-dataset-loaders/mirdata,800,MIT,active,dataset loaders; reproducible audio eval datasets
+craffel/mir_eval,https://github.com/mir-evaluation/mir_eval,1500,MIT,active,MIR metrics; evaluate transcription and alignment quality
+mistralai/client-python,https://github.com/mistralai/client-python,1k,Apache-2.0,active,official Mistral SDK; retry/streaming patterns for Elsyia's provider fallbacks
+mistralai/mistral-inference,https://github.com/mistralai/mistral-inference,8k,Apache-2.0,active,official Mistral inference code; reference for Mistral-family behavior in Elsyia
+mit-han-lab/llm-awq,https://github.com/mit-han-lab/llm-awq,1.5k,MIT,stale,original AWQ implementation; historical quantization reference
+mitmproxy/mitmproxy,https://github.com/mitmproxy/mitmproxy,40k,MIT,active,mitmproxy: intercept Elsyia's backend traffic to debug OAuth and cloud-API failures
+mjhea0/awesome-fastapi,https://github.com/mjhea0/awesome-fastapi,3k,MIT,active,awesome-fastapi: curated FastAPI resources for Elsyia backend development
+ml5js/ml5-library,https://github.com/ml5js/ml5-library,8000,MIT,active,Friendly ML in the browser; sound-classification patterns adjacent to wake-word UI
+mlc-ai/mlc-llm,https://github.com/mlc-ai/mlc-llm,20k,Apache-2.0,active,universal LLM deployment (WebGPU/mobile); portability patterns if Elsyia ever leaves Ollama
+mlc-ai/xgrammar,https://github.com/mlc-ai/xgrammar,5k,Apache-2.0,active,efficient structured generation; grammar-constrained decoding for Elsyia's tool calls
+mlflow/mlflow,https://github.com/mlflow/mlflow,20k,Apache-2.0,active,ML lifecycle tracking; experiment patterns for Elsyia's model tuning
+mobxjs/mobx,https://github.com/mobxjs/mobx,28000,MIT,active,Reactive state; observable patterns
+mochajs/mocha,https://github.com/mochajs/mocha,22000,MIT,active,Test framework; async test patterns
+modal-labs/modal-client,https://github.com/modal-labs/modal-client,3k,Apache-2.0,active,serverless compute; burst-compute patterns for Elsyia's heavy jobs
+modelcontextprotocol/inspector,https://github.com/modelcontextprotocol/inspector,3k,MIT,active,MCP debugging UI; reference for debugging Elsyia's tool calls
+modelcontextprotocol/python-sdk,https://github.com/modelcontextprotocol/python-sdk,5k,MIT,active,official MCP Python SDK; reference for Elsyia's tool/plugin protocol
+modelcontextprotocol/servers,https://github.com/modelcontextprotocol/servers,10k,MIT,active,reference MCP servers; ready-made tool patterns for Elsyia's plugins
+modelcontextprotocol/typescript-sdk,https://github.com/modelcontextprotocol/typescript-sdk,3k,MIT,active,official MCP TS SDK; reference for Elsyia's Electron-side tool wiring
+modelscope/ClearerVoice-Studio,https://github.com/modelscope/ClearerVoice-Studio,800,MIT,active,speech enhancement studio; denoise and separation utilities
+modelscope/FunASR,https://github.com/modelscope/FunASR,7000,Apache-2.0,active,SenseVoice and FSMN-VAD models; multilingual STT alternative
+modelscope/ms-swift,https://github.com/modelscope/ms-swift,3k,Apache-2.0,active,fine-tuning and deployment toolkit; reference for model iteration
+ModelTC/lightllm,https://github.com/ModelTC/lightllm,1.5k,Apache-2.0,stale,lightweight Python LLM server; minimal serving-loop patterns
+modernweb-dev/web,https://github.com/modernweb-dev/web,3000,MIT,active,Web Test Runner; real-browser unit testing alternative
+mongoengine/mongoengine,https://github.com/mongoengine/mongoengine,4k,MIT,active,mongoengine: ODM patterns if Elsyia uses document storage
+MontrealCorpusTools/Montreal-Forced-Aligner,https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner,1500,MIT,active,forced alignment; word-timing ground truth
+mosaicml/llm-foundry,https://github.com/mosaicml/llm-foundry,6k,Apache-2.0,active,LLM training codebase; reference for model behavior at the source
+motiondivision/motion,https://github.com/motiondivision/motion,26000,MIT,active,Animation library; reference for Elsyia overlay transitions and micro-interactions
+mozilla-ai/llamafile,https://github.com/mozilla-ai/llamafile,22k,Apache-2.0,active,single-file LLM executables; alternative local model packaging to compare against Elsyia's Ollama approach
+mozilla/DeepSpeech,https://github.com/mozilla/DeepSpeech,26000,MPL-2.0,stale,archived Mozilla STT; legacy inference patterns for offline STT
+mpdavis/python-jose,https://github.com/mpdavis/python-jose,2k,MIT,active,python-jose: JWT handling patterns if Elsyia issues local tokens
+mrdoob/three.js,https://github.com/mrdoob/three.js,105000,MIT,active,3D engine; 3D avatar and effects in the overlay
+msgpack/msgpack-python,https://github.com/msgpack/msgpack-python,2k,Apache-2.0,active,msgpack: compact serialization for Elsyia's local IPC
+mswjs/msw,https://github.com/mswjs/msw,17000,MIT,active,API mocking; mock Elsyia's FastAPI backend in frontend tests
+MTG/essentia,https://github.com/MTG/essentia,2500,AGPL-3.0,active,C++ audio analysis; production feature extraction
+MTG/essentia.js,https://github.com/MTG/essentia.js,400,AGPL-3.0,active,essentia in browser; client-side audio analysis for overlay
+muaz-khan/recordrtc,https://github.com/muaz-khan/recordrtc,9000,MIT,active,Media recording library; getUserMedia capture patterns
+muaz-khan/webrtc-experiment,https://github.com/muaz-khan/webrtc-experiment,6000,MIT,active,getUserMedia and WebRTC demos; edge-case reference
+mudler/LocalAI,https://github.com/mudler/LocalAI,32k,MIT,active,OpenAI-compatible local model server; drop-in alternative to debug Elsyia's Ollama dependency
+mui/material-ui,https://github.com/mui/material-ui,95000,MIT,active,Full component suite; data-dense UI patterns
+mumble-voip/mumble,https://github.com/mumble-voip/mumble,9000,BSD-3-Clause,active,open-source VoIP; Opus voice pipeline debugging
+MycroftAI/mimic1,https://github.com/MycroftAI/mimic1,800,Apache-2.0,stale,Mycroft unit-selection TTS; compact voice building
+MycroftAI/mimic3,https://github.com/MycroftAI/mimic3,1500,Apache-2.0,stale,mycroft neural TTS; archived but useful TTS-server patterns
+MycroftAI/mycroft-core,https://github.com/MycroftAI/mycroft-core,7000,Apache-2.0,stale,classic voice assistant; skill and plugin architecture patterns
+MycroftAI/mycroft-precise,https://github.com/MycroftAI/mycroft-precise,1500,Apache-2.0,stale,precise wake-word runner; legacy runner patterns
+myshell-ai/MeloTTS,https://github.com/myshell-ai/MeloTTS,9000,MIT,active,fast multilingual CPU TTS; low-latency piper alternative
+myshell-ai/OpenVoice,https://github.com/myshell-ai/OpenVoice,14000,MIT,active,instant voice cloning; clone a voice for Elsyia responses
+n8n-io/n8n,https://github.com/n8n-io/n8n,130k,Sustainable-Use,active,workflow automation; node-based orchestration patterns for Elsyia's automations
+nanostores/nanostores,https://github.com/nanostores/nanostores,7000,MIT,active,Tiny state manager; minimal store patterns
+nari-labs/dia,https://github.com/nari-labs/dia,25000,Apache-2.0,active,1.6B dialogue TTS; two-speaker conversation synthesis
+nateshmbhat/pyttsx3,https://github.com/nateshmbhat/pyttsx3,3500,MPL-2.0,active,offline OS TTS via SAPI and NSSpeech; zero-dependency fallback voice
+nativefier/nativefier,https://github.com/nativefier/nativefier,34000,MIT,active,Wrap web apps as Electron apps; Electron wrapping patterns
+nats-io/nats-server,https://github.com/nats-io/nats-server,18k,Apache-2.0,active,NATS: lightweight messaging; event-bus patterns for Elsyia services
+ncipollo/release-action,https://github.com/ncipollo/release-action,3k,MIT,active,release-action: alternative release publisher for Elsyia's workflow
+neonbjb/tortoise-tts,https://github.com/neonbjb/tortoise-tts,9000,Apache-2.0,active,high-quality slow TTS; quality ceiling reference
+NeonGeckoCom/NeonCore,https://github.com/NeonGeckoCom/NeonCore,300,Apache-2.0,active,neon AI assistant core; distributed skill patterns
+neuml/txtai,https://github.com/neuml/txtai,9k,Apache-2.0,active,embeddings database; lightweight semantic-search patterns for Elsyia
+neutralinojs/neutralinojs,https://github.com/neutralinojs/neutralinojs,11000,MIT,active,Lightweight desktop framework; minimal-footprint alternative reference
+nilbuild/driver.js,https://github.com/nilbuild/driver.js,25000,MIT,active,Product tours; onboarding overlay patterns for Elsyia
+nithinmurali/pygsheets,https://github.com/nithinmurali/pygsheets,2k,MIT,active,pygsheets: Sheets API patterns if Elsyia adds spreadsheet tools
+nlkitai/nlux,https://github.com/nlkitai/nlux,5k,MIT,active,React conversational UI; embeddable chat components for Elsyia
+nmslib/hnswlib,https://github.com/nmslib/hnswlib,5k,Apache-2.0,stale,HNSW index library; reference for Elsyia's vector-index tuning
+noamgat/lm-format-enforcer,https://github.com/noamgat/lm-format-enforcer,2k,MIT,active,format-enforcing decoding; token-level JSON enforcement for Elsyia
+nocodb/nocodb,https://github.com/nocodb/nocodb,54k,AGPL-3.0,active,NocoDB: spreadsheet-DB UI over Elsyia's SQLite during development
+node-ffi-napi/node-ffi-napi,https://github.com/node-ffi-napi/node-ffi-napi,1000,MIT,active,Call Win32 DLLs from Node; escape hatch for Windows APIs Electron cannot reach
+node-ffi-napi/ref-napi,https://github.com/node-ffi-napi/ref-napi,500,MIT,active,C type bindings for ffi; Win32 struct marshaling companion
+node-webrtc/node-webrtc,https://github.com/node-webrtc/node-webrtc,2000,MIT,active,Native WebRTC in Node; non-browser WebRTC reference
+nomic-ai/gpt4all,https://github.com/nomic-ai/gpt4all,72k,MIT,active,local LLM desktop ecosystem; model download/quant handling patterns for Elsyia's local fallback
+notion-enhancer/notion-enhancer,https://github.com/notion-enhancer/notion-enhancer,3000,AGPL-3.0,active,Electron app modding via preload injection; preload-script techniques relevant to Elsyia
+nrwl/nx,https://github.com/nrwl/nx,25000,MIT,active,Monorepo tooling; workspace orchestration patterns
+nsis-dev/nsis,https://github.com/nsis-dev/nsis,2k,Zlib,active,NSIS: scriptable installer system behind Elsyia's Setup exe; silent-install debugging
+Nuitka/Nuitka,https://github.com/Nuitka/Nuitka,11k,Apache-2.0,active,Nuitka: alternative Python compiler; comparison point when PyInstaller onefile behavior misbehaves
+numpy/numpy,https://github.com/numpy/numpy,29k,BSD-3,active,NumPy: array patterns under Elsyia audio processing; also a classic PyInstaller datas pitfall
+nut-tree/nut.js,https://github.com/nut-tree/nut.js,3000,MIT,active,Maintained desktop automation; keyboard and mouse control patterns
+NVIDIA/NeMo,https://github.com/NVIDIA-NeMo/Speech,12000,Apache-2.0,active,ASR and TTS toolkit; FastPitch and HiFi-GAN TTS reference
+NVIDIA/BigVGAN,https://github.com/NVIDIA/BigVGAN,1500,CC-BY-NC-4.0,active,universal vocoder; large-scale vocoding quality
+NVIDIA/garak,https://github.com/NVIDIA/garak,5k,Apache-2.0,active,LLM vulnerability scanner; red-team patterns for Elsyia's prompt injection surface
+NVIDIA/tacotron2,https://github.com/NVIDIA/tacotron2,6000,BSD-3-Clause,active,mel-spectrogram TTS; classic TTS debugging baseline
+NVIDIA/TensorRT,https://github.com/NVIDIA/TensorRT,11000,Apache-2.0,active,GPU inference optimizer; whisper TensorRT acceleration path
+NVIDIA/TensorRT-LLM,https://github.com/NVIDIA/TensorRT-LLM,12k,Apache-2.0,active,NVIDIA optimized inference; reference for GPU-side performance debugging of Elsyia's models
+NVIDIA/waveglow,https://github.com/NVIDIA/waveglow,6000,BSD-3-Clause,active,flow vocoder; likelihood-based synthesis reference
+nwjs/nw.js,https://github.com/nwjs/nw.js,7000,MIT,active,NW.js runtime; alternative Node-plus-Chromium architecture
+oauthlib/oauthlib,https://github.com/oauthlib/oauthlib,3k,BSD-3,active,oauthlib: OAuth2 primitives; debugging token exchange errors in Elsyia's Google login
+oblador/loki,https://github.com/oblador/loki,2000,MIT,stale,Archived visual regression tester; legacy reference
+octalmage/robotjs,https://github.com/octalmage/robotjs,10000,MIT,stale,Archived desktop automation; legacy global input reference
+oframe/ogl,https://github.com/oframe/ogl,9000,MIT,active,Minimal WebGL; lightweight GPU effects
+ogx-ai/ogx,https://github.com/ogx-ai/ogx,8.4k,MIT,active,OGX = renamed Llama Stack (ex meta-llama/llama-stack); OpenAI-compatible agentic API server patterns for Elsyia's provider layer
+OHF-Voice/micro-wake-word,https://github.com/OHF-Voice/micro-wake-word,800,Apache-2.0,active,tflite-micro wake word; tiny-model training pipeline
+OHF-Voice/piper1-gpl,https://github.com/OHF-Voice/piper1-gpl,1500,GPL-3.0,active,continued piper fork; upstream fixes for piper bugs
+OHF-Voice/wyoming,https://github.com/OHF-Voice/wyoming,600,MIT,active,"voice-assistant IPC protocol; split STT, TTS and wake across processes"
+OHF-Voice/wyoming-faster-whisper,https://github.com/OHF-Voice/wyoming-faster-whisper,300,MIT,active,wyoming faster-whisper server; network STT service pattern
+OHF-Voice/wyoming-piper,https://github.com/OHF-Voice/wyoming-piper,400,MIT,active,wyoming piper TTS server; network TTS service pattern
+oliverschwendener/ueli,https://github.com/oliverschwendener/ueli,4000,MIT,active,Cross-platform launcher overlay; plugin-based overlay architecture
+ollama/ollama,https://github.com/ollama/ollama,140k,MIT,active,reference for Ollama server behavior when diagnosing Elsyia's unreachable local model server and retry/backoff logic
+ollama/ollama-js,https://github.com/ollama/ollama-js,3k,MIT,active,official JS client patterns for calling Ollama from Elsyia's Electron frontend
+ollama/ollama-python,https://github.com/ollama/ollama-python,4k,MIT,active,official Python client patterns for robust Ollama calls from Elsyia's FastAPI backend
+ollama4j/ollama4j,https://github.com/ollama4j/ollama4j,800,MIT,active,Java Ollama client showing cross-language retry and streaming conventions for local LLM servers
+onnx/onnx,https://github.com/onnx/onnx,18000,Apache-2.0,active,model format spec; debug onnx export and version mismatches
+oobabooga/textgen,https://github.com/oobabooga/textgen,45k,AGPL-3.0,active,Gradio LLM frontend; prompt-template and sampler-setting conventions useful when Elsyia misbehaves
+open-telemetry/opentelemetry-python,https://github.com/open-telemetry/opentelemetry-python,2k,Apache-2.0,active,OpenTelemetry Python: distributed tracing across Elsyia's voice pipeline stages
+open-webui/open-webui,https://github.com/open-webui/open-webui,100k,MIT,active,OpenAI-compatible API gateway patterns Elsyia can mimic when fronting Ollama/OpenRouter/Gemini
+openai/evals,https://github.com/openai/evals,12k,MIT,active,LLM eval framework; regression-test patterns for Elsyia's responses
+openai/jukebox,https://github.com/openai/jukebox,12000,MIT,stale,music generation; hierarchical audio synthesis reference
+openai/openai-agents-js,https://github.com/openai/openai-agents-js,3k,MIT,active,JS agents SDK; patterns for Elsyia's Electron-side agent logic
+openai/openai-agents-python,https://github.com/openai/openai-agents-python,8k,MIT,active,official OpenAI agents SDK; guardrail/handoff patterns for Elsyia's agent layer
+openai/openai-node,https://github.com/openai/openai-node,10k,Apache-2.0,active,official OpenAI Node SDK; client patterns for Elsyia's Electron side
+openai/openai-python,https://github.com/openai/openai-python,28k,Apache-2.0,active,official OpenAI SDK; retry/streaming client patterns for Elsyia's fallbacks
+openai/openai-realtime-console,https://github.com/openai/openai-realtime-console,4000,MIT,active,realtime speech-to-speech demo; websocket audio protocol reference
+openai/swarm,https://github.com/openai/swarm,18k,MIT,stale,lightweight agent handoffs; minimal agent-routing reference (superseded by Agents SDK)
+openai/tiktoken,https://github.com/openai/tiktoken,15k,MIT,active,BPE tokenizer; essential for Elsyia's token counting and cost estimation
+openai/whisper,https://github.com/openai/whisper,88000,MIT,active,reference implementation for STT accuracy and latency baselines when debugging faster-whisper discrepancies
+OpenBMB/ChatDev,https://github.com/OpenBMB/ChatDev,30k,Apache-2.0,active,software-company agents; multi-role agent chat patterns
+opencv/opencv,https://github.com/opencv/opencv,80000,Apache-2.0,active,Includes opencv.js; canonical CV algorithms behind browser pipelines
+OpenHands/OpenHands,https://github.com/OpenHands/OpenHands,60k,MIT,active,autonomous software agents; sandbox tool-use patterns for Elsyia
+openlit/openlit,https://github.com/openlit/openlit,3k,Apache-2.0,active,OpenTelemetry LLM instrumentation; auto-instrumentation patterns for Elsyia
+OpenNMT/CTranslate2,https://github.com/OpenNMT/CTranslate2,4500,MIT,active,inference engine behind faster-whisper; debug quantization and threading issues
+openstack/stevedore,https://github.com/openstack/stevedore,400,Apache-2.0,active,stevedore: entry-point plugin loading patterns for Elsyia's extensible tool registry
+openvinotoolkit/openvino,https://github.com/openvinotoolkit/openvino,9000,Apache-2.0,active,CPU inference toolkit; accelerate STT and TTS on Intel CPUs
+OpenVoiceOS/ovos-core,https://github.com/OpenVoiceOS/ovos-core,800,Apache-2.0,active,mycroft successor; modern plugin architecture reference
+OptimalScale/LMFlow,https://github.com/OptimalScale/LMFlow,9k,Apache-2.0,stale,extensible LLM toolkit; fine-tuning and inference patterns
+ory/hydra,https://github.com/ory/hydra,22k,Apache-2.0,active,Ory Hydra: OAuth2 server patterns; understanding the provider side of Elsyia's Google flow
+pact-foundation/pact-python,https://github.com/pact-foundation/pact-python,300,MIT,active,Pact Python: contract-testing patterns for Elsyia's frontend-backend API boundary
+pallets/click,https://github.com/pallets/click,15k,BSD-3,active,Click: CLI patterns for Elsyia backend management commands and debug utilities
+pallets/flask,https://github.com/pallets/flask,68k,BSD-3,active,Flask: minimal-API contrast reference when simplifying Elsyia endpoints or debugging WSGI vs ASGI issues
+pallets/quart,https://github.com/pallets/quart,4k,BSD-3,active,Quart: asyncio Flask; async web patterns portable to Elsyia's FastAPI services
+pandas-dev/pandas,https://github.com/pandas-dev/pandas,45k,BSD-3,active,pandas: data-wrangling reference for Elsyia analytics features
+paradedb/paradedb,https://github.com/paradedb/paradedb,8k,AGPL-3.0,active,ParadeDB: Postgres search analytics; Elsyia memory-search option
+ParisNeo/lollms-webui,https://github.com/ParisNeo/lollms-webui,5k,Apache-2.0,active,multi-binding LLM UI; backend-abstraction patterns for Elsyia's providers
+parro-it/electron-localshortcut,https://github.com/parro-it/electron-localshortcut,600,MIT,stale,Archived per-window shortcuts; canonical local-shortcut patterns
+payloadcms/payload,https://github.com/payloadcms/payload,34k,MIT,active,Payload CMS: typed content APIs; schema-design reference for Elsyia
+pd4d10/bytemd,https://github.com/pd4d10/bytemd,9000,MIT,active,Markdown editor and viewer; response rendering for Elsyia
+pdbpp/pdbpp,https://github.com/pdbpp/pdbpp,3k,BSD-3,active,pdbpp: better PDB; interactive debugging of Elsyia backend logic
+pdm-project/pdm,https://github.com/pdm-project/pdm,9k,MIT,active,PDM: PEP 582 patterns; alternative lockfile debugging when uv resolution surprises
+peers/peerjs,https://github.com/peers/peerjs,13000,MIT,active,WebRTC abstraction; peer-connection patterns
+pantsbuild/pex,https://github.com/pex-tool/pex,3k,Apache-2.0,active,PEX: single-file Python executables; alternative distribution model for the Elsyia backend
+pgvector/pgvector,https://github.com/pgvector/pgvector,15k,PostgreSQL,active,vector search in Postgres; reference if Elsyia stores memory in SQL
+piccolo-orm/piccolo,https://github.com/piccolo-orm/piccolo,2k,MIT,active,Piccolo: lightweight async ORM alternative for Elsyia's local data
+Picovoice/cheetah,https://github.com/Picovoice/cheetah,800,Apache-2.0,active,streaming on-device STT engine; low-latency alternative to whisper streaming
+Picovoice/cobra,https://github.com/Picovoice/cobra,600,Apache-2.0,active,on-device VAD engine; compare VAD accuracy on noisy mic input
+Picovoice/eagle,https://github.com/Picovoice/eagle,300,Apache-2.0,active,speaker recognition engine; voice-ID for multi-user Elsyia
+Picovoice/octopus,https://github.com/Picovoice/octopus,200,Apache-2.0,active,wake-word indexing and search; audio search patterns
+Picovoice/orca,https://github.com/Picovoice/orca,400,Apache-2.0,active,streaming on-device TTS; edge TTS latency reference
+Picovoice/porcupine,https://github.com/Picovoice/porcupine,3500,Apache-2.0,active,commercial-grade wake word; accuracy benchmark for openWakeWord
+pipecat-ai/pipecat,https://github.com/pipecat-ai/pipecat,10000,BSD-2-Clause,active,realtime voice-AI framework; STT-LLM-TTS orchestration patterns
+pixijs/pixijs,https://github.com/pixijs/pixijs,45000,MIT,active,2D WebGL renderer; high-performance overlay graphics for Elsyia's assistant UI
+pjsip/pjproject,https://github.com/pjsip/pjproject,3000,GPL-2.0,active,SIP and VoIP stack; audio transport patterns
+Plachtaa/VALL-E-X,https://github.com/Plachtaa/VALL-E-X,7000,MIT,active,cross-lingual zero-shot TTS; multilingual cloning patterns
+plotly/plotly.py,https://github.com/plotly/plotly.py,17k,MIT,active,plotly.py: interactive charts alternative for Elsyia dashboards
+pmndrs/drei,https://github.com/pmndrs/drei,12000,MIT,active,three.js helpers; 3D overlay effect building blocks
+pmndrs/jotai,https://github.com/pmndrs/jotai,20000,MIT,active,Atomic state; fine-grained overlay state patterns
+pmndrs/react-spring,https://github.com/pmndrs/react-spring,29000,MIT,active,Physics-based animation; natural motion for Elsyia's assistant UI
+pmndrs/react-three-fiber,https://github.com/pmndrs/react-three-fiber,29000,MIT,active,React renderer for three.js; 3D assistant avatar patterns
+pmndrs/valtio,https://github.com/pmndrs/valtio,9000,MIT,active,Proxy-based state; mutable-style state patterns
+pmndrs/zustand,https://github.com/pmndrs/zustand,50000,MIT,active,Minimal React state; candidate store for Elsyia overlay UI state
+pndurette/gTTS,https://github.com/pndurette/gTTS,8000,MIT,active,Google Translate TTS client; simplest cloud TTS fallback
+pnpm/pnpm,https://github.com/pnpm/pnpm,31000,MIT,active,Fast package manager; disk-efficient installs for Elsyia's toolchain
+pola-rs/polars,https://github.com/pola-rs/polars,34k,MIT,active,Polars: fast dataframes if Elsyia crunches usage data
+Portkey-AI/gateway,https://github.com/Portkey-AI/gateway,5k,MIT,active,AI gateway with guardrails; fallback/load-balance patterns for Elsyia's providers
+postmanlabs/newman,https://github.com/postmanlabs/newman,7k,Apache-2.0,active,Newman: CLI Postman collections; scripted smoke tests for Elsyia's packaged backend
+PowerShell/PowerShell,https://github.com/PowerShell/PowerShell,46k,MIT,active,PowerShell: automation scripts Elsyia uses for install and diagnostics on Windows
+praat/praat,https://github.com/praat/praat.github.io,1500,GPL-3.0,active,phonetics software; analyze TTS prosody issues
+pre-commit/pre-commit,https://github.com/pre-commit/pre-commit,14k,MIT,active,pre-commit: hook framework keeping Elsyia commits clean
+preactjs/preact,https://github.com/preactjs/preact,37000,MIT,active,Lightweight React alternative; compat patterns
+PrefectHQ/marvin,https://github.com/PrefectHQ/marvin,6k,Apache-2.0,active,AI engineering framework; structured-task patterns for Elsyia's backend
+prefecthq/prefect,https://github.com/prefecthq/prefect,19k,Apache-2.0,active,Prefect: workflow orchestration patterns if Elsyia chains multi-step agent tasks
+prismjs/prism,https://github.com/prismjs/prism,13000,MIT,active,Syntax highlighting; lightweight code highlighting
+PrithivirajDamodaran/FlashRank,https://github.com/PrithivirajDamodaran/FlashRank,2k,Apache-2.0,active,lightweight rerankers; reference for Elsyia's retrieval reranking
+processing/p5.js,https://github.com/processing/p5.js,21000,LGPL-2.1,active,Creative coding canvas; rapid overlay-prototype rendering
+processing/p5.js-sound,https://github.com/processing/p5.js-sound,1000,LGPL-2.1,active,browser audio synthesis; overlay sound-effect utilities
+prometheus/client_python,https://github.com/prometheus/client_python,4k,Apache-2.0,active,"Prometheus client: metrics for Elsyia latency, error rates and model-call counts"
+prompt-toolkit/python-prompt-toolkit,https://github.com/prompt-toolkit/python-prompt-toolkit,10k,BSD-3,active,prompt_toolkit: rich CLI prompts for Elsyia's terminal utilities
+promptfoo/promptfoo,https://github.com/promptfoo/promptfoo,12k,MIT,active,prompt testing/red-teaming; CI patterns for Elsyia's prompt changes
+PromtEngineer/localGPT,https://github.com/PromtEngineer/localGPT,18k,MIT,stale,local RAG on private docs; historical patterns for Elsyia's local retrieval
+prosemirror/prosemirror,https://github.com/prosemirror/prosemirror,9000,MIT,active,Toolkit for rich text editors; document-model reference
+protectai/llm-guard,https://github.com/protectai/llm-guard,3k,Apache-2.0,active,LLM security scanner; sanitization patterns for Elsyia's inputs/outputs
+protectai/rebuff,https://github.com/protectai/rebuff,2k,MIT,stale,prompt-injection detection; historical defense reference for Elsyia
+protocolbuffers/protobuf,https://github.com/protocolbuffers/protobuf,68k,BSD-3,active,protobuf: schema evolution for any Elsyia IPC protocol
+psf/black,https://github.com/psf/black,39k,MIT,active,Black: formatter reference for Elsyia backend style
+psf/requests,https://github.com/psf/requests,52k,Apache-2.0,active,Requests: sync HTTP idioms and session/retry patterns used across Elsyia backend integrations
+punkpeye/awesome-mcp-servers,https://github.com/punkpeye/awesome-mcp-servers,15k,unknown,active,curated MCP server list; discovery source for Elsyia tool integrations
+puppeteer/puppeteer,https://github.com/puppeteer/puppeteer,90000,MIT,active,Headless Chrome automation; drives Electron for smoke tests
+pusher/pusher-http-python,https://github.com/pusher/pusher-http-python,300,MIT,active,Pusher: realtime push patterns for Elsyia event delivery
+pyannote/pyannote-audio,https://github.com/pyannote/pyannote-audio,10000,MIT,active,diarization and VAD toolkit; debug speaker-turn segmentation
+pyotp/pyotp,https://github.com/pyauth/pyotp,3k,MIT,active,pyotp: TOTP patterns if Elsyia adds two-factor to any cloud feature
+pyca/bcrypt,https://github.com/pyca/bcrypt,1k,Apache-2.0,active,bcrypt: password-hashing reference if Elsyia adds local user accounts
+pyca/cryptography,https://github.com/pyca/cryptography,7k,Apache-2.0,active,pyca/cryptography: packaging and OpenSSL-binding notes for the library behind Elsyia's Fernet memory encryption
+pyca/pyopenssl,https://github.com/pyca/pyopenssl,2k,Apache-2.0,active,pyOpenSSL: TLS debugging when Elsyia's backend hits certificate errors calling cloud APIs
+PyCQA/flake8,https://github.com/PyCQA/flake8,4k,MIT,active,flake8: lint rules catching Elsyia backend issues pre-commit
+pydantic/logfire,https://github.com/pydantic/logfire,3k,MIT,active,Logfire: Pydantic-native observability; fits Elsyia's FastAPI stack
+pydantic/pydantic,https://github.com/pydantic/pydantic,25k,MIT,active,data validation; schema backbone for Elsyia's structured LLM outputs
+pydantic/pydantic-ai,https://github.com/pydantic/pydantic-ai,12k,MIT,active,type-safe agent framework; structured-output agent patterns for Elsyia
+pydantic/pydantic-settings,https://github.com/pydantic/pydantic-settings,2k,MIT,active,pydantic-settings: env-based config patterns for Elsyia backend settings management
+pyinstaller/pyinstaller,https://github.com/pyinstaller/pyinstaller,13k,GPL-2.0,active,"PyInstaller: THE reference for fixing frozen-backend crashes; hooks, hidden imports, datas bundling for Elsyia"
+pyinstaller/pyinstaller-hooks-contrib,https://github.com/pyinstaller/pyinstaller-hooks-contrib,600,Apache-2.0,active,"Community PyInstaller hooks: fixes for numpy, onnxruntime, cryptography and friends that Elsyia bundles"
+PyCQA/pylint,https://github.com/pylint-dev/pylint,6k,GPL-2.0,active,pylint: deeper static analysis for Elsyia's Python
+pypa/build,https://github.com/pypa/build,1k,MIT,active,pypa/build: PEP 517 builds; reproducible Elsyia backend artifacts
+ofek/hatch,https://github.com/pypa/hatch,7k,MIT,active,Hatch: Python project manager; env/lifecycle patterns for Elsyia backend
+pypa/pip,https://github.com/pypa/pip,9k,MIT,active,pip: packaging behavior reference when Elsyia's build venv resolves dependencies oddly
+pypa/setuptools,https://github.com/pypa/setuptools,3k,MIT,active,setuptools: entry-point mechanics behind Elsyia's plugin discovery
+pypa/twine,https://github.com/pypa/twine,1k,Apache-2.0,active,twine: upload tooling if Elsyia ever publishes packages
+pypa/virtualenv,https://github.com/pypa/virtualenv,3k,MIT,active,virtualenv: isolated-env patterns for reproducible Elsyia backend builds
+pypa/wheel,https://github.com/pypa/wheel,1k,MIT,active,wheel: packaging format knowledge for Elsyia's dependency builds
+pyppeteer/pyppeteer,https://github.com/pyppeteer/pyppeteer,4k,MIT,active,pyppeteer: headless Chrome control; automating Elsyia-adjacent web tasks
+pytest-dev/pluggy,https://github.com/pytest-dev/pluggy,600,MIT,active,pluggy: hook-based plugin system (powers pytest); model for Elsyia's own plugin architecture
+pytest-dev/pytest,https://github.com/pytest-dev/pytest,12k,MIT,active,pytest: THE framework behind Elsyia's 203-test backend suite; fixtures and markers reference
+pytest-dev/pytest-asyncio,https://github.com/pytest-dev/pytest-asyncio,2k,Apache-2.0,active,pytest-asyncio: async test patterns for Elsyia's FastAPI endpoints and voice pipeline
+pytest-dev/pytest-cov,https://github.com/pytest-dev/pytest-cov,1k,MIT,active,pytest-cov: coverage config keeping Elsyia's backend suite honest
+pytest-dev/pytest-mock,https://github.com/pytest-dev/pytest-mock,1k,MIT,active,pytest-mock: mocking Ollama/Whisper in Elsyia unit tests without hardware
+pytest-dev/pytest-xdist,https://github.com/pytest-dev/pytest-xdist,3k,MIT,active,pytest-xdist: parallel test runs to keep Elsyia's suite fast in CI
+python-attrs/cattrs,https://github.com/python-attrs/cattrs,1k,MIT,active,cattrs: structured/unstructured conversion for Elsyia's JSON memory files
+python-poetry/poetry,https://github.com/python-poetry/poetry,32k,MIT,active,Poetry: dependency-group patterns as a contrast to Elsyia's uv workflow
+python-semantic-release/python-semantic-release,https://github.com/python-semantic-release/python-semantic-release,4k,MIT,active,semantic-release: automated versioning for Elsyia's release pipeline
+python-telegram-bot/python-telegram-bot,https://github.com/python-telegram-bot/python-telegram-bot,12k,LGPL-3.0,active,python-telegram-bot: bot-framework patterns if Elsyia adds a Telegram control surface
+python-websockets/websockets,https://github.com/python-websockets/websockets,8k,BSD-3,active,python-websockets: websocket server patterns if Elsyia upgrades from SSE
+python/cpython,https://github.com/python/cpython,66k,PSF,active,CPython: interpreter source; last-resort reference for cryptic tracebacks in the frozen Elsyia backend
+python/mypy,https://github.com/python/mypy,19k,MIT,active,mypy: static types catching bugs in Elsyia's backend before runtime
+pytorch/audio,https://github.com/pytorch/audio,3000,BSD-3-Clause,active,torchaudio IO and transforms; GPU audio preprocessing
+pytorch/pytorch,https://github.com/pytorch/pytorch,89k,BSD-3,active,PyTorch: tensor patterns behind faster-whisper; CUDA/DLL debugging reference for Elsyia voice
+pytorch/torchtitan,https://github.com/pytorch/torchtitan,3k,BSD-3-Clause,active,large-scale training platform; deep reference for model internals
+pytube/pytube,https://github.com/pytube/pytube,10k,Unlicense,active,pytube: YouTube download patterns; Elsyia's YouTube plugin already leans on this space
+qdrant/fastembed,https://github.com/qdrant/fastembed,2k,Apache-2.0,active,fast CPU embeddings; lightweight embedding patterns for Elsyia's backend
+qdrant/qdrant,https://github.com/qdrant/qdrant,25k,Apache-2.0,active,vector search engine; reference for Elsyia's semantic memory retrieval
+qdrant/qdrant-client,https://github.com/qdrant/qdrant-client,500,Apache-2.0,active,official Qdrant Python client; vector-store integration patterns for Elsyia's memory
+qiuxiang/aubiojs,https://github.com/qiuxiang/aubiojs,300,GPL-3.0,active,Onset and pitch detection in WASM; real-time audio analysis patterns
+FunAudioLLM/CosyVoice,https://github.com/QwenAudio/CosyVoice,12000,Apache-2.0,active,multilingual zero-shot TTS; cross-lingual voice control
+FunAudioLLM/SenseVoice,https://github.com/QwenAudio/SenseVoice,6000,Apache-2.0,active,fast multilingual STT and emotion model; compare against whisper latency
+QwenLM/Qwen,https://github.com/QwenLM/Qwen,25k,Apache-2.0,active,Qwen model family; reference weights/configs when Elsyia uses Qwen fallbacks
+QwenLM/Qwen-Agent,https://github.com/QwenLM/Qwen-Agent,5k,Apache-2.0,active,Qwen agent framework; tool-use patterns applicable to Elsyia's plugins
+QwenLM/qwen-code,https://github.com/QwenLM/qwen-code,8k,Apache-2.0,active,agentic coding CLI; tool-loop patterns relevant to Elsyia's agent behavior
+r9y9/open_jtalk,https://github.com/r9y9/open_jtalk,1000,BSD,active,japanese TTS; non-english frontend patterns
+rabbitmq/rabbitmq-server,https://github.com/rabbitmq/rabbitmq-server,12k,MPL-2.0,active,RabbitMQ: broker patterns if Elsyia outgrows simple task queues
+radix-ui/primitives,https://github.com/radix-ui/primitives,17000,MIT,active,Headless accessible primitives; dialog and popover building blocks for Elsyia
+radix-ui/themes,https://github.com/radix-ui/themes,8000,MIT,active,Styled component system; theming reference for Elsyia
+rainmeter/rainmeter,https://github.com/rainmeter/rainmeter,9000,GPL-2.0,active,Desktop widget platform; widget architecture inspiration for Elsyia
+ramboxapp/community-edition,https://github.com/ramboxapp/community-edition,7000,GPL-3.0,active,Workspace aggregator; multi-webview and session-isolation patterns
+rany2/edge-tts,https://github.com/rany2/edge-tts,6000,MIT,active,Microsoft Edge TTS client; free high-quality fallback voice
+rasa/rasa,https://github.com/rasa/rasa,20k,Apache-2.0,active,Rasa: conversational-AI framework; dialogue-management ideas for Elsyia
+RasaHQ/rasa,https://github.com/RasaHQ/rasa,20k,Apache-2.0,active,open conversational AI; intent/NLU patterns for Elsyia's voice intents
+raycast/extensions,https://github.com/raycast/extensions,9000,MIT,active,Extension API examples; command-driven overlay UX patterns
+react-hook-form/react-hook-form,https://github.com/react-hook-form/react-hook-form,43000,MIT,active,Form handling; settings-panel patterns for Elsyia configuration UI
+react/react,https://github.com/react/react,230000,MIT,active,Core UI library; hooks and reconciliation knowledge behind all Elsyia renderer debugging
+readbeyond/aeneas,https://github.com/readbeyond/aeneas,1500,AGPL-3.0,active,text-audio aligner; subtitle sync debugging
+redis/redis,https://github.com/redis/redis,69k,RSALv2,active,Redis server: behavior reference if Elsyia adopts it for caching/queues
+redis/redis-py,https://github.com/redis/redis-py,3k,MIT,active,redis-py: caching and pub/sub patterns if Elsyia outgrows in-memory state
+reduxjs/redux,https://github.com/reduxjs/redux,62000,MIT,active,Predictable state container; canonical state patterns
+reduxjs/redux-devtools,https://github.com/reduxjs/redux-devtools,14000,MIT,active,State time-travel debugging; store debugging patterns
+reduxjs/redux-toolkit,https://github.com/reduxjs/redux-toolkit,11000,MIT,active,Official Redux tooling; slice patterns
+regl-project/regl,https://github.com/regl-project/regl,9000,MIT,active,Functional WebGL; shader-based overlay effects
+remarkjs/react-markdown,https://github.com/remarkjs/react-markdown,14000,MIT,active,React markdown renderer; chat-transcript rendering patterns
+remarkjs/remark,https://github.com/remarkjs/remark,10000,MIT,active,Markdown processing; render Elsyia's markdown responses
+remeda/remeda,https://github.com/remeda/remeda,4000,MIT,active,Type-safe utilities; data-transformation helpers
+remix-run/react-router,https://github.com/remix-run/react-router,55000,MIT,active,Client-side routing; view-switching patterns for Elsyia's panels
+remix-run/remix,https://github.com/remix-run/remix,30000,MIT,active,Full-stack React framework; data-loading patterns
+remsky/Kokoro-FastAPI,https://github.com/remsky/Kokoro-FastAPI,2500,Apache-2.0,active,OpenAI-compatible Kokoro server; drop-in TTS API
+remy/nodemon,https://github.com/remy/nodemon,26000,MIT,active,File watcher; dev-restart patterns
+replicate/replicate-python,https://github.com/replicate/replicate-python,800,Apache-2.0,active,model-API client; remote-inference fallback patterns for Elsyia
+requests/requests-oauthlib,https://github.com/requests/requests-oauthlib,1k,ISC,active,requests-oauthlib: OAuth session patterns for Elsyia's Google API calls
+resemble-ai/resemblyzer,https://github.com/resemble-ai/resemblyzer,4000,MIT,active,voice encoder for cloning; speaker-embedding debugging
+resonance-audio/resonance-audio,https://github.com/resonance-audio/resonance-audio,2000,Apache-2.0,stale,Archived spatial audio SDK; legacy 3D-audio reference
+reworkd/AgentGPT,https://github.com/reworkd/AgentGPT,35k,GPL-3.0,stale,browser-based autonomous agents; historical agent UX reference
+rhasspy/gruut,https://github.com/rhasspy/gruut,300,MIT,active,text preprocessing for piper and larynx; debug tokenization issues
+rhasspy/larynx,https://github.com/rhasspy/larynx,800,MIT,stale,predecessor to piper; gruut pipeline reference
+rhasspy/piper,https://github.com/rhasspy/piper,9000,GPL-3.0,active,"Elsyia TTS engine; debug voice quality, phonemization and onnx inference"
+rhasspy/piper-phonemize,https://github.com/rhasspy/piper-phonemize,300,MIT,active,piper phonemization lib; debug mispronunciations and espeak integration
+rhasspy/rhasspy,https://github.com/rhasspy/rhasspy,4000,MIT,stale,full offline voice assistant; pipeline architecture reference
+rhasspy/wyoming-satellite,https://github.com/rhasspy/wyoming-satellite,500,MIT,active,satellite mic client; multi-room voice capture architecture
+RHVoice/RHVoice,https://github.com/RHVoice/RHVoice,1500,GPL-3.0,active,open speech synthesizer; compact voice building
+ricky0123/vad,https://github.com/ricky0123/vad,2000,MIT,active,silero-vad in the browser via onnx; client-side VAD to cut STT roundtrips
+riffusion/riffusion,https://github.com/riffusion/riffusion-hobby,8000,MIT,active,spectrogram diffusion; audio generation patterns
+Rikorose/DeepFilterNet,https://github.com/Rikorose/DeepFilterNet,3500,MIT,active,realtime noise suppression; clean mic input before STT
+rocketchat/Rocket.Chat,https://github.com/rocketchat/Rocket.Chat,40k,MIT,active,Rocket.Chat: realtime messaging patterns behind Elsyia's chat transport
+rocketchat/rocket.chat.electron,https://github.com/rocketchat/rocket.chat.electron,2000,MIT,active,Multi-server Electron wrapper; window and session management patterns
+rolldown/rolldown,https://github.com/rolldown/rolldown,14000,MIT,active,Rust bundler behind Vite; build-performance reference
+rollup/rollup,https://github.com/rollup/rollup,25000,MIT,active,Module bundler; bundle analysis for Elsyia's frontend
+RooCodeInc/Roo-Code,https://github.com/RooCodeInc/Roo-Code,18k,Apache-2.0,active,Cline fork with modes; mode-based agent patterns
+rough-stuff/rough,https://github.com/rough-stuff/rough,20000,MIT,active,Hand-drawn canvas rendering; sketchy overlay aesthetics
+rq/rq,https://github.com/rq/rq,10k,BSD-2,active,RQ: Redis-backed queues; minimal job-queue reference for Elsyia
+rrweb-io/rrweb,https://github.com/rrweb-io/rrweb,22000,MIT,active,Session replay; reproduce Elsyia UI bugs from recordings
+rsxdalv/tts-webui,https://github.com/rsxdalv/tts-webui,9000,GPL-3.0,active,gradio TTS workbench; A-B TTS models quickly
+run-llama/llama_index,https://github.com/run-llama/llama_index,42k,MIT,active,RAG framework; reference pipeline when Elsyia's memory retrieval misbehaves
+RVC-Boss/GPT-SoVITS,https://github.com/RVC-Boss/GPT-SoVITS,40000,MIT,active,few-shot voice cloning plus TTS; one-minute voice cloning
+RVC-Project/Retrieval-based-Voice-Conversion-WebUI,https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI,40000,MIT,active,realtime voice conversion; change Elsyia voice timbre
+s-macke/SAM,https://github.com/s-macke/SAM,8000,MIT,active,retro software automatic mouth TTS; tiny TTS reference
+s3prl/s3prl,https://github.com/s3prl/s3prl,2500,MIT,active,speech SSL benchmark toolkit; evaluate upstream speech representations
+saadeghi/daisyui,https://github.com/saadeghi/daisyui,34000,MIT,active,Tailwind component library; themed component patterns
+sanchit-gandhi/whisper-jax,https://github.com/sanchit-gandhi/whisper-jax,1500,Apache-2.0,stale,JAX batched whisper; throughput benchmarking reference
+sanic-org/sanic,https://github.com/sanic-org/sanic,18k,MIT,active,Sanic: alternative async Python server; performance-comparison reference for Elsyia latency work
+schemathesis/schemathesis,https://github.com/schemathesis/schemathesis,3k,MIT,active,Schemathesis: property-based API testing from OpenAPI; fuzzing Elsyia's FastAPI for 500s
+scikit-learn/scikit-learn,https://github.com/scikit-learn/scikit-learn,61k,BSD-3,active,scikit-learn: ML patterns if Elsyia adds classifiers (e.g. intent routing)
+scipy/scipy,https://github.com/scipy/scipy,13k,BSD-3,active,SciPy: signal-processing helpers for Elsyia audio feature work
+SeanNaren/deepspeech.pytorch,https://github.com/SeanNaren/deepspeech.pytorch,3500,MIT,stale,DeepSpeech2 in PyTorch; CTC training and debugging reference
+seleniumbase/SeleniumBase,https://github.com/seleniumbase/SeleniumBase,9k,MIT,active,SeleniumBase: browser automation framework; testing Elsyia's web OAuth flows
+SeleniumHQ/selenium,https://github.com/SeleniumHQ/selenium,32k,Apache-2.0,active,Selenium: browser-automation reference for testing Elsyia's OAuth login flow
+sendgrid/sendgrid-python,https://github.com/sendgrid/sendgrid-python,800,MIT,active,SendGrid Python: transactional email patterns for Elsyia notifications
+ServerlessLLM/ServerlessLLM,https://github.com/ServerlessLLM/ServerlessLLM,2k,Apache-2.0,active,fast cold-start LLM serving; ideas for Elsyia's model warm-up latency
+seungwonpark/melgan,https://github.com/seungwonpark/melgan,2500,MIT,active,lightweight GAN vocoder; fast vocoding on CPU
+sgl-project/sglang,https://github.com/sgl-project/sglang,15k,Apache-2.0,active,structured-generation serving runtime; reference for enforcing JSON/tool-call output in Elsyia
+shadcn-ui/ui,https://github.com/shadcn-ui/ui,93000,MIT,active,Copy-paste accessible components; component patterns for Elsyia's UI
+shaka-project/shaka-player,https://github.com/shaka-project/shaka-player,6k,Apache-2.0,active,Shaka Player: adaptive streaming; reference for Elsyia media playback robustness
+shikijs/shiki,https://github.com/shikijs/shiki,14000,MIT,active,Syntax highlighting; code-block rendering in responses
+ShishirPatil/gorilla,https://github.com/ShishirPatil/gorilla,10k,Apache-2.0,active,LLM function-calling research; API-call accuracy patterns for Elsyia's tools
+sierra-research/tau-bench,https://github.com/sierra-research/tau-bench,1k,Apache-2.0,active,tool-agent benchmark; reference for Elsyia's function-calling accuracy
+signalapp/signal-desktop,https://github.com/signalapp/signal-desktop,12000,AGPL-3.0,active,Hardened Electron security model with context isolation; security reference for Elsyia
+signalwire/freeswitch,https://github.com/signalwire/freeswitch,6000,MPL-2.0,active,telephony switch; realtime voice routing
+Significant-Gravitas/AutoGPT,https://github.com/Significant-Gravitas/AutoGPT,175k,MIT,stale,original autonomous agent; historical reference for Elsyia's autonomous task loops
+SigNoz/signoz,https://github.com/SigNoz/signoz,22k,MIT,active,SigNoz: metrics/traces alternative for monitoring Elsyia backend health
+SillyTavern/SillyTavern,https://github.com/SillyTavern/SillyTavern,45k,AGPL-3.0,active,LLM frontend with extras; prompt-preset patterns for Elsyia
+simonw/llm,https://github.com/simonw/llm,8k,Apache-2.0,active,LLM CLI + plugin system; multi-provider CLI patterns for Elsyia's fallbacks
+simonw/sqlite-utils,https://github.com/simonw/sqlite-utils,9k,Apache-2.0,active,sqlite-utils: CLI for shaping Elsyia's local SQLite data
+sindresorhus/awesome-electron,https://github.com/sindresorhus/awesome-electron,26k,CC0,active,awesome-electron: curated Electron resources (packaging angle) for Elsyia's desktop shell
+sindresorhus/caprine,https://github.com/sindresorhus/caprine,11000,MIT,active,Minimal single-purpose Electron app; lean main-process patterns for Elsyia
+sindresorhus/conf,https://github.com/sindresorhus/conf,5000,MIT,active,Config store behind electron-store; reference for Elsyia's persistent settings layer
+sindresorhus/electron-context-menu,https://github.com/sindresorhus/electron-context-menu,2000,MIT,active,Extensible context menus; reference for right-click UX in the Elsyia overlay
+sindresorhus/electron-debug,https://github.com/sindresorhus/electron-debug,2000,MIT,active,One-line DevTools and debug-shortcut helper for Electron apps like Elsyia
+sindresorhus/electron-dl,https://github.com/sindresorhus/electron-dl,2000,MIT,active,Download manager for BrowserWindow; pattern if Elsyia ever ships model downloads in-app
+sindresorhus/electron-reloader,https://github.com/sindresorhus/electron-reloader,800,MIT,active,Hot reload for the main process during Elsyia development
+sindresorhus/electron-serve,https://github.com/sindresorhus/electron-serve,1000,MIT,active,Static file serving for the packaged renderer; reference for Elsyia's production asset loading
+sindresorhus/electron-store,https://github.com/sindresorhus/electron-store,6000,MIT,active,Persistent config storage patterns for Elsyia settings such as wake word and model paths
+sindresorhus/electron-unhandled,https://github.com/sindresorhus/electron-unhandled,1500,MIT,active,Surfaces unhandled errors and crashes in Electron; model for Elsyia's error reporting
+sindresorhus/electron-util,https://github.com/sindresorhus/electron-util,1500,MIT,active,Main-process utilities for dark mode and environment checks used by Elsyia-style apps
+sindresorhus/get-windows,https://github.com/sindresorhus/get-windows,2000,MIT,active,Active-window detection; context awareness for Elsyia's assistant
+sindresorhus/is-elevated,https://github.com/sindresorhus/is-elevated,500,MIT,active,Detect admin privileges; privilege checks before registering global hooks
+sindresorhus/screenfull,https://github.com/sindresorhus/screenfull,2000,MIT,active,Fullscreen API wrapper; kiosk and presentation-mode patterns
+sinonjs/sinon,https://github.com/sinonjs/sinon,9000,BSD-3-Clause,active,Test spies and mocks; mocking IPC in tests
+slackapi/bolt-python,https://github.com/slackapi/bolt-python,1k,MIT,active,Bolt Python: Slack app patterns; messaging-integration reference for Elsyia
+snakers4/silero-models,https://github.com/snakers4/silero-models,9000,MIT,active,"silero STT, TTS and denoise model zoo; upstream of the VAD model"
+snakers4/silero-vad,https://github.com/snakers4/silero-vad,5000,MIT,active,production VAD used in Elsyia pipeline; debug speech-segment boundaries
+socketio/socket.io,https://github.com/socketio/socket.io,60000,MIT,active,Realtime signaling; signaling-channel patterns for WebRTC features
+softprops/action-gh-release,https://github.com/softprops/action-gh-release,6k,MIT,active,action-gh-release: release publishing behind Elsyia's v0.2.0 installers
+solidjs/solid,https://github.com/solidjs/solid,34000,MIT,active,Fine-grained reactivity; alternative UI paradigm reference
+songquanpeng/one-api,https://github.com/songquanpeng/one-api,25k,MIT,active,multi-model API gateway; key-management and fallback patterns for Elsyia
+sonic-visualiser/sonic-visualiser,https://github.com/sonic-visualiser/sonic-visualiser,800,GPL-2.0,active,audio analysis; detailed spectrogram inspection
+SparkAudio/Spark-TTS,https://github.com/SparkAudio/Spark-TTS,9000,Apache-2.0,active,LLM-based TTS; controllable voice generation
+spatialaudio/python-sounddevice,https://github.com/spatialaudio/python-sounddevice,2500,MIT,active,PortAudio bindings; mic device selection debugging
+fedirz/faster-whisper-server,https://github.com/speaches-ai/speaches,1500,MIT,active,OpenAI-compatible faster-whisper server; debug API-shape mismatches
+speechbrain/speechbrain,https://github.com/speechbrain/speechbrain,8000,Apache-2.0,active,speech toolkit; TTS and enhancement recipes
+spotify/annoy,https://github.com/spotify/annoy,13k,Apache-2.0,stale,approximate nearest neighbors; classic ANN reference for Elsyia's index
+spotify/pedalboard,https://github.com/spotify/pedalboard,4500,GPL-3.0,active,audio effects; test DSP chains quickly
+sqlalchemy/alembic,https://github.com/sqlalchemy/alembic,2k,MIT,active,Alembic: migration patterns for evolving Elsyia's local database schema across releases
+sqlalchemy/sqlalchemy,https://github.com/sqlalchemy/sqlalchemy,9k,MIT,active,"SQLAlchemy: reference for any relational persistence Elsyia adds for memory, notes or timers"
+sqlite/sqlite,https://github.com/sqlite/sqlite,5k,public-domain,active,SQLite source: authoritative reference for Elsyia's local database behavior
+sqlitebrowser/sqlitebrowser,https://github.com/sqlitebrowser/sqlitebrowser,22k,GPL-3.0,active,DB Browser for SQLite: visual debugging of Elsyia's local data files
+Squirrel/Squirrel.Windows,https://github.com/Squirrel/Squirrel.Windows,5k,MIT,active,Squirrel.Windows: delta-update framework; auto-update design reference for Elsyia releases
+Stability-AI/stable-audio-tools,https://github.com/Stability-AI/stable-audio-tools,4000,MIT,active,stable audio training; diffusion audio reference
+stackstorm/st2,https://github.com/stackstorm/st2,7k,Apache-2.0,active,StackStorm: event-driven automation; rule-engine ideas for Elsyia routines
+standardnotes/app,https://github.com/standardnotes/app,5000,AGPL-3.0,active,Encrypted Electron app; secure IPC and storage patterns
+stanford-crfm/helm,https://github.com/stanford-crfm/helm,3k,Apache-2.0,active,holistic LLM benchmarks; broad eval reference for Elsyia's models
+stanford-futuredata/ColBERT,https://github.com/stanford-futuredata/ColBERT,3k,MIT,active,late-interaction retrieval; advanced reranking reference for Elsyia
+stanfordnlp/dspy,https://github.com/stanfordnlp/dspy,25k,Apache-2.0,active,prompt programming/optimization; reference for making Elsyia's prompts self-improving
+state-spaces/mamba,https://github.com/state-spaces/mamba,15k,Apache-2.0,active,state-space model architecture; reference for efficient long-context handling
+statelyai/xstate,https://github.com/statelyai/xstate,28000,MIT,active,"State machines; model Elsyia's idle, listening, thinking and speaking states explicitly"
+stitchesjs/stitches,https://github.com/stitchesjs/stitches,8000,MIT,stale,Archived CSS-in-JS; legacy styling reference
+storybookjs/storybook,https://github.com/storybookjs/storybook,88000,MIT,active,Component workshop; isolated development and visual debugging of Elsyia's UI
+strands-agents/harness-sdk,https://github.com/strands-agents/harness-sdk,3k,Apache-2.0,active,AWS model-driven agents; simple agent-loop reference for Elsyia
+strapi/strapi,https://github.com/strapi/strapi,68k,MIT,active,Strapi: API scaffolding contrast for Elsyia's FastAPI
+streamich/react-use,https://github.com/streamich/react-use,44000,MIT,active,Hooks collection; media and audio hook patterns for Elsyia
+streamlit/streamlit,https://github.com/streamlit/streamlit,39k,Apache-2.0,active,Streamlit: rapid internal-dashboard patterns for an Elsyia debug console
+lowerquality/gentle,https://github.com/strob/gentle,3500,BSD-3-Clause,active,Kaldi forced aligner; alignment service patterns
+suno-ai/bark,https://github.com/suno-ai/bark,36000,MIT,active,text-prompted TTS plus sound; expressive voice reference
+supabase/supabase-py,https://github.com/supabase/supabase-py,2k,Apache-2.0,active,Supabase Python: backend-as-a-service patterns as an alternative Elsyia sync layer
+superagent-ai/superagent,https://github.com/superagent-ai/superagent,8k,MIT,stale,early AI assistant framework; historical agent patterns
+superlinked/superlinked,https://github.com/superlinked/superlinked,1.5k,MPL-2.0,active,vector compute framework; custom embedding-pipeline patterns
+supermemoryai/supermemory,https://github.com/supermemoryai/supermemory,3k,MIT,active,Supermemory memory engine (runs locally with Ollama); persistent-memory patterns directly applicable to Elsyia
+supervisor/supervisor,https://github.com/supervisor/supervisor,8k,BSD-3,active,Supervisor: process-supervision patterns for keeping Elsyia backend alive
+svc-develop-team/so-vits-svc,https://github.com/svc-develop-team/so-vits-svc,12000,MIT,active,singing and speech voice conversion; SVC pipeline reference
+sveltejs/svelte,https://github.com/sveltejs/svelte,83000,MIT,active,Compiler-based UI; reactivity without virtual DOM
+swc-project/swc,https://github.com/swc-project/swc,31000,Apache-2.0,active,Fast compiler; transpile-speed reference
+SWE-agent/SWE-agent,https://github.com/SWE-agent/SWE-agent,8k,MIT,active,code agent with ACI; agent-computer-interface patterns for Elsyia's tools
+SWE-bench/SWE-bench,https://github.com/SWE-bench/SWE-bench,8k,MIT,active,code-agent benchmark; reference for evaluating Elsyia's coding tools
+SWivid/F5-TTS,https://github.com/SWivid/F5-TTS,16000,CC-BY-NC-4.0,active,flow-matching zero-shot TTS; fast cloning alternative
+syl22-00/pocketsphinx.js,https://github.com/syl22-00/pocketsphinx.js,800,BSD,stale,pocketsphinx in browser; tiny offline command recognition
+synesthesiam/voice2json,https://github.com/synesthesiam/voice2json,1500,MIT,stale,offline command recognition; intent-phrase spotting patterns
+SYSTRAN/faster-whisper,https://github.com/SYSTRAN/faster-whisper,12000,MIT,active,drop-in faster replacement for openai/whisper; debug CTranslate2 backend behavior vs reference
+t4ngo/dragonfly,https://github.com/t4ngo/dragonfly,2500,LGPL-3.0,active,python speech-recognition framework; Windows SR engine patterns
+TabbyML/tabby,https://github.com/TabbyML/tabby,30k,Apache-2.0,active,self-hosted coding assistant server; API design patterns for local LLM services like Elsyia's
+tailwindlabs/headlessui,https://github.com/tailwindlabs/headlessui,26000,MIT,active,Unstyled accessible components; dialog and menu patterns
+tailwindlabs/tailwindcss,https://github.com/tailwindlabs/tailwindcss,87000,MIT,active,Utility-first styling; foundation reference for Elsyia's design system
+takluyver/pynsist,https://github.com/takluyver/pynsist,800,MIT,active,Pynsist: NSIS-based Python installers for Windows; fallback distribution path for Elsyia backend
+TalAter/annyang,https://github.com/TalAter/annyang,10000,MIT,active,browser speech recognition; Web Speech API patterns
+tanstack/query,https://github.com/tanstack/query,46000,MIT,active,Server-state caching; patterns for polling Elsyia's backend status and transcripts
+tanstack/router,https://github.com/tanstack/router,10000,MIT,active,Type-safe routing; alternative routing reference
+tanstack/virtual,https://github.com/tanstack/virtual,8000,MIT,active,Virtualized lists; performant transcript and history rendering in Elsyia
+tauri-apps/tauri,https://github.com/tauri-apps/tauri,92000,MIT,active,Rust-based desktop framework; architecture comparison for Elsyia's Electron choice
+temporalio/sdk-python,https://github.com/temporalio/sdk-python,1k,MIT,active,Temporal Python SDK: durable-execution patterns for long Elsyia agent workflows
+TEN-framework/ten-vad,https://github.com/TEN-framework/ten-vad,1500,Apache-2.0,active,realtime VAD library; alternative for low-latency endpointing
+tenacityteam/tenacity,https://github.com/tenacityteam/tenacity,2000,GPL-2.0,active,Audacity fork; audio editing and inspection
+tensorchord/pgvecto.rs,https://github.com/tensorchord/pgvecto.rs,3k,Apache-2.0,active,vector search for Postgres; reference for SQL-backed memory
+tensorflow/tfjs,https://github.com/tensorflow/tfjs,18000,Apache-2.0,active,In-browser ML runtime; inference debugging patterns behind Elsyia's vision features
+tensorflow/tfjs-models,https://github.com/tensorflow/tfjs-models,4000,Apache-2.0,active,TF.js vision models; legacy handpose reference
+tensorflow/tflite-micro,https://github.com/tensorflow/tflite-micro,2500,Apache-2.0,active,MCU inference for micro-wake-word; embedded port reference
+tensorzero/tensorzero,https://github.com/tensorzero/tensorzero,5k,Apache-2.0,active,LLM inference/feedback stack; optimization patterns for Elsyia's model routing
+testing-library/jest-dom,https://github.com/testing-library/jest-dom,8000,MIT,active,DOM matchers; assertion helpers for component tests
+testing-library/react-testing-library,https://github.com/testing-library/react-testing-library,19000,MIT,active,Component testing; overlay component assertions
+testing-library/user-event,https://github.com/testing-library/user-event,6000,MIT,active,Realistic interaction simulation for UI tests
+Textualize/rich,https://github.com/Textualize/rich,52k,MIT,active,Rich: terminal rendering for readable Elsyia backend logs and CLI diagnostics
+Textualize/textual,https://github.com/Textualize/textual,29k,MIT,active,Textual: TUI framework; build a terminal dashboard for Elsyia debugging
+The-Vibe-Company/quivr,https://github.com/The-Vibe-Company/quivr,35k,MIT,active,RAG second-brain app; retrieval UX patterns for Elsyia's memory
+themesberg/flowbite,https://github.com/themesberg/flowbite,8000,MIT,active,Tailwind component library; UI building blocks
+thewh1teagle/vibe,https://github.com/thewh1teagle/vibe,4000,MIT,active,local transcription desktop app; packaging and offline-model patterns
+THUDM/AgentBench,https://github.com/THUDM/AgentBench,3k,Apache-2.0,active,agent capability benchmark; reference for scoring Elsyia's agents
+tibonihoo/yapsy,https://github.com/tibonihoo/yapsy,500,LGPL-3.0,stale,Yapsy: simple plugin framework; design contrast for Elsyia's plugin manager
+Tiiny-AI/PowerInfer,https://github.com/Tiiny-AI/PowerInfer,9k,MIT,active,PowerInfer sparse CPU/GPU inference; low-resource local LLM execution reference for Elsyia
+timsainb/noisereduce,https://github.com/timsainb/noisereduce,2500,MIT,active,spectral-gating denoise in python; quick mic-noise cleanup
+tjanczuk/edge,https://github.com/tjanczuk/edge,4000,Apache-2.0,stale,"Original .NET to Node bridge; archived, superseded by edge-js"
+tlecomte/friture,https://github.com/tlecomte/friture,1500,GPL-3.0,active,realtime audio analyzer; live mic spectrum debugging
+TokTok/c-toxcore,https://github.com/TokTok/c-toxcore,4000,GPL-3.0,active,P2P voice; encrypted voice transport
+Tonejs/Tone.js,https://github.com/Tonejs/Tone.js,19000,MIT,active,Web Audio framework; audio scheduling and effects
+tooljet/ToolJet,https://github.com/tooljet/ToolJet,34k,AGPL-3.0,active,ToolJet: low-code apps; internal-tool patterns for Elsyia ops
+TooTallNate/node-speaker,https://github.com/TooTallNate/node-speaker,1500,MIT,active,node PCM playback; debug TTS audio output path
+topoteretes/cognee,https://github.com/topoteretes/cognee,5k,Apache-2.0,active,AI memory framework; knowledge-graph memory patterns for Elsyia
+tornadoweb/tornado,https://github.com/tornadoweb/tornado,22k,Apache-2.0,active,Tornado: long-polling and websocket patterns relevant to Elsyia's realtime voice loop
+tortoise/tortoise-orm,https://github.com/tortoise/tortoise-orm,5k,Apache-2.0,active,Tortoise ORM: async ORM patterns for Elsyia memory persistence
+toss/es-toolkit,https://github.com/toss/es-toolkit,9000,MIT,active,Modern lodash alternative; utility patterns
+tox-dev/tox,https://github.com/tox-dev/tox,4k,MIT,active,tox: multi-env testing if Elsyia supports several Python versions
+tqdm/tqdm,https://github.com/tqdm/tqdm,29k,MPL-2.0,active,tqdm: progress bars for Elsyia's long downloads and model pulls
+traceloop/openllmetry,https://github.com/traceloop/openllmetry,3k,Apache-2.0,active,OpenTelemetry for LLMs; vendor-neutral tracing for Elsyia's stack
+triton-inference-server/server,https://github.com/triton-inference-server/server,11000,BSD-3-Clause,active,model serving; serve STT and TTS models with dynamic batching
+trpc/trpc,https://github.com/trpc/trpc,38000,MIT,active,Type-safe APIs; alternative contract between Elsyia's UI and backend
+tsparticles/tsparticles,https://github.com/tsparticles/tsparticles,13000,MIT,active,Particle effects; ambient overlay animations
+tsurumeso/vocal-remover,https://github.com/tsurumeso/vocal-remover,9000,MIT,active,vocal isolation GUI; quick vocal extraction checks
+turboderp-org/exllamav2,https://github.com/turboderp-org/exllamav2,2.5k,GPL-3.0,active,fast EXL2 quant inference; reference for GPU VRAM budgeting when Elsyia's local model OOMs
+turboderp/exllama,https://github.com/turboderp/exllama,1.5k,GPL-3.0,stale,original EXL2 inference code; historical reference for quantization debugging
+twentyhq/twenty,https://github.com/twentyhq/twenty,26k,AGPL-3.0,active,Twenty CRM: contact-management patterns relevant to Elsyia's contacts plugin
+twilio/twilio-python,https://github.com/twilio/twilio-python,2k,MIT,active,twilio-python: SMS/voice API patterns if Elsyia adds phone notifications
+twilio/twilio-video.js,https://github.com/twilio/twilio-video.js,800,Apache-2.0,stale,Archived Twilio Video SDK; legacy WebRTC reference
+twintproject/twint,https://github.com/twintproject/twint,16k,MIT,stale,"Twint: historical Twitter-scraping architecture; design reference only, archived"
+typesense/typesense,https://github.com/typesense/typesense,25k,GPL-3.0,active,typo-tolerant search; hybrid keyword+vector patterns for Elsyia
+Uberi/speech_recognition,https://github.com/Uberi/speech_recognition,9000,BSD-3-Clause,active,python mic plus STT glue library; reference for audio-capture plumbing
+ueberdosis/tiptap,https://github.com/ueberdosis/tiptap,27000,MIT,active,Headless editor; rich transcript editing patterns
+ufal/whisper_streaming,https://github.com/ufal/whisper_streaming,2500,MIT,active,online low-latency whisper; reference for chunked streaming STT design
+uiri/toml,https://github.com/uiri/toml,2k,MIT,active,toml: TOML parsing for Elsyia's pyproject-driven config
+UKGovernmentBEIS/inspect_ai,https://github.com/UKGovernmentBEIS/inspect_ai,2k,MIT,active,AI safety evals framework; structured eval patterns for Elsyia
+ulauncher/ulauncher,https://github.com/ulauncher/ulauncher,5000,GPL-3.0,active,Linux launcher overlay; keyboard-driven overlay UX reference
+ungoogled-software/ungoogled-chromium,https://github.com/ungoogled-software/ungoogled-chromium,23000,BSD-3-Clause,active,De-googled Chromium; Chromium build and flag reference
+unkeyed/unkey,https://github.com/unkeyed/unkey,8k,MIT,active,Unkey: API-key management patterns if Elsyia meters plugin API usage
+unslothai/unsloth,https://github.com/unslothai/unsloth,40k,Apache-2.0,active,fast fine-tuning; reference for adapting small models Elsyia could run locally
+Unstructured-IO/unstructured,https://github.com/Unstructured-IO/unstructured,12k,Apache-2.0,active,document parsing for RAG; reference for Elsyia's file-ingestion pipeline
+uptrace/uptrace,https://github.com/uptrace/uptrace,4k,Apache-2.0,active,Uptrace: trace visualization for Elsyia's multi-stage voice loop
+uptrain-ai/uptrain,https://github.com/uptrain-ai/uptrain,3k,Apache-2.0,active,LLM eval/observability; graded-eval patterns for Elsyia
+urllib3/urllib3,https://github.com/urllib3/urllib3,4k,MIT,active,urllib3: retry and pool patterns under requests/httpx used by Elsyia
+usebruno/bruno,https://github.com/usebruno/bruno,33000,MIT,active,Offline-first Electron API client; React plus Electron patterns
+Vaibhavs10/insanely-fast-whisper,https://github.com/Vaibhavs10/insanely-fast-whisper,2500,MIT,stale,chunked batching recipe for maximum STT throughput
+vanessa219/vditor,https://github.com/vanessa219/vditor,9000,MIT,active,Markdown editor; rich text input patterns
+vanilla-extract-css/vanilla-extract,https://github.com/vanilla-extract-css/vanilla-extract,10000,MIT,active,CSS in TypeScript; type-safe styling
+timberio/vector,https://github.com/vectordotdev/vector,20k,MPL-2.0,active,Vector: log shipping if Elsyia centralizes logs from user machines
+velopack/velopack,https://github.com/velopack/velopack,4k,MIT,active,Velopack: modern Squirrel successor; auto-update architecture Elsyia could adopt
+vercel/ai,https://github.com/vercel/ai,18k,Apache-2.0,active,AI SDK for streaming chat; useChat/streaming patterns for Elsyia's React overlay
+vercel/hyper,https://github.com/vercel/hyper,43000,MIT,active,Electron terminal with plugin architecture; reference for Elsyia's plugin system design
+vercel/next.js,https://github.com/vercel/next.js,132000,MIT,active,React framework; routing and data-fetching patterns that transfer to Elsyia's Vite app
+vercel/swr,https://github.com/vercel/swr,31000,MIT,active,Data fetching with revalidation; backend polling patterns
+vercel/turborepo,https://github.com/vercel/turborepo,27000,MIT,active,Monorepo builds; if Elsyia splits frontend and backend repos
+versatica/mediasoup,https://github.com/versatica/mediasoup,8000,ISC,active,WebRTC SFU; advanced media-routing reference
+versatica/mediasoup-client,https://github.com/versatica/mediasoup-client,1000,ISC,active,SFU client library; advanced WebRTC patterns
+vesoft-inc/nebula,https://github.com/vesoft-inc/nebula,12k,Apache-2.0,active,distributed graph DB; reference for entity-graph memory
+vespa-engine/vespa,https://github.com/vespa-engine/vespa,6k,Apache-2.0,active,big-data serving/search; hybrid retrieval patterns for Elsyia
+vibrantlabsai/ragas,https://github.com/vibrantlabsai/ragas,10k,Apache-2.0,active,RAG evaluation metrics; reference for measuring Elsyia's retrieval quality
+victordibia/handtrack.js,https://github.com/victordibia/handtrack.js,2000,MIT,active,In-browser hand tracking; alternative hand-detection UI patterns
+videojs/video.js,https://github.com/videojs/video.js,38k,Apache-2.0,active,video.js: web video player patterns if Elsyia previews media in the overlay
+vinta/awesome-python,https://github.com/vinta/awesome-python,210k,MIT,active,awesome-python: curated index; discovery aid when Elsyia needs a new dependency
+vitejs/vite,https://github.com/vitejs/vite,70000,MIT,active,Dev server and bundler; HMR and build debugging for Elsyia's React frontend
+vitest-dev/vitest,https://github.com/vitest-dev/vitest,14000,MIT,active,Unit test runner; Elsyia frontend test framework
+vladmandic/human,https://github.com/vladmandic/human,3000,MIT,active,"Unified face, hand, body and gesture detection; all-in-one vision pipeline patterns"
+vllm-project/vllm,https://github.com/vllm-project/vllm,55k,Apache-2.0,active,high-throughput serving engine; reference for tuning LLM server latency behind Elsyia
+VOICEVOX/voicevox,https://github.com/VOICEVOX/voicevox,6000,LGPL-3.0,active,japanese TTS app; full TTS product reference
+vuejs/core,https://github.com/vuejs/core,48000,MIT,active,Progressive framework; reactivity patterns
+wailsapp/wails,https://github.com/wailsapp/wails,24000,MIT,active,Go plus webview desktop framework; alternative desktop architecture
+wandb/weave,https://github.com/wandb/weave,2k,MIT,active,LLM trace toolkit; lightweight tracing for Elsyia's calls
+weaviate/Verba,https://github.com/weaviate/Verba,3k,Apache-2.0,stale,RAG starter kit; minimal retrieval pipeline reference
+weaviate/weaviate,https://github.com/weaviate/weaviate,12k,BSD-3-Clause,active,vector DB with hybrid search; reference for Elsyia's retrieval backend
+weaviate/weaviate-python-client,https://github.com/weaviate/weaviate-python-client,500,BSD-3-Clause,active,official Weaviate Python client; vector-DB client patterns for Elsyia's retrieval
+web-infra-dev/rspack,https://github.com/web-infra-dev/rspack,11000,MIT,active,Rust webpack alternative; fast build patterns
+webaudio/web-audio-api,https://github.com/webaudio/web-audio-api,2000,MIT,active,Node.js Web Audio implementation; server-side audio graph reference
+webdriverio/webdriverio,https://github.com/webdriverio/webdriverio,9000,MIT,active,Automation framework with Electron service; alternative E2E path
+webrtc/adapter,https://github.com/webrtc/adapter,4000,BSD-3-Clause,active,WebRTC adapter.js; cross-browser getUserMedia shims
+webrtc/samples,https://github.com/webrtc/samples,8000,BSD-3-Clause,active,WebRTC JS samples; getUserMedia and MediaRecorder patterns
+webrtchacks/adapter,https://github.com/webrtchacks/adapter,6000,BSD-3-Clause,active,WebRTC shims; cross-Chromium compatibility patterns for Electron's WebRTC
+welldone-software/why-did-you-render,https://github.com/welldone-software/why-did-you-render,9000,MIT,active,React re-render debugger; performance debugging for Elsyia's overlay
+wenet-e2e/wenet,https://github.com/wenet-e2e/wenet,6000,Apache-2.0,active,production end-to-end ASR toolkit; streaming conformer reference
+wenet-e2e/wespeaker,https://github.com/wenet-e2e/wespeaker,1500,Apache-2.0,active,speaker verification toolkit; voice-ID for multi-user Elsyia
+wilix-team/iohook,https://github.com/wilix-team/iohook,3000,MIT,active,Global keyboard and mouse hooks for Node; reference for Elsyia's push-to-talk hotkey while unfocused
+windmill-labs/windmill,https://github.com/windmill-labs/windmill,12k,AGPL-3.0,active,Windmill: script-to-app platform; turning Elsyia tools into UIs
+wireapp/wire-desktop,https://github.com/wireapp/wire-desktop,600,GPL-3.0,active,E2EE Electron chat; hardened renderer configuration reference
+wireshark/wireshark,https://github.com/wireshark/wireshark,8k,GPL-2.0,active,Wireshark: packet-level debugging when Elsyia's local Ollama connection misbehaves
+wiseman/py-webrtcvad,https://github.com/wiseman/py-webrtcvad,2500,MIT,stale,python webrtc VAD bindings; lightweight VAD baseline
+withastro/astro,https://github.com/withastro/astro,48000,MIT,active,Islands architecture; partial-hydration patterns
+wixtoolset/wix,https://github.com/wixtoolset/wix,3k,MS-RL,active,WiX Toolset: MSI authoring; fallback installer technology if NSIS limits Elsyia
+worldveil/dejavu,https://github.com/worldveil/dejavu,6000,MIT,active,audio fingerprinting; detect repeated audio patterns
+wulkano/kap,https://github.com/wulkano/kap,22000,MIT,active,Electron screen recorder; overlay-style capture UI patterns
+xiph/opus,https://github.com/xiph/opus,1500,BSD-3-Clause,active,opus codec; realtime voice streaming codec
+xiph/rnnoise,https://github.com/xiph/rnnoise,2500,BSD-3-Clause,active,RNN noise suppression; lightweight denoise for mic input
+xiph/speex,https://github.com/xiph/speex,600,BSD-3-Clause,active,speech codec; low-bitrate voice transport
+xiph/speexdsp,https://github.com/xiph/speexdsp,800,BSD-3-Clause,active,echo cancellation and resampling; AEC for always-listening mic
+xlang-ai/OpenAgents,https://github.com/xlang-ai/OpenAgents,8k,Apache-2.0,stale,early open agent platform; historical reference
+xorbitsai/inference,https://github.com/xorbitsai/inference,18k,Apache-2.0,active,XInference multi-model serving platform; model-management and OpenAI-API patterns for Elsyia's local layer
+xtermjs/xterm.js,https://github.com/xtermjs/xterm.js,21000,MIT,active,Terminal in the browser; log-console overlay patterns for Elsyia
+xyflow/xyflow,https://github.com/xyflow/xyflow,30000,MIT,active,React Flow node graphs; plugin-architecture visualization
+YannickJadoul/Parselmouth,https://github.com/YannickJadoul/Parselmouth,800,GPL-3.0,active,praat in python; scriptable phonetic analysis
+yeemachine/kalidokit,https://github.com/yeemachine/kalidokit,3000,MIT,active,Maps MediaPipe landmarks onto rigged models; landmark-consumption patterns
+yemount/pose-animator,https://github.com/yemount/pose-animator,6000,Apache-2.0,active,Animates SVG rigs from 2D pose; overlay avatar animation patterns
+yl4579/StyleTTS2,https://github.com/yl4579/StyleTTS2,5000,MIT,active,style-diffusion TTS; expressive prosody reference
+yoheinakajima/babyagi,https://github.com/yoheinakajima/babyagi,20k,MIT,stale,task-driven agent loop; minimal autonomous-agent reference
+yt-dlp/yt-dlp,https://github.com/yt-dlp/yt-dlp,110k,Unlicense,active,yt-dlp: media-extraction patterns; reference when Elsyia handles audio/video URLs
+YuanGongND/ast,https://github.com/YuanGongND/ast,1500,MIT,active,audio spectrogram transformer; SOTA audio classification
+zenorocha/clipboard.js,https://github.com/zenorocha/clipboard.js,32000,MIT,active,Clipboard without Flash; copy-transcript UX patterns
+zeromq/pyzmq,https://github.com/zeromq/pyzmq,3k,BSD-3,active,pyzmq: message-queue patterns for Elsyia inter-process communication
+zhanymkanov/fastapi-best-practices,https://github.com/zhanymkanov/fastapi-best-practices,4k,MIT,active,FastAPI best practices: project-structure and config patterns directly applicable to Elsyia backend layout
+zilliztech/milvus,https://github.com/zilliztech/milvus,35k,Apache-2.0,active,distributed vector DB; scaling reference for Elsyia's memory
+zou-group/textgrad,https://github.com/zou-group/textgrad,8k,MIT,active,TextGrad automatic prompt optimization via textual gradients; reference for self-improving Elsyia prompts
+zulip/zulip,https://github.com/zulip/zulip,23k,Apache-2.0,active,Zulip: threaded-chat data models; message-store design ideas for Elsyia memory
+zylon-ai/private-gpt,https://github.com/zylon-ai/private-gpt,55k,Apache-2.0,stale,local private RAG; architecture reference for Elsyia's offline knowledge
+Zyphra/Zonos,https://github.com/Zyphra/Zonos,12000,Apache-2.0,active,open 1.6B TTS; high-quality espeak-free option
