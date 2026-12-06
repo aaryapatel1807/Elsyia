@@ -10,14 +10,114 @@ itself is not bundled with model weights.
 
 import asyncio
 import io
+import re
 import wave
 from pathlib import Path
-from typing import AsyncGenerator
+from typing import AsyncGenerator, AsyncIterable
 
 from app.core import TTSError, get_logger
 from app.services.voice.base import TTSProvider
 
 logger = get_logger("voice.piper")
+
+# A sentence ends on terminal punctuation (or a newline). Soft breaks
+# (comma / semicolon / colon) are only used when a sentence runs past
+# the chunk limit, so natural phrasing stays intact.
+_SENTENCE_END = re.compile(r"([.!?…]+)(?=\s|$)")
+_SOFT_BREAK = re.compile(r"([,;:]+)\s+")
+
+
+def _split_sentences(text: str) -> list[str]:
+    """Split text into sentences, keeping the punctuation attached."""
+    sentences: list[str] = []
+    start = 0
+    for match in _SENTENCE_END.finditer(text):
+        end = match.end()
+        piece = text[start:end].strip()
+        if piece:
+            sentences.append(piece)
+        start = end
+    tail = text[start:].strip()
+    if tail:
+        sentences.append(tail)
+    return sentences
+
+
+def _hard_split_long(text: str, max_chars: int) -> list[str]:
+    """Split an over-long sentence at word boundaries (<= max_chars each)."""
+    words = text.split()
+    if not words:
+        return []
+    chunks: list[str] = []
+    current = words[0]
+    for word in words[1:]:
+        if len(current) + 1 + len(word) > max_chars:
+            chunks.append(current)
+            current = word
+        else:
+            current += " " + word
+    chunks.append(current)
+    return chunks
+
+
+def split_speakable_chunks(text: str, max_chars: int = 140) -> list[str]:
+    """
+    Split finished text into speakable chunks.
+
+    Each chunk is one sentence (or part of an over-long sentence),
+    short enough that Piper synthesizes it fast — the first chunk can
+    start playing while the LLM is still generating the rest.
+    """
+    chunks: list[str] = []
+    for sentence in _split_sentences(text):
+        if len(sentence) <= max_chars:
+            chunks.append(sentence)
+        else:
+            chunks.extend(_hard_split_long(sentence, max_chars))
+    return chunks
+
+
+def _extract_ready_chunks(buffer: str, max_chars: int) -> tuple[list[str], str]:
+    """
+    Pull complete chunks out of a streaming buffer.
+
+    A sentence is "ready" once its terminal punctuation has arrived;
+    the trailing partial sentence stays buffered until it completes
+    (or grows past ``max_chars``, when it is force-split at a word
+    boundary so speech never stalls waiting for a period).
+    """
+    sentences = _split_sentences(buffer)
+    if not sentences:
+        return [], buffer
+    # The last sentence is only complete if the buffer ends with
+    # terminal punctuation after it.
+    last = sentences[-1]
+    complete = sentences[:-1]
+    stripped = buffer.rstrip()
+    ends_with_terminal = bool(stripped) and stripped[-1] in ".!?…"
+    if ends_with_terminal:
+        complete = sentences
+        remainder = ""
+    else:
+        # Remainder must be the RAW tail of the buffer, not the stripped
+        # sentence: _split_sentences strips the tail, and the space at
+        # the end of a token ("Hello ") would be lost when the next token
+        # ("world. ") arrives — "Helloworld.".
+        idx = buffer.rfind(last)
+        remainder = buffer[idx:] if idx >= 0 else last
+    ready: list[str] = []
+    for sentence in complete:
+        if len(sentence) <= max_chars:
+            ready.append(sentence)
+        else:
+            ready.extend(_hard_split_long(sentence, max_chars))
+    if not ends_with_terminal and len(remainder) > max_chars:
+        # Force-split the over-long partial sentence; keep the tail.
+        parts = _hard_split_long(remainder, max_chars)
+        ready.extend(parts[:-1])
+        remainder = parts[-1]
+    return ready, remainder
+
 
 
 class PiperTTSProvider(TTSProvider):
@@ -25,9 +125,10 @@ class PiperTTSProvider(TTSProvider):
     TTS provider backed by Piper.
 
     Synthesis is CPU-bound and synchronous under the hood, so it's run in
-    a thread. The result is chunked into a single WAV yield for now —
-    true incremental streaming can be added later by chunking Piper's
-    per-sentence output instead of waiting for the whole utterance.
+    a thread. :meth:`synthesize_stream` chunks an incoming token stream
+    into sentences and yields one complete WAV per chunk, so playback of
+    the first sentence can start while the LLM is still generating the
+    rest of the reply.
     """
 
     def __init__(self, voice: str, models_dir: str, speed: float = 1.0) -> None:
@@ -124,6 +225,45 @@ class PiperTTSProvider(TTSProvider):
             raise TTSError(f"Synthesis failed: {exc}") from exc
 
         yield wav_bytes
+
+    async def synthesize_stream(
+        self, text_stream: AsyncIterable[str], chunk_chars: int = 140
+    ) -> AsyncGenerator[bytes, None]:
+        """
+        Synthesize a streaming token flow to WAV chunks, as they complete.
+
+        Tokens are accumulated until a full sentence (or ``chunk_chars``
+        of text) is ready, then that chunk alone is synthesized — so the
+        first words are speakable long before the LLM finishes. Each
+        yield is one complete, independently playable WAV file.
+        """
+        if chunk_chars < 20:
+            raise TTSError("chunk_chars must be at least 20.")
+        voice = await self._load_voice()
+        loop = asyncio.get_running_loop()
+        buffer = ""
+        try:
+            async for token in text_stream:
+                if not token:
+                    continue
+                buffer += token
+                ready, buffer = _extract_ready_chunks(buffer, chunk_chars)
+                for chunk in ready:
+                    wav_bytes = await loop.run_in_executor(
+                        None, self._synthesize_sync, voice, chunk
+                    )
+                    yield wav_bytes
+            if buffer.strip():
+                for chunk in split_speakable_chunks(buffer, chunk_chars):
+                    wav_bytes = await loop.run_in_executor(
+                        None, self._synthesize_sync, voice, chunk
+                    )
+                    yield wav_bytes
+        except TTSError:
+            raise
+        except Exception as exc:
+            logger.error(f"Piper streaming synthesis failed: {exc}")
+            raise TTSError(f"Synthesis failed: {exc}") from exc
 
     def _synthesize_sync(self, voice, text: str) -> bytes:
         from piper import SynthesisConfig

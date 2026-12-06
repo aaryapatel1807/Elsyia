@@ -281,27 +281,77 @@ class ElsyiaLoop:
                 conversation_id, summary, keep_last_n=max_messages
             )
 
-    async def _ask_llm(self, text: str, conversation_id: UUID) -> str:
-        provider = self._llm_provider()
+    def _build_llm_messages(self, text: str, conversation_id: UUID) -> list[dict]:
+        """Build the message list for an LLM reply (system prompt first).
+
+        The system prompt goes in the messages list itself — no provider's
+        ``generate()`` accepts a ``system_prompt`` keyword, so passing one
+        raised TypeError and every conversational turn failed.
+        """
         history = self._conversations.get_or_create(conversation_id)
-        await self._maybe_compact(conversation_id)
         max_messages = get_settings().MAX_CONTEXT_MESSAGES
         recent = history.messages[-max_messages:]
         messages = [
-            {"role": m.role.value, "content": m.content} for m in recent
+            {"role": "system", "content": build_system_prompt()},
         ]
         if history.summary:
-            messages.insert(0, {
+            messages.append({
                 "role": "system",
                 "content": f"Earlier in this conversation: {history.summary}",
             })
+        messages.extend(
+            {"role": m.role.value, "content": m.content} for m in recent
+        )
         messages.append({"role": "user", "content": text})
+        return messages
+
+    async def _ask_llm(self, text: str, conversation_id: UUID) -> str:
+        provider = self._llm_provider()
+        await self._maybe_compact(conversation_id)
+        messages = self._build_llm_messages(text, conversation_id)
         chunks: list[str] = []
-        async for chunk in provider.generate(
-            messages=messages, system_prompt=build_system_prompt()
-        ):
+        async for chunk in provider.generate(messages=messages):
             chunks.append(chunk)
         return "".join(chunks).strip()
+
+    async def _ask_llm_stream(
+        self, text: str, conversation_id: UUID, provider: str | None = None
+    ):
+        """
+        Yield LLM tokens for one reply (same prompt as :meth:`_ask_llm`).
+
+        ``provider`` overrides the brain for this turn (live conversation
+        uses the Nemotron cloud brain when configured). If the override
+        fails before yielding anything, the default local brain gets one
+        retry instead of failing the turn.
+        """
+        await self._maybe_compact(conversation_id)
+        messages = self._build_llm_messages(text, conversation_id)
+        primary = None
+        if provider:
+            try:
+                primary = get_llm_provider(provider)
+            except Exception as exc:  # noqa: BLE001 — fall back, don't die
+                logger.warning(
+                    "Live LLM provider %s unavailable (%s), using default",
+                    provider, exc,
+                )
+        if primary is None:
+            primary = self._llm_provider()
+        yielded = False
+        try:
+            async for chunk in primary.generate(messages=messages):
+                yielded = True
+                yield chunk
+        except Exception:
+            if yielded or provider is None:
+                raise
+            logger.warning(
+                "Live LLM provider %s failed mid-reply start, falling back",
+                provider,
+            )
+            async for chunk in self._llm_provider().generate(messages=messages):
+                yield chunk
 
     async def handle_text(
         self,
@@ -396,6 +446,114 @@ class ElsyiaLoop:
             timings_ms={k: round(v, 1) for k, v in timings.items()},
         )
 
+    async def handle_text_stream(
+        self,
+        text: str,
+        conversation_id: UUID | None = None,
+        confirmed: set[str] | None = None,
+        provider: str | None = None,
+    ):
+        """
+        Streaming version of :meth:`handle_text` for live conversation.
+
+        Yields event dicts:
+        - ``{"type": "token", "text": ...}`` — LLM tokens, as generated.
+        - ``{"type": "done", "reply": ..., "intent": ..., "actions": [...],
+          "timings_ms": {...}}`` — exactly one, last, with the full reply.
+
+        Tool-routed turns yield no tokens, just the single ``done`` event
+        with the spoken tool reply — same behaviour as :meth:`handle_text`,
+        only streamed. History and background consolidation work the same.
+        """
+        t_start = time.perf_counter()
+        timings: dict[str, float] = {}
+        confirmed_set = set(confirmed or ())
+        text = (text or "").strip()
+        conversation = self._conversations.get_or_create(conversation_id)
+        conv_id = conversation.conversation_id
+        if not text:
+            yield {
+                "type": "done",
+                "reply": "I didn't catch that.",
+                "intent": "none",
+                "actions": [],
+                "timings_ms": timings,
+                "conversation_id": str(conv_id),
+            }
+            return
+
+        self._conversations.add_message(conv_id, MessageRole.USER, text)
+
+        t0 = time.perf_counter()
+        routed = route_intent(text)
+        timings["nlu_ms"] = (time.perf_counter() - t0) * 1000
+        if routed is None and looks_like_command(text):
+            t_llm_route = time.perf_counter()
+            try:
+                routed = await route_with_llm(
+                    text, self._llm_provider(),
+                    [{"name": t["name"], "description": t["description"]}
+                     for t in registry.list()],
+                )
+            except Exception as exc:  # noqa: BLE001 — fall back to chat
+                logger.debug("Stage-2 routing failed: %s", exc)
+                routed = None
+            timings["nlu_llm_ms"] = (time.perf_counter() - t_llm_route) * 1000
+
+        actions: list[dict[str, Any]] = []
+        reply: str
+        intent_name = routed.tool_name if routed else "none"
+
+        if routed is not None:
+            action, reply = await self._run_tool(
+                routed.tool_name, routed.arguments, confirmed_set
+            )
+            actions.append(action)
+            timings["tool_ms"] = (time.perf_counter() - t0) * 1000 - timings["nlu_ms"]
+        else:
+            t1 = time.perf_counter()
+            parts: list[str] = []
+            try:
+                async for token in self._ask_llm_stream(text, conv_id, provider=provider):
+                    parts.append(token)
+                    yield {"type": "token", "text": token}
+            except Exception as exc:  # noqa: BLE001 — voice loop must not die
+                logger.error("Elsyia LLM stream failed: %s", exc)
+                parts = [
+                    "My local model isn't reachable right now. "
+                    "Make sure Ollama is running and try again."
+                ]
+                yield {"type": "token", "text": parts[0]}
+            reply = "".join(parts).strip()
+            timings["llm_ms"] = (time.perf_counter() - t1) * 1000
+
+        if not reply.strip():
+            reply = "Done."
+        self._conversations.add_message(conv_id, MessageRole.ASSISTANT, reply)
+        timings["total_ms"] = (time.perf_counter() - t_start) * 1000
+        try:
+            asyncio.get_running_loop()
+            asyncio.create_task(
+                maybe_consolidate(
+                    text, reply, self._llm_provider, get_memory_store,
+                )
+            )
+        except RuntimeError:
+            pass  # no running loop (e.g. called from sync test harness)
+        logger.info(
+            "Elsyia stream turn: intent=%s total_ms=%.0f",
+            intent_name,
+            timings["total_ms"],
+        )
+        yield {
+            "type": "done",
+            "reply": reply,
+            "intent": intent_name,
+            "actions": actions,
+            "timings_ms": {k: round(v, 1) for k, v in timings.items()},
+            "conversation_id": str(conv_id),
+        }
+
     async def handle_voice(
         self,
         audio: bytes,
@@ -410,7 +568,10 @@ class ElsyiaLoop:
         t0 = time.perf_counter()
         stt = get_stt_provider()
         try:
-            transcript = await asyncio.to_thread(stt.transcribe, audio)
+            # transcribe() is a coroutine — await it directly. (Do NOT wrap
+            # it in asyncio.to_thread: that returns the coroutine object
+            # itself, un-awaited, and every voice turn failed.)
+            transcript = await stt.transcribe(audio)
         except Exception as exc:  # noqa: BLE001 — STT must not kill the turn
             logger.error("Elsyia STT failed: %s", exc)
             stt_ms = (time.perf_counter() - t0) * 1000

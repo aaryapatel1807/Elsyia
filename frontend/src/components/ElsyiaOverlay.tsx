@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AudioQueue, VoiceRecorder, fetchSpeechUrl, transcribe } from "@/lib/voice";
+import { LiveVoiceSession } from "@/lib/liveVoice";
 import type { AssistantStatus } from "@/components/Orb";
 import { apiBase } from "../lib/api";
 
@@ -140,6 +141,13 @@ export default function ElsyiaOverlay() {
   const [wakeAvailable, setWakeAvailable] = useState(true);
   const wakeTurnRef = useRef(false);
 
+  // --- Live conversation (continuous call): mic stays open, VAD ends
+  // each turn, replies stream in and can be interrupted. Turn-based
+  // push-to-talk below stays as the fallback; Space is disabled live. ---
+  const [liveMode, setLiveMode] = useState(false);
+  const liveSessionRef = useRef<LiveVoiceSession | null>(null);
+  const liveModeRef = useRef(false);
+
   const recorderRef = useRef<VoiceRecorder | null>(null);
   const audioQueueRef = useRef<AudioQueue | null>(null);
   const conversationIdRef = useRef<string | undefined>(undefined);
@@ -185,6 +193,57 @@ export default function ElsyiaOverlay() {
     audioQueueRef.current?.stop();
     audioQueueRef.current = null;
     setStatus("idle");
+  }, []);
+
+  /** End a live conversation, if one is running. */
+  const stopLive = useCallback(() => {
+    liveSessionRef.current?.stop();
+    liveSessionRef.current = null;
+    liveModeRef.current = false;
+    setLiveMode(false);
+    setStatus("idle");
+  }, []);
+
+  /** Start a live conversation: continuous back-and-forth until stopped. */
+  const startLive = useCallback(async () => {
+    if (liveSessionRef.current) return;
+    stopAll();
+    setError(null);
+    setTranscript("");
+    setReply("");
+    const session = new LiveVoiceSession({
+      onTranscript: (text) => {
+        setTranscript(text);
+        lastTranscriptRef.current = text;
+        setReply("");
+      },
+      onReplyToken: (text) => setReply((prev) => prev + text),
+      onReplyDone: (reply) => setReply(reply),
+      onStatus: (s) => setStatus(s),
+      onError: (message) => {
+        setError(message);
+        stopLive();
+      },
+    });
+    liveSessionRef.current = session;
+    try {
+      await session.start();
+      liveModeRef.current = true;
+      setLiveMode(true);
+    } catch (err) {
+      liveSessionRef.current = null;
+      setError(
+        err instanceof Error ? err.message : "Live conversation failed to start."
+      );
+    }
+  }, [stopAll, stopLive]);
+
+  // A live call must never outlive the overlay.
+  useEffect(() => {
+    return () => {
+      liveSessionRef.current?.stop();
+      liveSessionRef.current = null;
+    };
   }, []);
 
   /** Soft two-tone chime played when the wake word summons Elsyia. */
@@ -732,20 +791,29 @@ export default function ElsyiaOverlay() {
         wakeTurnRef.current = true;
         playWakeChime();
       }
+      // A summon while a live call is running must not start a
+      // push-to-talk recording over the live mic.
+      if (liveModeRef.current) return;
       void startListening();
     });
     const onKey = (e: KeyboardEvent) => {
-      if (e.code === "Space" && seeMode && !dictateMode) {
+      // Space is push-to-talk only — disabled while a live call runs.
+      if (e.code === "Space" && seeMode && !dictateMode && !liveMode) {
         // In see-mode, Space asks about the capture by voice.
         e.preventDefault();
         if (!e.repeat) void askSeeByVoice();
-      } else if (e.code === "Space" && !dictateMode) {
+      } else if (e.code === "Space" && !dictateMode && !liveMode) {
         e.preventDefault();
         if (!e.repeat && status === "idle") void startListening();
         if (!e.repeat && status === "listening") void stopListeningAndRespond();
       }
       if (e.code === "Escape") {
         e.preventDefault();
+        // Esc in a live call stops the call first; the overlay stays open.
+        if (liveMode) {
+          stopLive();
+          return;
+        }
         // Esc in see-mode just leaves see-mode; the capture itself
         // expires from memory on its own TTL.
         if (seeMode) {
@@ -782,6 +850,8 @@ export default function ElsyiaOverlay() {
     enterSeeMode,
     exitSeeMode,
     askSeeByVoice,
+    liveMode,
+    stopLive,
   ]);
 
   // Wake-word toggle: explicit opt-in for the always-on listener.
@@ -1104,17 +1174,42 @@ export default function ElsyiaOverlay() {
             No
           </button>
         </div>
+      ) : liveMode ? (
+        <>
+          <div className="elsyia-hint" style={{ marginBottom: 8 }}>
+            {status === "listening"
+              ? "Live — listening, just talk"
+              : status === "thinking"
+                ? "Live — thinking…"
+                : status === "speaking"
+                  ? "Live — Elysia is speaking · talk over her to interrupt"
+                  : "Live conversation"}
+          </div>
+          <button className="elsyia-ptt elsyia-ptt-rec" onClick={() => stopLive()}>
+            Stop live conversation
+          </button>
+        </>
       ) : (
-        <button
-          className="elsyia-ptt"
-          onMouseDown={() => void startListening()}
-          onMouseUp={() => void stopListeningAndRespond()}
-          onMouseLeave={() => {
-            if (status === "listening") void stopListeningAndRespond();
-          }}
-        >
-          {status === "listening" ? "Release to send" : "Hold to talk to Elsyia"}
-        </button>
+        <>
+          <button
+            className="elsyia-ptt"
+            onMouseDown={() => void startListening()}
+            onMouseUp={() => void stopListeningAndRespond()}
+            onMouseLeave={() => {
+              if (status === "listening") void stopListeningAndRespond();
+            }}
+          >
+            {status === "listening" ? "Release to send" : "Hold to talk to Elsyia"}
+          </button>
+          <div className="elsyia-chips" style={{ marginTop: 8 }}>
+            <button
+              className="elsyia-chip elsyia-chip-btn"
+              onClick={() => void startLive()}
+            >
+              Start live conversation — mic stays open, just talk
+            </button>
+          </div>
+        </>
       )}
       <div className="elsyia-wake">
         <label className="elsyia-wake-label">

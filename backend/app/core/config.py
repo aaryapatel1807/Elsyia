@@ -98,6 +98,22 @@ class Settings(BaseSettings):
         description="Google Generative Language API base URL"
     )
 
+    # NVIDIA Nemotron — Elysia's free cloud brain for live conversation.
+    # Free key (starts nvapi-) from build.nvidia.com, no credit card.
+    # Empty = live conversation falls back to the local Ollama model.
+    NVIDIA_API_KEY: str = Field(
+        default="",
+        description="NVIDIA Build API key (free, from build.nvidia.com)"
+    )
+    NEMOTRON_MODEL: str = Field(
+        default="nvidia/nemotron-3.5-lightning-30b-a3b",
+        description="Nemotron model (speed pick for voice)"
+    )
+    NEMOTRON_BASE_URL: str = Field(
+        default="https://integrate.api.nvidia.com/v1",
+        description="NVIDIA Build OpenAI-compatible API base URL"
+    )
+
     # OpenAI (if using directly)
     OPENAI_API_KEY: str = Field(default="", description="OpenAI API key")
 
@@ -179,6 +195,67 @@ class Settings(BaseSettings):
         ge=80,
         le=2000,
         description="Maximum characters synthesized in one spoken response"
+    )
+
+    # === Live voice conversation (continuous call, Ctrl+Shift+J) ===
+    # Mic stays open; the VAD ends a turn after a silence gap, replies
+    # stream token-by-token into chunked Piper TTS, and talking over
+    # Elysia barges in. All times in milliseconds.
+    LIVE_VAD_THRESHOLD_RMS: float = Field(
+        default=800.0,
+        description="RMS energy a 20 ms mic frame must exceed to count as speech"
+    )
+    LIVE_VAD_NOISE_FACTOR: float = Field(
+        default=3.0,
+        description="Speech threshold is max(threshold, noise floor x this)"
+    )
+    LIVE_VAD_MIN_SPEECH_MS: int = Field(
+        default=250,
+        ge=100,
+        le=2000,
+        description="Continuous speech needed before a turn starts"
+    )
+    LIVE_VAD_SILENCE_MS: int = Field(
+        default=900,
+        ge=300,
+        le=5000,
+        description="Continuous silence needed before a turn ends"
+    )
+    LIVE_VAD_MAX_TURN_MS: int = Field(
+        default=20_000,
+        ge=5000,
+        le=120_000,
+        description="Hard cap on one spoken turn"
+    )
+    LIVE_VAD_PREROLL_MS: int = Field(
+        default=200,
+        ge=0,
+        le=1000,
+        description="Audio kept from just before speech was detected"
+    )
+    LIVE_BARGE_IN_MIN_SPEECH_MS: int = Field(
+        default=300,
+        ge=100,
+        le=2000,
+        description="Sustained speech needed to interrupt Elysia mid-reply"
+    )
+    LIVE_BARGE_IN_THRESHOLD_MULT: float = Field(
+        default=1.5,
+        description="Barge-in VAD threshold multiplier (higher = harder to interrupt)"
+    )
+    LIVE_TTS_CHUNK_CHARS: int = Field(
+        default=140,
+        ge=40,
+        le=400,
+        description="Max characters per streamed TTS chunk (one sentence-ish)"
+    )
+    LIVE_PROVIDER: str = Field(
+        default="auto",
+        description="Live-conversation brain: 'auto' (Nemotron if a key is set, else local Ollama), 'nemotron', 'ollama', 'gemini' or 'openrouter'"
+    )
+    LIVE_STT_AUTO_DETECT: bool = Field(
+        default=True,
+        description="Auto-detect the spoken language per turn (Hindi/English)"
     )
     
     # === Phase 3 Tools ===

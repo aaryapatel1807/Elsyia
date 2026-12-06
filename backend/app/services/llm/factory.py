@@ -11,6 +11,7 @@ from app.core import ConfigurationError, LLMError, get_settings, get_logger
 
 from app.services.llm.base import LLMProvider
 from app.services.llm.gemini import GeminiProvider
+from app.services.llm.nemotron import NemotronProvider
 from app.services.llm.ollama import OllamaProvider
 from app.services.llm.openrouter import OpenRouterProvider
 
@@ -21,13 +22,13 @@ _llm_providers: dict[str, LLMProvider] = {}
 
 
 def get_llm_provider(
-    provider: Literal["ollama", "openrouter", "gemini"] = "ollama"
+    provider: Literal["ollama", "openrouter", "gemini", "nemotron"] = "ollama"
 ) -> LLMProvider:
     """
     Get or create the LLM provider instance (cached per provider).
 
     Args:
-        provider: Provider name ("ollama", "openrouter", or "gemini")
+        provider: Provider name ("ollama", "openrouter", "gemini", "nemotron")
 
     Returns:
         Configured LLM provider instance
@@ -70,10 +71,20 @@ def get_llm_provider(
             except LLMError as exc:
                 raise ConfigurationError(str(exc), details={"provider": provider}) from exc
 
+        elif provider == "nemotron":
+            try:
+                _llm_providers[provider] = NemotronProvider(
+                    api_key=settings.NVIDIA_API_KEY,
+                    base_url=settings.NEMOTRON_BASE_URL,
+                    model=settings.NEMOTRON_MODEL,
+                )
+            except LLMError as exc:
+                raise ConfigurationError(str(exc), details={"provider": provider}) from exc
+
         else:
             raise ConfigurationError(
                 f"Unknown LLM provider: {provider}",
-                details={"provider": provider, "available": ["ollama", "openrouter", "gemini"]}
+                details={"provider": provider, "available": ["ollama", "openrouter", "gemini", "nemotron"]}
 
             )
     
@@ -82,7 +93,7 @@ def get_llm_provider(
 
 # Deprecated alias for backward compatibility
 def create_llm_provider(
-    provider: Literal["ollama", "openrouter", "gemini"]
+    provider: Literal["ollama", "openrouter", "gemini", "nemotron"]
 ) -> LLMProvider:
     """Deprecated: use get_llm_provider() instead."""
     return get_llm_provider(provider)

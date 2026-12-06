@@ -60,12 +60,21 @@ class WhisperSTTProvider(STTProvider):
         """Load the Whisper model without transcribing user audio."""
         await self._load_model()
 
-    async def transcribe(self, audio_bytes: bytes, language: Optional[str] = None) -> str:
+    async def transcribe(
+        self, audio_bytes: bytes, language: Optional[str] = None, auto_detect: bool = False
+    ) -> str:
         """
         Transcribe audio bytes (WAV) to text.
 
         faster-whisper's transcribe() is synchronous/CPU-bound, so it runs
         in a thread to avoid blocking the event loop.
+
+        ``auto_detect=True`` lets faster-whisper detect the language
+        (Hindi, English, Hinglish, …) instead of forcing English — use it
+        for live conversation, where the VAD has already gated the audio
+        to real speech. The default (``auto_detect=False``) still forces
+        English, because bare noise can otherwise be hallucinated as
+        another language.
         """
         if not audio_bytes:
             raise STTError("No audio data provided.")
@@ -73,21 +82,24 @@ class WhisperSTTProvider(STTProvider):
         model = await self._load_model()
         loop = asyncio.get_running_loop()
         try:
-            return await loop.run_in_executor(None, self._transcribe_sync, model, audio_bytes, language)
+            return await loop.run_in_executor(
+                None, self._transcribe_sync, model, audio_bytes, language, auto_detect
+            )
         except STTError:
             raise
         except Exception as exc:
             logger.error(f"Whisper transcription failed: {exc}")
             raise STTError(f"Transcription failed: {exc}") from exc
 
-    def _transcribe_sync(self, model, audio_bytes: bytes, language: Optional[str]) -> str:
+    def _transcribe_sync(self, model, audio_bytes: bytes, language: Optional[str], auto_detect: bool = False) -> str:
         logger.info(f"Whisper input: {len(audio_bytes)} bytes audio data")
-        
-        # Force English if no language is specified to prevent noise from 
-        # being hallucinated as Welsh, Urdu, etc.
-        if not language:
+
+        # Force English if no language is specified to prevent noise from
+        # being hallucinated as Welsh, Urdu, etc. — unless the caller
+        # asked for auto-detection (live mode: VAD-gated real speech).
+        if not language and not auto_detect:
             language = "en"
-            
+
         segments, info = model.transcribe(
             io.BytesIO(audio_bytes),
             language=language,
@@ -95,7 +107,7 @@ class WhisperSTTProvider(STTProvider):
             condition_on_previous_text=False,
             beam_size=self._beam_size,
         )
-        
+
         text = " ".join(segment.text.strip() for segment in segments).strip()
         logger.info(f"Whisper output: '{text}' (length={len(text)}), duration={info.duration:.2f}s, language={info.language}")
         return text

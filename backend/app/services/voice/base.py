@@ -14,7 +14,9 @@ class STTProvider(ABC):
     """Abstract base class for speech-to-text providers."""
 
     @abstractmethod
-    async def transcribe(self, audio_bytes: bytes, language: Optional[str] = None) -> str:
+    async def transcribe(
+        self, audio_bytes: bytes, language: Optional[str] = None, auto_detect: bool = False
+    ) -> str:
         """
         Transcribe audio to text.
 
@@ -22,6 +24,10 @@ class STTProvider(ABC):
             audio_bytes: Raw audio data (WAV/PCM — see provider docstring
                 for the exact format each implementation expects).
             language: Optional ISO 639-1 language hint. None = auto-detect.
+            auto_detect: When True, let the model detect the language
+                (live conversation: Hindi/English/Hinglish). When False
+                and no language is given, the provider may force a
+                default language to avoid hallucinating on noise.
 
         Returns:
             Transcribed text.
