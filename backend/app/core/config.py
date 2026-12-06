@@ -109,6 +109,10 @@ class Settings(BaseSettings):
         default="nvidia/nemotron-3.5-lightning-30b-a3b",
         description="Nemotron model (speed pick for voice)"
     )
+    NEMOTRON_FALLBACK_MODEL: str = Field(
+        default="nvidia/nemotron-nano-9b-v2",
+        description="Nemotron Nano model used if the main model id is unavailable on the account"
+    )
     NEMOTRON_BASE_URL: str = Field(
         default="https://integrate.api.nvidia.com/v1",
         description="NVIDIA Build OpenAI-compatible API base URL"
@@ -256,6 +260,12 @@ class Settings(BaseSettings):
     LIVE_STT_AUTO_DETECT: bool = Field(
         default=True,
         description="Auto-detect the spoken language per turn (Hindi/English)"
+    )
+    LIVE_FALLBACK_BACKOFF_S: float = Field(
+        default=1.0,
+        ge=0.0,
+        le=10.0,
+        description="Pause before stepping down the brain chain after a rate limit, so a free tier is never hammered"
     )
     
     # === Phase 3 Tools ===

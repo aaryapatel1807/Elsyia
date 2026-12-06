@@ -11,10 +11,12 @@ system_prompt kwarg no LLM provider accepts).
 from __future__ import annotations
 
 import asyncio
+import json
 import math
 import struct
 from types import SimpleNamespace
 
+import httpx
 import pytest
 
 from app.services.elsyia.loop import ElsyiaLoop
@@ -36,6 +38,15 @@ from app.services.voice.vad import (
 )
 
 SAMPLE_RATE = 16000
+
+
+@pytest.fixture(autouse=True)
+def _no_proxy_env(monkeypatch):
+    """httpx reads proxy env vars at client construction; this VM's
+    NO_PROXY list (IPv6 bracket entries) breaks its URL parser."""
+    for var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+                "http_proxy", "https_proxy", "all_proxy", "no_proxy"):
+        monkeypatch.delenv(var, raising=False)
 
 
 # ----------------------------------------------------------------------
@@ -456,15 +467,21 @@ async def test_loop_handle_voice_awaits_transcribe(monkeypatch):
 async def test_loop_stream_falls_back_when_primary_brain_fails(monkeypatch):
     import app.services.elsyia.loop as loop_module
 
+    from app.core import ConfigurationError
+
     class FailingLLM:
         async def generate(self, messages, temperature=0.7, max_tokens=None):
             raise RuntimeError("Nemotron down")
             yield  # pragma: no cover — makes this an async generator
 
+    tried: list[str] = []
+
     def fake_get_provider(name):
+        tried.append(name)
         if name == "nemotron":
             return FailingLLM()
-        raise AssertionError("fallback must use the loop default, not the factory")
+        # Gemini has no key in tests: resolution fails, chain moves on.
+        raise ConfigurationError(f"{name} not configured")
 
     monkeypatch.setattr(loop_module, "get_llm_provider", fake_get_provider)
     monkeypatch.setattr(
@@ -475,6 +492,8 @@ async def test_loop_stream_falls_back_when_primary_brain_fails(monkeypatch):
     tokens = [e["text"] for e in events if e["type"] == "token"]
     assert tokens == ["fallback here"]
     assert events[-1]["type"] == "done"
+    # The chain tried Gemini (free tier) before the local brain.
+    assert tried == ["nemotron", "gemini"]
 
 
 # ----------------------------------------------------------------------
@@ -682,3 +701,189 @@ def test_websocket_live_end_to_end(monkeypatch):
         assert got_reply_done, "no reply_done event arrived"
 
         ws.send_json({"type": "end"})
+
+
+# ----------------------------------------------------------------------
+# Nemotron: Nano fallback, 429, auth errors
+# ----------------------------------------------------------------------
+def _sse_body(*texts: str) -> bytes:
+    lines = "".join(
+        f'data: {json.dumps({"choices": [{"delta": {"content": t}}]})}\n\n'
+        for t in texts
+    )
+    return (lines + "data: [DONE]\n\n").encode()
+
+
+def _mock_nemotron_client(handler) -> NemotronProvider:
+    provider = NemotronProvider(api_key="nvapi-test")
+    provider.client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    return provider
+
+
+async def test_nemotron_unavailable_model_falls_back_to_nano():
+    seen_models: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        model = json.loads(request.content)["model"]
+        seen_models.append(model)
+        if model == "nvidia/nemotron-3.5-lightning-30b-a3b":
+            return httpx.Response(404, json={"detail": "Model not found"})
+        return httpx.Response(200, content=_sse_body("Nano ", "here."))
+
+    provider = _mock_nemotron_client(handler)
+    tokens = [
+        t
+        async for t in provider.generate(
+            messages=[{"role": "user", "content": "hi"}]
+        )
+    ]
+    assert tokens == ["Nano ", "here."]
+    assert seen_models == [
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-nano-9b-v2",
+    ]
+    # The switch sticks for the rest of the session — no wasted 404s.
+    assert provider.model == "nvidia/nemotron-nano-9b-v2"
+    tokens = [
+        t
+        async for t in provider.generate(
+            messages=[{"role": "user", "content": "hi again"}]
+        )
+    ]
+    assert tokens == ["Nano ", "here."]
+    assert seen_models == [
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-nano-9b-v2",
+        "nvidia/nemotron-nano-9b-v2",
+    ]
+
+
+async def test_nemotron_rate_limit_raises_rate_limit_error():
+    from app.core import RateLimitError
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            429, headers={"retry-after": "5"}, content=b"slow down"
+        )
+
+    provider = _mock_nemotron_client(handler)
+    with pytest.raises(RateLimitError) as excinfo:
+        [
+            t
+            async for t in provider.generate(
+                messages=[{"role": "user", "content": "hi"}]
+            )
+        ]
+    assert excinfo.value.details["retry_after"] == "5"
+    assert excinfo.value.details["provider"] == "nemotron"
+
+
+async def test_nemotron_auth_error_does_not_retry_nano():
+    from app.core import LLMError
+
+    seen_models: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_models.append(json.loads(request.content)["model"])
+        return httpx.Response(401, json={"detail": "invalid key"})
+
+    provider = _mock_nemotron_client(handler)
+    with pytest.raises(LLMError):
+        [
+            t
+            async for t in provider.generate(
+                messages=[{"role": "user", "content": "hi"}]
+            )
+        ]
+    # A 401 is not a missing model: no Nano retry, the loop falls back.
+    assert seen_models == ["nvidia/nemotron-3.5-lightning-30b-a3b"]
+
+
+# ----------------------------------------------------------------------
+# Loop fallback chain: Nemotron -> Gemini -> local Ollama
+# ----------------------------------------------------------------------
+async def test_loop_stream_chain_rate_limit_steps_down_to_local(monkeypatch):
+    import app.services.elsyia.loop as loop_module
+
+    from app.core import LLMError, RateLimitError, get_settings
+
+    class FailingLLM:
+        def __init__(self, exc: Exception):
+            self.exc = exc
+
+        async def generate(self, messages, temperature=0.7, max_tokens=None):
+            raise self.exc
+            yield  # pragma: no cover — makes this an async generator
+
+    tried: list[str] = []
+
+    def fake_get_provider(name):
+        tried.append(name)
+        if name == "nemotron":
+            return FailingLLM(RateLimitError("Nemotron 429"))
+        if name == "gemini":
+            return FailingLLM(LLMError("Gemini down", provider="gemini"))
+        raise AssertionError(f"unexpected provider {name}")
+
+    monkeypatch.setattr(loop_module, "get_llm_provider", fake_get_provider)
+    monkeypatch.setattr(
+        loop_module.ElsyiaLoop,
+        "_llm_provider",
+        lambda self: StrictFakeLLM("local answer"),
+    )
+    monkeypatch.setattr(get_settings(), "LIVE_FALLBACK_BACKOFF_S", 0)
+    elsyia = ElsyiaLoop()
+    events = [e async for e in elsyia.handle_text_stream("hello", provider="nemotron")]
+    tokens = [e["text"] for e in events if e["type"] == "token"]
+    assert tokens == ["local answer"]
+    assert events[-1]["type"] == "done"
+    assert tried == ["nemotron", "gemini"]
+
+
+async def test_loop_stream_no_override_uses_default_only(monkeypatch):
+    import app.services.elsyia.loop as loop_module
+
+    calls: list[str] = []
+
+    def fake_get_provider(name):
+        calls.append(name)
+        raise AssertionError("no override means no factory lookup")
+
+    monkeypatch.setattr(loop_module, "get_llm_provider", fake_get_provider)
+    monkeypatch.setattr(
+        loop_module.ElsyiaLoop,
+        "_llm_provider",
+        lambda self: StrictFakeLLM("local answer"),
+    )
+    elsyia = ElsyiaLoop()
+    events = [e async for e in elsyia.handle_text_stream("hello")]
+    assert [e["text"] for e in events if e["type"] == "token"] == ["local answer"]
+    assert calls == []
+
+
+# ----------------------------------------------------------------------
+# /voice/live/config reports the brain chain
+# ----------------------------------------------------------------------
+def test_live_config_reports_brain_chain(monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from app.core import get_settings
+    from app.api.v1.voice import router as voice_router
+
+    app = FastAPI()
+    app.include_router(voice_router, prefix="/voice")
+    client = TestClient(app)
+    settings = get_settings()
+
+    monkeypatch.setattr(settings, "NVIDIA_API_KEY", "")
+    monkeypatch.setattr(settings, "LIVE_PROVIDER", "auto")
+    data = client.get("/voice/live/config").json()
+    assert data["nemotron_configured"] is False
+    assert data["brain_chain"] == [data["provider"]]
+
+    monkeypatch.setattr(settings, "NVIDIA_API_KEY", "nvapi-test")
+    data = client.get("/voice/live/config").json()
+    assert data["provider"] == "nemotron"
+    assert data["nemotron_configured"] is True
+    assert data["brain_chain"] == ["nemotron", "gemini", "ollama"]

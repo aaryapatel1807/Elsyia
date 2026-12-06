@@ -24,14 +24,40 @@ Elysia answers out loud, and you can talk over her to interrupt.
 3. **(Optional, faster answers) Set up the free cloud brain.** Without
    it, the local model answers — slower but free and offline. With it,
    replies come from NVIDIA's free Nemotron model, which is much faster.
-   - Create a free account at https://build.nvidia.com (no credit card).
-   - Create an API key there (it starts with `nvapi-`).
+   - Go to https://build.nvidia.com and create a free account (no
+     credit card, about 2 minutes).
+   - Click your profile → API Keys → Create API Key. It starts with
+     `nvapi-`. Copy it.
    - In Elysia's `backend/.env`, add:
      ```
      NVIDIA_API_KEY=nvapi-your-key-here
      ```
      Never commit this key or paste it anywhere public. If the key is
-     missing, live conversation silently falls back to the local model.
+     missing, live conversation silently falls back to the local model
+     and the overlay says so ("Brain: local Ollama").
+   - The free tier allows about 40 requests a minute and up to 10,000
+     a day — far more than one person talking. Trial terms say
+     development/testing only, not production use.
+
+## Which brain answers (fallback chain)
+
+The overlay's live panel shows the brain, e.g. "Brain: Nemotron cloud
+(free) → Gemini (free) → local Ollama". That is the order Elysia tries
+if a brain fails *before* it starts replying:
+
+1. **Nemotron** (if `NVIDIA_API_KEY` is set) — model
+   `nvidia/nemotron-3.5-lightning-30b-a3b`, built for speed. If that
+   model id is not available on your NVIDIA account, Elysia retries
+   once with the Nemotron Nano model (`nvidia/nemotron-nano-9b-v2`)
+   and sticks with Nano afterwards.
+2. **Gemini free tier** (`gemini-2.0-flash`, needs `GOOGLE_API_KEY`) —
+   used if Nemotron is unreachable or rate-limited. On a 429 Elysia
+   waits 1 second and steps down instead of hammering the free tier.
+3. **Local Ollama** (`qwen2.5:1.5b`) — the offline fallback. If Ollama
+   has no model, the turn says the local model isn't reachable.
+
+A brain is never switched mid-sentence — if Nemotron dies halfway
+through a reply, that reply fails rather than changing voice halfway.
 4. **Microphone permission.** Windows Settings → Privacy & security →
    Microphone → allow the Elysia app. Use a headset if you have one —
    it stops Elysia's own voice from being picked up by the mic.
@@ -92,6 +118,19 @@ Elysia answers out loud, and you can talk over her to interrupt.
 3. Press **Ctrl+Shift+J**, then hold **Space** and talk: the old
    push-to-talk mode still works exactly as before.
 4. Press **Esc** to close.
+
+## Test 6 — fallback chain (optional, needs both keys)
+
+Only if you set both `NVIDIA_API_KEY` and `GOOGLE_API_KEY`:
+
+1. In `backend/.env`, temporarily set `NVIDIA_API_KEY=nvapi-bogus-key`
+   and restart the backend.
+2. Start a live conversation and ask anything.
+3. Expected: the answer still arrives (from Gemini, then local Ollama
+   if Gemini is also missing). The backend terminal shows a log line
+   like "Live LLM provider nemotron failed before replying … trying
+   next brain". Nothing crashes and the call continues.
+4. Put your real key back and restart the backend.
 
 ## If something goes wrong
 

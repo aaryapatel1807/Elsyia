@@ -147,6 +147,8 @@ export default function ElsyiaOverlay() {
   const [liveMode, setLiveMode] = useState(false);
   const liveSessionRef = useRef<LiveVoiceSession | null>(null);
   const liveModeRef = useRef(false);
+  /** Human-readable brain for the live panel, e.g. "Nemotron cloud (free)". */
+  const [liveBrain, setLiveBrain] = useState<string | null>(null);
 
   const recorderRef = useRef<VoiceRecorder | null>(null);
   const audioQueueRef = useRef<AudioQueue | null>(null);
@@ -201,6 +203,7 @@ export default function ElsyiaOverlay() {
     liveSessionRef.current = null;
     liveModeRef.current = false;
     setLiveMode(false);
+    setLiveBrain(null);
     setStatus("idle");
   }, []);
 
@@ -227,9 +230,23 @@ export default function ElsyiaOverlay() {
     });
     liveSessionRef.current = session;
     try {
-      await session.start();
+      const config = await session.start();
       liveModeRef.current = true;
       setLiveMode(true);
+      const brainLabel: Record<string, string> = {
+        nemotron: "Nemotron cloud (free)",
+        gemini: "Gemini (free)",
+        ollama: "local Ollama",
+        openrouter: "OpenRouter",
+      };
+      const chain = (config.brain_chain ?? [config.provider ?? "ollama"])
+        .map((p) => brainLabel[p] ?? p)
+        .join(" → ");
+      setLiveBrain(
+        config.provider === "ollama" && !config.nemotron_configured
+          ? `Brain: ${chain} · add NVIDIA_API_KEY for faster cloud answers`
+          : `Brain: ${chain}`
+      );
     } catch (err) {
       liveSessionRef.current = null;
       setError(
@@ -1185,6 +1202,11 @@ export default function ElsyiaOverlay() {
                   ? "Live — Elysia is speaking · talk over her to interrupt"
                   : "Live conversation"}
           </div>
+          {liveBrain && (
+            <div className="elsyia-hint" style={{ marginBottom: 8 }}>
+              {liveBrain}
+            </div>
+          )}
           <button className="elsyia-ptt elsyia-ptt-rec" onClick={() => stopLive()}>
             Stop live conversation
           </button>

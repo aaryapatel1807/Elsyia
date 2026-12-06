@@ -77,6 +77,7 @@ def get_llm_provider(
                     api_key=settings.NVIDIA_API_KEY,
                     base_url=settings.NEMOTRON_BASE_URL,
                     model=settings.NEMOTRON_MODEL,
+                    fallback_model=settings.NEMOTRON_FALLBACK_MODEL,
                 )
             except LLMError as exc:
                 raise ConfigurationError(str(exc), details={"provider": provider}) from exc

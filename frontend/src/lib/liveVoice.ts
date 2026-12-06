@@ -36,6 +36,8 @@ export interface LiveVoiceEvents {
 interface LiveConfig {
   sample_rate: number;
   provider: string | null;
+  /** Fallback order if a brain fails before replying, e.g. Nemotron → Gemini → Ollama. */
+  brain_chain: string[];
   nemotron_configured: boolean;
   stt_auto_detect: boolean;
 }

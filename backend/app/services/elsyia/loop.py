@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from uuid import UUID
 
-from app.core import get_logger, get_settings
+from app.core import RateLimitError, get_logger, get_settings
 from app.models import MessageRole
 from app.services.chat.conversation import ConversationManager
 from app.services.llm.factory import get_llm_provider
@@ -321,37 +321,66 @@ class ElsyiaLoop:
         Yield LLM tokens for one reply (same prompt as :meth:`_ask_llm`).
 
         ``provider`` overrides the brain for this turn (live conversation
-        uses the Nemotron cloud brain when configured). If the override
-        fails before yielding anything, the default local brain gets one
-        retry instead of failing the turn.
+        uses the Nemotron cloud brain when configured). The turn steps
+        down a fallback chain instead of failing: the requested brain,
+        then the Gemini free tier, then the default local brain (Ollama).
+        A brain is only abandoned if it fails *before* yielding anything
+        — switching mid-sentence would garble the reply. On a 429 the
+        turn backs off briefly before stepping down, so a free tier is
+        never hammered. One person's voice use stays far under
+        Nemotron's ~40 requests/min free tier, so the chain is a safety
+        net, not a routine path.
         """
         await self._maybe_compact(conversation_id)
         messages = self._build_llm_messages(text, conversation_id)
-        primary = None
+        candidates: list[str | None] = []
         if provider:
+            candidates.append(provider)
+            if provider != "gemini":
+                candidates.append("gemini")
+            candidates.append(None)  # None = default local brain
+        else:
+            candidates.append(None)
+        last_error: Exception | None = None
+        for candidate in candidates:
             try:
-                primary = get_llm_provider(provider)
-            except Exception as exc:  # noqa: BLE001 — fall back, don't die
-                logger.warning(
-                    "Live LLM provider %s unavailable (%s), using default",
-                    provider, exc,
+                brain = (
+                    self._llm_provider()
+                    if candidate is None
+                    else get_llm_provider(candidate)
                 )
-        if primary is None:
-            primary = self._llm_provider()
-        yielded = False
-        try:
-            async for chunk in primary.generate(messages=messages):
-                yielded = True
-                yield chunk
-        except Exception:
-            if yielded or provider is None:
-                raise
-            logger.warning(
-                "Live LLM provider %s failed mid-reply start, falling back",
-                provider,
-            )
-            async for chunk in self._llm_provider().generate(messages=messages):
-                yield chunk
+            except Exception as exc:  # noqa: BLE001 — try the next brain
+                logger.warning(
+                    "Live LLM provider %s unavailable (%s), trying next brain",
+                    candidate or "default", exc,
+                )
+                last_error = exc
+                continue
+            yielded = False
+            try:
+                async for chunk in brain.generate(messages=messages):
+                    yielded = True
+                    yield chunk
+                return
+            except RateLimitError as exc:
+                last_error = exc
+                logger.warning(
+                    "Live LLM provider %s rate-limited, backing off before "
+                    "stepping down the chain",
+                    candidate or "default",
+                )
+                await asyncio.sleep(get_settings().LIVE_FALLBACK_BACKOFF_S)
+            except Exception as exc:  # noqa: BLE001 — try the next brain
+                if yielded:
+                    raise
+                last_error = exc
+                logger.warning(
+                    "Live LLM provider %s failed before replying (%s), "
+                    "trying next brain",
+                    candidate or "default", exc,
+                )
+        if last_error is not None:
+            raise last_error
 
     async def handle_text(
         self,

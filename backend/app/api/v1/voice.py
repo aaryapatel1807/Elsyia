@@ -97,10 +97,18 @@ async def live_config() -> dict:
     """
     Live-conversation settings for the frontend: sample rate, VAD
     tuning, and which brain will answer (Nemotron cloud when a key is
-    configured, otherwise the local Ollama model).
+    configured, otherwise the local Ollama model). ``brain_chain`` is
+    the fallback order the loop steps down if a brain fails before
+    replying: Nemotron -> Gemini free tier -> local Ollama.
     """
     settings = get_settings()
     provider = resolve_live_provider(settings) or settings.DEFAULT_LLM_PROVIDER
+    if provider == "nemotron":
+        brain_chain = ["nemotron", "gemini", "ollama"]
+    elif provider == "gemini":
+        brain_chain = ["gemini", "ollama"]
+    else:
+        brain_chain = [provider]
     return {
         "sample_rate": 16000,
         "frame_ms": 20,
@@ -115,6 +123,7 @@ async def live_config() -> dict:
         "barge_in_min_speech_ms": settings.LIVE_BARGE_IN_MIN_SPEECH_MS,
         "tts_chunk_chars": settings.LIVE_TTS_CHUNK_CHARS,
         "provider": provider,
+        "brain_chain": brain_chain,
         "nemotron_configured": bool((settings.NVIDIA_API_KEY or "").strip()),
         "stt_auto_detect": settings.LIVE_STT_AUTO_DETECT,
     }
