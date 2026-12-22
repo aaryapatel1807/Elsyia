@@ -20,6 +20,7 @@ interface Props {
   onTalk: () => void;
   onEmergencyStop: () => void;
   onOpenPanel: (panel: CommandCenterPanel) => void;
+  onOpenHands: (preset?: string) => void;
   toolDetail?: string;
   confirmationMessage?: string;
   lastError?: string | null;
@@ -166,7 +167,7 @@ function Progress({ value }: { value: number }) {
 
 /* ---------------- main ---------------- */
 
-export default function CommandCenter({ status, onTalk, onEmergencyStop, onOpenPanel, toolDetail, confirmationMessage, lastError }: Props) {
+export default function CommandCenter({ status, onTalk, onEmergencyStop, onOpenPanel, onOpenHands, toolDetail, confirmationMessage, lastError }: Props) {
   const [now, setNow] = useState(() => new Date());
   const [autoApprove, setAutoApprove] = useState(false);
   const [speakResponses, setSpeakResponses] = useState(true);
@@ -553,7 +554,7 @@ export default function CommandCenter({ status, onTalk, onEmergencyStop, onOpenP
           <section className="cc-panel">
             <PanelHead title="VOICE COMMANDS" right={<span style={{ color: "var(--cc-muted)", fontSize: "0.85em" }}>Today ▾</span>} />
             {["Check my tasks", "Open Calendar", "Summarize updates", "Analyze report"].map((c) => (
-              <button className="cc-voice-cmd" key={c} onClick={onTalk}><span className="cc-radio" />{c}</button>
+              <button className="cc-voice-cmd" key={c} onClick={() => onOpenHands(c)}><span className="cc-radio" />{c}</button>
             ))}
             <button className="cc-panel-link" style={{ alignSelf: "center", marginTop: "0.4em" }} onClick={() => onOpenPanel("plans")}>View All Commands ›</button>
           </section>
@@ -561,7 +562,7 @@ export default function CommandCenter({ status, onTalk, onEmergencyStop, onOpenP
           <section className="cc-panel cc-emergency">
             <PanelHead title="EMERGENCY" right={<span style={{ color: "var(--cc-red)" }}>✳</span>} />
             <button className="cc-stop-btn" onClick={onEmergencyStop}>⏻&nbsp; EMERGENCY STOP</button>
-            <button className="cc-take-btn" onClick={onTalk}>⛨&nbsp; TAKE CONTROL</button>
+            <button className="cc-take-btn" onClick={() => onOpenHands()}>⛨&nbsp; TAKE CONTROL</button>
           </section>
         </div>
       </main>

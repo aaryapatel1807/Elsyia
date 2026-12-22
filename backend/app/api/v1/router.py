@@ -6,7 +6,7 @@ Combines all v1 endpoints into a single router.
 
 from fastapi import APIRouter
 
-from app.api.v1 import admin, agents, browser, chat, collaboration, code, identity, input as input_router, elsyia, memory, plans, plugins, status, sync, tools, voice
+from app.api.v1 import admin, agents, browser, chat, collaboration, code, hands, identity, input as input_router, elsyia, memory, plans, plugins, status, sync, tools, voice
 
 # Create main API router
 api_router = APIRouter()
@@ -14,6 +14,7 @@ api_router = APIRouter()
 # Include sub-routers
 api_router.include_router(chat.router, prefix="/chat", tags=["chat"])
 api_router.include_router(elsyia.router, prefix="/elsyia", tags=["elsyia"])
+api_router.include_router(hands.router, prefix="/hands", tags=["hands"])
 api_router.include_router(status.router, prefix="/status", tags=["status"])
 api_router.include_router(voice.router, prefix="/voice", tags=["voice"])
 api_router.include_router(memory.router, prefix="/memory", tags=["memory"])

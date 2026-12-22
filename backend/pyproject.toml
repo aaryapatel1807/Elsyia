@@ -49,6 +49,20 @@ dependencies = [
     # Elsyia calendar: recurring events via pythonic gcsa API (MIT) over the
     # official Google Calendar API; raw-API client kept for one-off events
     "gcsa>=2.7.0",
+    # Elsyia Hands: vendored Freefall engine (MIT, backend/vendor/freefall).
+    # Only the deps Elsyia did not already carry; versions are ranges so
+    # they coexist with the backend's existing pins.
+    "click>=8.1",
+    "jsonschema>=4.20",
+    "pyjwt>=2.8",
+    "httpx-sse>=0.4",
+    "sse-starlette>=2.0",
+    "websockets>=12.0",
+    "python-socks>=2.4",
+    "msgpack>=1.0",
+    "pillow>=10.0",
+    "mss>=9.0",
+    "pywin32>=306; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]

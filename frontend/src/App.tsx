@@ -14,6 +14,7 @@ import PreferencesPanel from "@/components/PreferencesPanel";
 import { useVoiceAssistant } from "@/hooks/useVoiceAssistant";
 import ElsyiaOverlay from "@/components/ElsyiaOverlay";
 import SeeSelect from "@/components/SeeSelect";
+import HandsPanel from "@/components/HandsPanel";
 
 const isElsyiaOverlay =
   typeof window !== "undefined" &&
@@ -39,6 +40,8 @@ export default function App() {
   const [adminOpen, setAdminOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
+  const [handsOpen, setHandsOpen] = useState(false);
+  const [handsPreset, setHandsPreset] = useState<string | undefined>(undefined);
   const [locale, setLocale] = useState<Locale>(getStoredLocale());
   const toolPayload = toolResult?.result as
     | { summary?: string; draft?: string; message?: string; matches?: Array<{ path?: string }> }
@@ -138,6 +141,7 @@ export default function App() {
   const handleEmergencyStop = () => {
     void forceResetToIdle();
     void fetch(`${apiBase()}/agents/emergency-stop`, { method: "POST" }).catch(() => undefined);
+    void fetch(`${apiBase()}/hands/stop`, { method: "POST" }).catch(() => undefined);
   };
 
   return (
@@ -147,6 +151,7 @@ export default function App() {
         onTalk={handleTalk}
         onEmergencyStop={handleEmergencyStop}
         onOpenPanel={openPanel}
+        onOpenHands={(preset) => { setHandsPreset(preset); setHandsOpen(true); }}
         toolDetail={toolDetail}
         confirmationMessage={toolResult?.confirmation_required ? toolResult.confirmation_message ?? undefined : undefined}
         lastError={lastError}
@@ -159,6 +164,7 @@ export default function App() {
       <AgentPanel open={agentsOpen} onClose={() => setAgentsOpen(false)} />
       <SyncPanel open={syncOpen} onClose={() => setSyncOpen(false)} />
       <AdminPanel open={adminOpen} onClose={() => setAdminOpen(false)} />
+      <HandsPanel open={handsOpen} onClose={() => setHandsOpen(false)} preset={handsPreset} />
       <DropZone />
       {toolResult && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 text-xs text-cyan-100 bg-black/60 px-3 py-2 rounded-lg backdrop-blur border border-cyan-300/20">
