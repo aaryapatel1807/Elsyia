@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import ElysiaOrb, { type AssistantStatus } from "@/components/Orb";
+import type { AssistantStatus } from "@/components/Orb";
+import DomeOrb from "./DomeOrb";
 import type { CommandCenterPanel } from "@/components/command-center/CommandCenter";
 import { useElsyiaData, pct, type ElsyiaData } from "./useElsyiaData";
 import "./minimal-luxury.css";
@@ -81,17 +82,15 @@ export default function MinimalLuxury({ status, onTalk, onEmergencyStop, onOpenP
     <div className="ml">
       <div className="ml-ambient" aria-hidden />
 
-      {/* orb rising like a sun */}
-      <div className="ml-orb-stage">
-        <ElysiaOrb assistantStatus={status} embedded variant="glass" />
-      </div>
-      <div className="ml-horizon" aria-hidden />
+      {/* dome orb rising like a sun — exactly the Option 2 mockup */}
+      <DomeOrb status={status} />
 
       <header className="ml-top">
         <div className="ml-brand"><span className="ml-brand-mark" aria-hidden>◎</span><span>E L S Y I A</span></div>
         <div className="ml-top-date"><span className="ml-hairline" />{dateLine.slice(0, 3)}, {now.getDate()} {now.toLocaleDateString([], { month: "long" }).toUpperCase()} — {timeLine}<span className="ml-hairline" /></div>
         <div className="ml-top-right">
           <span className={`ml-online${data.backendOnline ? "" : " ml-online--off"}`}>● {data.backendOnline ? "Online" : "Offline"}</span>
+          <button className="ml-stop" aria-label="Emergency stop" title="Emergency Stop" onClick={onEmergencyStop}>Stop</button>
           <button className="ml-icon-btn" aria-label="Settings" onClick={() => onOpenPanel("preferences")}>⚙</button>
           <span className="ml-avatar" title="Aarya Patel">A</span>
         </div>
@@ -106,20 +105,15 @@ export default function MinimalLuxury({ status, onTalk, onEmergencyStop, onOpenP
       <div className="ml-command">
         <span className="ml-spark" aria-hidden>✦</span>
         <button className="ml-command-label" onClick={onTalk}>Ask Elsyia anything</button>
-        <span className="ml-voice-state">{stateLabel}</span>
-        <button className={`ml-mic${live ? " ml-mic--live" : ""}`} aria-label="Talk to Elsyia" onClick={onTalk}>🎙</button>
+        {live
+          ? <span className="ml-voice-state">{stateLabel}</span>
+          : <span className="ml-keys" aria-hidden><kbd>Ctrl</kbd><kbd>K</kbd></span>}
+        <button className={`ml-mic${live ? " ml-mic--live" : ""}`} aria-label="Talk to Elsyia" title="Talk to Elsyia" onClick={onTalk}>🎙</button>
         <button className="ml-arrow" aria-label="Take control (Elsyia Hands)" title="Take Control — Elsyia Hands" onClick={() => onOpenHands()}>→</button>
       </div>
 
       <StatRow data={data} />
 
-      <nav className="ml-nav">
-        <button onClick={() => onOpenPanel("agents")}>Workspace</button>
-        <button onClick={() => onOpenPanel("memory")}>Memory</button>
-        <button onClick={() => onOpenPanel("plugins")}>Explore</button>
-        <button onClick={() => onOpenHands()}>Take Control</button>
-        <button onClick={onEmergencyStop}>Emergency Stop</button>
-      </nav>
       <footer className="ml-foot"><span className="ml-hairline" />ELSYIA — VERSION 0.2.0<span className="ml-hairline" /></footer>
     </div>
   );

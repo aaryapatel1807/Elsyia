@@ -35,7 +35,7 @@ function formatBytes(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export default function DropZone() {
+export default function DropZone({ hideButton = false }: { hideButton?: boolean }) {
   const [isOver, setIsOver] = useState(false);
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const [busy, setBusy] = useState(false);
@@ -126,7 +126,7 @@ export default function DropZone() {
   const visible = isOver || busy || !!message || attachments.length > 0;
   return (
     <>
-    {!visible && (
+    {!visible && !hideButton && (
       <button type="button" onClick={() => inputRef.current?.click()}
         className="fixed bottom-[4.6rem] left-3 z-30 rounded-lg border border-cyan-200/25 bg-slate-950/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-cyan-100/80 backdrop-blur hover:bg-cyan-300/15">
         + Files

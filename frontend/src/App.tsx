@@ -177,20 +177,22 @@ export default function App() {
       )}
       <div
         style={{
-          position: "fixed", left: 18, bottom: 44, zIndex: 60, display: "flex", gap: 2,
-          padding: 4, borderRadius: 999, backdropFilter: "blur(16px)",
+          position: "fixed", left: 14, bottom: 14, zIndex: 60, display: "flex", gap: 2, opacity: 0.5, transition: "opacity .25s",
+          padding: 3, borderRadius: 999, backdropFilter: "blur(16px)",
           background: "rgba(20,14,8,.55)", border: "1px solid rgba(255,196,140,.28)",
           boxShadow: "0 12px 32px rgba(0,0,0,.5)",
         }}
         role="group" aria-label="View"
+        onMouseEnter={(e) => { e.currentTarget.style.opacity = "1"; }}
+        onMouseLeave={(e) => { e.currentTarget.style.opacity = "0.5"; }}
       >
         {(["luxury", "command"] as const).map((v) => (
           <button
             key={v}
             onClick={() => switchView(v)}
             style={{
-              border: 0, cursor: "pointer", borderRadius: 999, padding: "6px 14px",
-              fontSize: 12, letterSpacing: ".04em",
+              border: 0, cursor: "pointer", borderRadius: 999, padding: "4px 11px",
+              fontSize: 11, letterSpacing: ".04em",
               color: view === v ? "#fff3e2" : "#cbb493",
               background: view === v ? "linear-gradient(180deg, rgba(255,170,90,.4), rgba(255,130,40,.22))" : "transparent",
             }}
@@ -208,7 +210,7 @@ export default function App() {
       <SyncPanel open={syncOpen} onClose={() => setSyncOpen(false)} />
       <AdminPanel open={adminOpen} onClose={() => setAdminOpen(false)} />
       <HandsPanel open={handsOpen} onClose={() => setHandsOpen(false)} preset={handsPreset} />
-      <DropZone />
+      <DropZone hideButton={view === "luxury"} />
       {toolResult && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 text-xs text-cyan-100 bg-black/60 px-3 py-2 rounded-lg backdrop-blur border border-cyan-300/20">
           {toolResult.confirmation_required
