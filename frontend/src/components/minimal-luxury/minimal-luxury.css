@@ -1,0 +1,88 @@
+/* Minimal Luxury — matte black, amber accent only, extreme whitespace.
+   Option 2 mockup (22 Dec 2026). Orb rises like a sun. */
+
+.ml {
+  position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(90% 70% at 50% 62%, #140b04 0%, #070403 46%, #030202 100%);
+  color: #f7f1e6; font-family: "Segoe UI", system-ui, sans-serif;
+}
+.ml-ambient {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(42% 34% at 50% 66%, rgba(255,122,26,.16), transparent 72%);
+}
+.ml-orb-stage {
+  position: absolute; left: 50%; top: 59.5%; transform: translate(-50%, -50%);
+  width: min(66vh, 720px); height: min(66vh, 720px);
+  border-radius: 50%; overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 60%, transparent 71%);
+}
+.ml-horizon {
+  position: absolute; left: 50%; top: 68%; transform: translateX(-50%);
+  width: min(64vw, 1100px); height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,170,90,.85), transparent);
+  box-shadow: 0 0 26px 3px rgba(255,130,40,.45);
+}
+
+/* top */
+.ml-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 26px 40px; }
+.ml-brand { display: flex; align-items: center; gap: 16px; font-size: 15px; letter-spacing: .42em; font-weight: 300; color: #efe3cf; }
+.ml-brand-mark { font-size: 24px; letter-spacing: 0; color: #ffb066; text-shadow: 0 0 14px rgba(255,140,40,.8); }
+.ml-top-date { display: flex; align-items: center; gap: 18px; font-size: 11px; letter-spacing: .34em; color: #c9ab7e; }
+.ml-hairline { display: inline-block; width: 54px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,190,130,.4), transparent); vertical-align: middle; }
+.ml-top-right { display: flex; align-items: center; gap: 20px; }
+.ml-online { font-size: 12.5px; color: #f0c491; letter-spacing: .06em; }
+.ml-online--off { color: #ff8a7a; }
+.ml-icon-btn { border: 0; background: none; color: #d9c6a4; font-size: 17px; cursor: pointer; padding: 4px; }
+.ml-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; color: #f7ead2; border: 1px solid rgba(255,205,160,.45); background: rgba(255,190,130,.06); }
+
+/* greeting */
+.ml-greeting { position: absolute; left: 50%; top: 13.5%; transform: translateX(-50%); text-align: center; z-index: 4; width: max-content; max-width: 94vw; }
+.ml-date { font-size: 12px; letter-spacing: .42em; color: #d9b98a; margin-bottom: 20px; }
+.ml-date-dot { color: #ff9a3c; font-size: 8px; vertical-align: 2px; }
+.ml-greeting h1 { margin: 0; font-size: clamp(44px, 7.2vh, 82px); font-weight: 300; letter-spacing: -.01em; line-height: 1.05; text-shadow: 0 4px 40px rgba(0,0,0,.8); }
+.ml-name { color: #ff9a3c; text-shadow: 0 0 34px rgba(255,130,40,.45); }
+.ml-greeting p { margin: 20px 0 0; font-size: 16.5px; font-weight: 300; letter-spacing: .14em; color: #d8c6a8; }
+
+/* command pill */
+.ml-command {
+  position: absolute; left: 50%; top: 73.5%; transform: translateX(-50%); z-index: 5;
+  display: flex; align-items: center; gap: 16px; width: min(680px, 58vw); padding: 13px 14px 13px 26px;
+  border-radius: 999px; background: rgba(24,15,8,.55);
+  border: 1px solid rgba(255,196,140,.26);
+  box-shadow: 0 24px 60px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,235,210,.14), 0 0 44px rgba(255,120,30,.1);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.ml-spark { color: #ffb066; font-size: 18px; text-shadow: 0 0 14px rgba(255,140,40,.85); }
+.ml-command-label { flex: 1; text-align: left; border: 0; background: none; color: #e9dcc2; font-size: 16.5px; font-weight: 300; letter-spacing: .03em; cursor: pointer; padding: 6px 0; }
+.ml-command-label:hover { color: #fff6e6; }
+.ml-voice-state { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #e0a05c; white-space: nowrap; }
+.ml-mic { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,205,160,.5); cursor: pointer; font-size: 18px;
+  background: radial-gradient(circle at 35% 30%, #ffb066, #ff7a1a 72%); box-shadow: 0 0 24px rgba(255,130,40,.6); }
+.ml-mic--live { animation: ml-mic 1s ease-in-out infinite alternate; }
+@keyframes ml-mic { from { box-shadow: 0 0 16px rgba(255,130,40,.5); } to { box-shadow: 0 0 38px rgba(255,130,40,.95); } }
+.ml-arrow { border: 0; background: none; color: #ffc98f; font-size: 20px; cursor: pointer; padding: 6px 10px 6px 2px; }
+.ml-arrow:hover { color: #ffe2bd; }
+
+/* stats */
+.ml-stats { position: absolute; left: 50%; top: 81.5%; transform: translateX(-50%); z-index: 4; display: flex; }
+.ml-stat { width: 238px; padding: 0 34px; }
+.ml-stat + .ml-stat { border-left: 1px solid rgba(255,200,150,.14); }
+.ml-stat-label { font-size: 11px; letter-spacing: .3em; color: #c9ab7e; display: flex; gap: 10px; align-items: center; }
+.ml-stat-value { font-size: 25px; font-weight: 300; margin: 8px 0 10px; }
+.ml-stat-value small { font-size: 13.5px; color: #bfa27c; }
+.ml-bar { display: block; height: 2px; border-radius: 99px; background: rgba(255,210,170,.16); overflow: hidden; }
+.ml-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #ff7a1a, #ffc98f); box-shadow: 0 0 9px rgba(255,140,40,.7); transition: width .8s ease; }
+.ml-stat-sub { font-size: 12.5px; color: #a98f68; margin-top: 10px; letter-spacing: .03em; }
+
+/* nav + footer */
+.ml-nav { position: absolute; left: 50%; bottom: 4.2%; transform: translateX(-50%); z-index: 4; display: flex; gap: 34px; }
+.ml-nav button { border: 0; background: none; color: #9d8461; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; cursor: pointer; padding: 4px 0; }
+.ml-nav button:hover { color: #ffc98f; }
+.ml-foot { position: absolute; left: 50%; bottom: 1.6%; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 18px; font-size: 10px; letter-spacing: .38em; color: #8a7350; white-space: nowrap; }
+
+@media (max-width: 1300px) {
+  .ml-stat { width: 196px; padding: 0 24px; }
+  .ml-command { width: min(600px, 70vw); }
+  .ml-top-date { display: none; }
+}

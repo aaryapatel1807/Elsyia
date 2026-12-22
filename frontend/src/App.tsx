@@ -15,7 +15,7 @@ import { useVoiceAssistant } from "@/hooks/useVoiceAssistant";
 import ElsyiaOverlay from "@/components/ElsyiaOverlay";
 import SeeSelect from "@/components/SeeSelect";
 import HandsPanel from "@/components/HandsPanel";
-import LiquidGlass from "@/components/liquid-glass/LiquidGlass";
+import MinimalLuxury from "@/components/minimal-luxury/MinimalLuxury";
 
 const isElsyiaOverlay =
   typeof window !== "undefined" &&
@@ -42,11 +42,11 @@ export default function App() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [handsOpen, setHandsOpen] = useState(false);
-  // Liquid Glass (Option 1 mockup) beside the Command Center — both stay.
-  const [view, setView] = useState<"glass" | "command">(
-    () => (localStorage.getItem("elsyia-view") === "command" ? "command" : "glass"),
+  // Minimal Luxury (Option 2 mockup) beside the Command Center — both stay.
+  const [view, setView] = useState<"luxury" | "command">(
+    () => (localStorage.getItem("elsyia-view") === "command" ? "command" : "luxury"),
   );
-  const switchView = (v: "glass" | "command") => {
+  const switchView = (v: "luxury" | "command") => {
     setView(v);
     localStorage.setItem("elsyia-view", v);
   };
@@ -155,8 +155,8 @@ export default function App() {
 
   return (
     <div className="w-screen h-screen overflow-hidden bg-void">
-      {view === "glass" ? (
-        <LiquidGlass
+      {view === "luxury" ? (
+        <MinimalLuxury
           status={status}
           onTalk={handleTalk}
           onEmergencyStop={handleEmergencyStop}
@@ -184,7 +184,7 @@ export default function App() {
         }}
         role="group" aria-label="View"
       >
-        {(["glass", "command"] as const).map((v) => (
+        {(["luxury", "command"] as const).map((v) => (
           <button
             key={v}
             onClick={() => switchView(v)}
@@ -195,7 +195,7 @@ export default function App() {
               background: view === v ? "linear-gradient(180deg, rgba(255,170,90,.4), rgba(255,130,40,.22))" : "transparent",
             }}
           >
-            {v === "glass" ? "Liquid Glass" : "Command"}
+            {v === "luxury" ? "Minimal" : "Command"}
           </button>
         ))}
       </div>

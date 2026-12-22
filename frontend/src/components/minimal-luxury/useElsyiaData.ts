@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { apiBase } from "@/lib/api";
 
-/** Real-data polling shared by the Liquid Glass cards (same endpoints
+/** Real-data polling shared by the Minimal Luxury view (same endpoints
  *  the Command Center uses; anything unavailable stays null and the
  *  cards render an honest empty / not-connected state). */
 
