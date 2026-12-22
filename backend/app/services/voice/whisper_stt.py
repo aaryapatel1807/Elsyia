@@ -17,6 +17,34 @@ from app.services.voice.base import STTProvider
 logger = get_logger("voice.whisper")
 
 
+def _patch_pyav_open() -> None:
+    """Compat shim: PyAV 19 removed ``metadata_errors`` from av.open(),
+    but faster-whisper 1.2.1 still passes it, so every transcription
+    dies with ``open() got an unexpected keyword argument
+    'metadata_errors'``. Strip the kwarg when the installed PyAV
+    doesn't accept it. No-op on PyAV < 19 (also pinned in pyproject).
+    """
+    try:
+        import inspect
+
+        import av
+    except Exception:
+        return
+    if "metadata_errors" in inspect.signature(av.open).parameters:
+        return
+    if getattr(av.open, "_elsyia_patched", False):
+        return
+    _orig_open = av.open
+
+    def _open(*args, **kwargs):
+        kwargs.pop("metadata_errors", None)
+        return _orig_open(*args, **kwargs)
+
+    _open._elsyia_patched = True  # type: ignore[attr-defined]
+    av.open = _open
+    logger.info("Patched av.open for PyAV 19 (metadata_errors removed upstream)")
+
+
 class WhisperSTTProvider(STTProvider):
     """
     STT provider backed by faster-whisper.
@@ -37,6 +65,7 @@ class WhisperSTTProvider(STTProvider):
     async def _load_model(self):
         async with self._load_lock:
             if self._model is None:
+                _patch_pyav_open()
                 try:
                     from faster_whisper import WhisperModel
                 except ImportError as exc:
