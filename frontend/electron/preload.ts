@@ -23,6 +23,10 @@ contextBridge.exposeInMainWorld("elysia", {
     ipcRenderer.on("elsyia-summon", listener);
     return () => ipcRenderer.removeListener("elsyia-summon", listener);
   },
+  /** Command Center title-bar controls for the frameless main window. */
+  windowControl: (action: "minimize" | "maximize" | "close"): void => {
+    ipcRenderer.send("elsyia-window-control", action);
+  },
   /** Ask the main process to hide the Elsyia overlay window. */
   hideElsyiaOverlay: (): void => {
     ipcRenderer.send("elsyia-hide-overlay");

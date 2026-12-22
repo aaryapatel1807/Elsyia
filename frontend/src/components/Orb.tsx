@@ -24,9 +24,15 @@ export type AssistantStatus = "idle" | "listening" | "thinking" | "speaking";
 interface ElysiaOrbProps {
   /** Driven by the voice pipeline once Stage 3 is wired up. Defaults to idle. */
   assistantStatus?: AssistantStatus;
+  /**
+   * Embedded inside the Command Center core panel: fills its parent
+   * instead of the viewport and hides the standalone HUD chrome
+   * (title, hints, gesture controls). Drag-spin / scroll-zoom stay.
+   */
+  embedded?: boolean;
 }
 
-export default function ElysiaOrb({ assistantStatus = "idle" }: ElysiaOrbProps) {
+export default function ElysiaOrb({ assistantStatus = "idle", embedded = false }: ElysiaOrbProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
@@ -40,7 +46,7 @@ export default function ElysiaOrb({ assistantStatus = "idle" }: ElysiaOrbProps) 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    const scene = createOrbScene(container);
+    const scene = createOrbScene(container, { embedded });
     sceneRef.current = scene;
     return () => {
       trackerRef.current?.stop();
@@ -48,7 +54,7 @@ export default function ElysiaOrb({ assistantStatus = "idle" }: ElysiaOrbProps) 
       scene.dispose();
       sceneRef.current = null;
     };
-  }, []);
+  }, [embedded]);
 
   const stopGestures = useCallback(() => {
     trackerRef.current?.stop();
@@ -93,6 +99,7 @@ export default function ElysiaOrb({ assistantStatus = "idle" }: ElysiaOrbProps) 
   }, [startGestures, stopGestures]);
 
   useEffect(() => {
+    if (embedded) return;
     const onKey = (e: KeyboardEvent) => {
       switch (e.key) {
         case "+":
@@ -115,27 +122,27 @@ export default function ElysiaOrb({ assistantStatus = "idle" }: ElysiaOrbProps) 
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [toggleGestures]);
+  }, [toggleGestures, embedded]);
 
   const cameraOn = camera === "on";
 
   return (
     <>
-      <div ref={containerRef} className="orb-root" />
+      <div ref={containerRef} className={embedded ? "orb-root orb-root--embedded" : "orb-root"} />
 
-      <div className="overlay-vignette" />
-      <div className="overlay-grain" />
+      {!embedded && <div className="overlay-vignette" />}
+      {!embedded && <div className="overlay-grain" />}
       <div className="overlay-scanlines" />
 
-      <div className="hud hud-title">
+      {!embedded && (<div className="hud hud-title">
         ELYSIA
         <div style={{ marginTop: 10 }} className="status-pill">
           <span className={`status-dot ${assistantStatus !== "idle" ? assistantStatus : ""}`} />
           {assistantStatus.toUpperCase()}
         </div>
-      </div>
+      </div>)}
 
-      <div className="hud hud-hint">
+      {!embedded && (<div className="hud hud-hint">
         <div>
           <span className="key">DRAG</span> spin&nbsp;&nbsp;
           <span className="key">SCROLL</span> zoom
@@ -152,9 +159,9 @@ export default function ElysiaOrb({ assistantStatus = "idle" }: ElysiaOrbProps) 
             <span className="key">+/−</span> zoom
           </div>
         )}
-      </div>
+      </div>)}
 
-      <div className="hud hud-controls">
+      {!embedded && (<div className="hud hud-controls">
         <div className={`camera-panel${cameraOn ? " visible" : ""}`}>
           {/* Mirrored preview so it behaves like a mirror */}
           <video ref={videoRef} muted playsInline className="camera-video" />
@@ -190,7 +197,7 @@ export default function ElysiaOrb({ assistantStatus = "idle" }: ElysiaOrbProps) 
             RESET
           </button>
         </div>
-      </div>
+      </div>)}
     </>
   );
 }

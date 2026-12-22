@@ -8,6 +8,12 @@
   cursor: grab;
 }
 
+/* Command Center: orb fills the core panel instead of the viewport */
+.orb-root--embedded {
+  position: absolute;
+  inset: 0;
+}
+
 .orb-root:active {
   cursor: grabbing;
 }

@@ -108,9 +108,32 @@ export default function DropZone() {
     }
   }, []);
 
+  useEffect(() => {
+    const show = (e: DragEvent) => { e.preventDefault(); setIsOver(true); };
+    const hide = () => setIsOver(false);
+    window.addEventListener("dragenter", show);
+    window.addEventListener("dragover", show);
+    window.addEventListener("dragleave", hide);
+    window.addEventListener("drop", hide);
+    return () => {
+      window.removeEventListener("dragenter", show);
+      window.removeEventListener("dragover", show);
+      window.removeEventListener("dragleave", hide);
+      window.removeEventListener("drop", hide);
+    };
+  }, []);
+
+  const visible = isOver || busy || !!message || attachments.length > 0;
   return (
+    <>
+    {!visible && (
+      <button type="button" onClick={() => inputRef.current?.click()}
+        className="fixed bottom-[4.6rem] left-3 z-30 rounded-lg border border-cyan-200/25 bg-slate-950/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-cyan-100/80 backdrop-blur hover:bg-cyan-300/15">
+        + Files
+      </button>
+    )}
     <section
-      className={`fixed bottom-16 left-1/2 z-10 w-[min(92vw,34rem)] -translate-x-1/2 rounded-2xl border p-3 backdrop-blur transition-colors ${
+      className={`fixed bottom-16 left-1/2 z-30 w-[min(92vw,34rem)] -translate-x-1/2 rounded-2xl border p-3 backdrop-blur transition-all ${visible ? "opacity-100" : "pointer-events-none opacity-0"} ${
         isOver
           ? "border-cyan-300/70 bg-cyan-950/70"
           : "border-cyan-200/15 bg-slate-950/65"
@@ -193,5 +216,6 @@ export default function DropZone() {
         </div>
       )}
     </section>
+    </>
   );
 }

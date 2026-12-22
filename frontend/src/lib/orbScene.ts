@@ -48,14 +48,20 @@ const MAX_DISTANCE = 40;
  * run at half resolution internally; MSAA on the canvas does not apply
  * to composer targets (so antialias:false here costs nothing).
  */
-export function createOrbScene(container: HTMLElement): OrbSceneApi {
+export function createOrbScene(container: HTMLElement, options: { embedded?: boolean } = {}): OrbSceneApi {
+  const embedded = options.embedded ?? false;
   const width = container.clientWidth;
   const height = container.clientHeight;
 
   // ——— SCENE ———
   const scene = new THREE.Scene();
+  // Embedded in the Command Center core panel: deep-blue backdrop so the
+  // canvas blends with the HUD panel instead of a black/brown block, and
+  // a farther camera so the whole orb + platform fit the panel.
+  if (embedded) scene.background = new THREE.Color(0x020d1c);
   const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 500);
   camera.position.copy(HOME_POSITION);
+  if (embedded) camera.position.set(0, 0.4, 8.8);
 
   // antialias:false — under EffectComposer the canvas MSAA never applies
   // to the render targets, so it only costs memory. powerPreference asks
@@ -88,7 +94,7 @@ export function createOrbScene(container: HTMLElement): OrbSceneApi {
   // Strength is fixed; the old per-frame pulse read as flicker.
   const bloom = new UnrealBloomPass(
     new THREE.Vector2(width, height),
-    1.0, // strength (fixed)
+    embedded ? 0.55 : 1.0, // strength (fixed; softer in Command Center so panel stays blue)
     0.4, // radius
     1.0, // threshold (HDR — only boosted emitters pass)
   );
@@ -100,6 +106,7 @@ export function createOrbScene(container: HTMLElement): OrbSceneApi {
     uniforms: {
       tDiffuse: { value: null },
       uIntensity: { value: 0.002 },
+      uGrade: { value: embedded ? 0.06 : 0.3 },
     },
     vertexShader: `
       varying vec2 vUv;
@@ -111,6 +118,7 @@ export function createOrbScene(container: HTMLElement): OrbSceneApi {
     fragmentShader: `
       uniform sampler2D tDiffuse;
       uniform float uIntensity;
+      uniform float uGrade;
       varying vec2 vUv;
       void main() {
         vec2 dir = vUv - vec2(0.5);
@@ -119,9 +127,9 @@ export function createOrbScene(container: HTMLElement): OrbSceneApi {
         vec4 cr = texture2D(tDiffuse, vUv + dir * offset);
         vec4 cg = texture2D(tDiffuse, vUv);
         vec4 cb = texture2D(tDiffuse, vUv - dir * offset * 0.5);
-        vec3 col = vec3(cr.r, cg.g * 1.05, cb.b * 0.6);
+        vec3 col = vec3(cr.r, cg.g * 1.05, cb.b * mix(1.0, 0.6, uGrade / 0.3));
         // Push towards amber/orange tone
-        col = mix(col, col * vec3(1.15, 0.85, 0.55), 0.3);
+        col = mix(col, col * vec3(1.15, 0.85, 0.55), uGrade);
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -837,6 +845,7 @@ export function createOrbScene(container: HTMLElement): OrbSceneApi {
 
   function resetView() {
     camera.position.copy(HOME_POSITION);
+    if (embedded) camera.position.set(0, 0.4, 8.8);
     controls.target.set(0, 0, 0);
     camera.lookAt(controls.target);
     controls.update();

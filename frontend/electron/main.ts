@@ -34,10 +34,12 @@ let elsyiaOverlay: BrowserWindow | null = null;
 
 function createMainWindow(): void {
   mainWindow = new BrowserWindow({
-    width: 1100,
-    height: 750,
-    minWidth: 720,
-    minHeight: 480,
+    // Command Center dashboard: open large (maximized below) so the
+    // full HUD board fits one screen like the reference.
+    width: 1680,
+    height: 960,
+    minWidth: 1180,
+    minHeight: 700,
     backgroundColor: "#05050a",
     frame: false,
     titleBarStyle: "hidden",
@@ -54,6 +56,7 @@ function createMainWindow(): void {
   } else {
     mainWindow.loadFile(path.join(__dirname, "../dist/index.html"));
   }
+  mainWindow.maximize();
   mainWindow.on("closed", () => {
     mainWindow = null;
   });
@@ -331,6 +334,15 @@ app.whenReady().then(async () => {
 
   ipcMain.on("elsyia-see-cancel", () => {
     seeSelectWindow?.close();
+  });
+
+  // Command Center title-bar window controls (frameless window).
+  ipcMain.on("elsyia-window-control", (event, action: unknown) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (!win) return;
+    if (action === "minimize") win.minimize();
+    else if (action === "maximize") (win.isMaximized() ? win.unmaximize() : win.maximize());
+    else if (action === "close") win.close();
   });
 
   ipcMain.on("elsyia-hide-overlay", () => {

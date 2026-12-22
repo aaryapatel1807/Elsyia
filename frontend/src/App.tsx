@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import LanguagePanel from "@/components/LanguagePanel";
 import { getStoredLocale, translate, type Locale } from "@/i18n";
-import ElysiaOrb from "@/components/Orb";
+import CommandCenter, { type CommandCenterPanel } from "@/components/command-center/CommandCenter";
+import { apiBase } from "@/lib/api";
 import MemoryPanel from "@/components/MemoryPanel";
 import PluginPanel from "@/components/PluginPanel";
 import PlanPanel from "@/components/PlanPanel";
@@ -121,72 +122,42 @@ export default function App() {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  const openPanel = (panel: CommandCenterPanel) => {
+    const openers = {
+      memory: setMemoryOpen, plugins: setPluginsOpen, plans: setPlansOpen,
+      agents: setAgentsOpen, sync: setSyncOpen, admin: setAdminOpen,
+      language: setLanguageOpen, preferences: setPreferencesOpen,
+    } as const;
+    openers[panel](true);
+  };
+  const handleTalk = () => {
+    if (status === "idle") void startListening();
+    else if (isRecording()) void stopListeningAndRespond();
+    else void forceResetToIdle();
+  };
+  const handleEmergencyStop = () => {
+    void forceResetToIdle();
+    void fetch(`${apiBase()}/agents/emergency-stop`, { method: "POST" }).catch(() => undefined);
+  };
+
   return (
     <div className="w-screen h-screen overflow-hidden bg-void">
-      <ElysiaOrb assistantStatus={status} />
-      <button
-        onClick={() => setLanguageOpen(true)}
-        className="fixed left-5 top-5 z-10 rounded-xl border border-cyan-200/45 bg-slate-950/85 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-cyan-50 backdrop-blur hover:bg-cyan-300/20 hover:border-cyan-200/80"
-        aria-label={translate(locale, "language.select")}
-      >
-        {locale.toUpperCase()} · I
-      </button>
+      <CommandCenter
+        status={status}
+        onTalk={handleTalk}
+        onEmergencyStop={handleEmergencyStop}
+        onOpenPanel={openPanel}
+        toolDetail={toolDetail}
+        confirmationMessage={toolResult?.confirmation_required ? toolResult.confirmation_message ?? undefined : undefined}
+        lastError={lastError}
+      />
       <LanguagePanel open={languageOpen} onClose={() => setLanguageOpen(false)} />
-      <button
-        onClick={() => setPreferencesOpen(true)}
-        className="fixed left-5 top-28 z-10 rounded-xl border border-cyan-200/45 bg-slate-950/85 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-cyan-50 backdrop-blur hover:bg-cyan-300/20 hover:border-cyan-200/80"
-        aria-label="Open local accessibility and appearance preferences"
-      >
-        Preferences · O
-      </button>
       <PreferencesPanel open={preferencesOpen} onClose={() => setPreferencesOpen(false)} />
-      <button
-        onClick={() => setMemoryOpen(true)}
-        className="fixed right-5 top-5 z-10 rounded-xl border border-cyan-200/45 bg-slate-950/85 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-cyan-50 backdrop-blur hover:bg-cyan-300/20 hover:border-cyan-200/80"
-        aria-label={translate(locale, "app.openMemory")}
-      >
-        {translate(locale, "app.memory")}
-      </button>
       <MemoryPanel open={memoryOpen} onClose={() => setMemoryOpen(false)} />
-      <button
-        onClick={() => setPluginsOpen(true)}
-        className="fixed right-5 top-16 z-10 rounded-xl border border-cyan-200/45 bg-slate-950/85 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-cyan-50 backdrop-blur hover:bg-cyan-300/20 hover:border-cyan-200/80"
-        aria-label={translate(locale, "app.openPlugins")}
-      >
-        {translate(locale, "app.plugins")}
-      </button>
       <PluginPanel open={pluginsOpen} onClose={() => setPluginsOpen(false)} />
-      <button
-        onClick={() => setPlansOpen(true)}
-        className="fixed right-5 top-28 z-10 rounded-xl border border-cyan-200/45 bg-slate-950/85 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-cyan-50 backdrop-blur hover:bg-cyan-300/20 hover:border-cyan-200/80"
-        aria-label={translate(locale, "app.openPlans")}
-      >
-        {translate(locale, "app.plans")}
-      </button>
       <PlanPanel open={plansOpen} onClose={() => setPlansOpen(false)} />
-      <button
-        onClick={() => setAgentsOpen(true)}
-        className="fixed right-5 top-40 z-10 rounded-xl border border-cyan-200/45 bg-slate-950/85 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-cyan-50 backdrop-blur hover:bg-cyan-300/20 hover:border-cyan-200/80"
-        aria-label={translate(locale, "app.openAgents")}
-      >
-        {translate(locale, "app.agents")}
-      </button>
       <AgentPanel open={agentsOpen} onClose={() => setAgentsOpen(false)} />
-      <button
-        onClick={() => setSyncOpen(true)}
-        className="fixed right-5 top-52 z-10 rounded-xl border border-cyan-200/45 bg-slate-950/85 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-cyan-50 backdrop-blur hover:bg-cyan-300/20 hover:border-cyan-200/80"
-        aria-label={translate(locale, "app.openSync")}
-      >
-        {translate(locale, "app.sync")}
-      </button>
       <SyncPanel open={syncOpen} onClose={() => setSyncOpen(false)} />
-      <button
-        onClick={() => setAdminOpen(true)}
-        className="fixed right-5 top-64 z-10 rounded-xl border border-cyan-200/45 bg-slate-950/85 px-3 py-2 text-[10px] uppercase tracking-[0.2em] text-cyan-50 backdrop-blur hover:bg-cyan-300/20 hover:border-cyan-200/80"
-        aria-label={translate(locale, "app.openAdmin")}
-      >
-        {translate(locale, "app.admin")}
-      </button>
       <AdminPanel open={adminOpen} onClose={() => setAdminOpen(false)} />
       <DropZone />
       {toolResult && (
@@ -203,9 +174,6 @@ export default function App() {
           {lastError}
         </div>
       )}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 text-[11px] tracking-widest opacity-40">
-        {translate(locale, "app.hint")} · I FOR LANGUAGE · O FOR PREFERENCES
-      </div>
     </div>
   );
 }
