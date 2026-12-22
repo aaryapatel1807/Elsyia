@@ -59,7 +59,7 @@
 .ml-arrow:hover { color: #ffe2bd; }
 
 /* stats */
-.ml-stats { position: absolute; left: 50%; top: 85.6%; transform: translateX(-50%); z-index: 4; display: flex; }
+.ml-stats { position: absolute; left: 50%; top: 84.6%; transform: translateX(-50%); z-index: 4; display: flex; }
 .ml-stat { width: 238px; padding: 0 34px; }
 .ml-stat + .ml-stat { border-left: 1px solid rgba(255,200,150,.14); }
 .ml-stat-label { font-size: 11px; letter-spacing: .3em; color: #c9ab7e; display: flex; gap: 10px; align-items: center; }
@@ -70,4 +70,4 @@
 .ml-stat-sub { font-size: 12.5px; color: #a98f68; margin-top: 10px; letter-spacing: .03em; }
 
 /* footer */
-.ml-foot { position: absolute; left: 50%; bottom: 1.4%; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 18px; font-size: 10px; letter-spacing: .38em; color: #8a7350; white-space: nowrap; }
+.ml-foot { position: absolute; left: 50%; bottom: 0.9%; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 18px; font-size: 10px; letter-spacing: .38em; color: #8a7350; white-space: nowrap; }
