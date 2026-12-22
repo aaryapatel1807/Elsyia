@@ -15,6 +15,7 @@ import { useVoiceAssistant } from "@/hooks/useVoiceAssistant";
 import ElsyiaOverlay from "@/components/ElsyiaOverlay";
 import SeeSelect from "@/components/SeeSelect";
 import HandsPanel from "@/components/HandsPanel";
+import LiquidGlass from "@/components/liquid-glass/LiquidGlass";
 
 const isElsyiaOverlay =
   typeof window !== "undefined" &&
@@ -41,6 +42,14 @@ export default function App() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const [handsOpen, setHandsOpen] = useState(false);
+  // Liquid Glass (Option 1 mockup) beside the Command Center — both stay.
+  const [view, setView] = useState<"glass" | "command">(
+    () => (localStorage.getItem("elsyia-view") === "command" ? "command" : "glass"),
+  );
+  const switchView = (v: "glass" | "command") => {
+    setView(v);
+    localStorage.setItem("elsyia-view", v);
+  };
   const [handsPreset, setHandsPreset] = useState<string | undefined>(undefined);
   const [locale, setLocale] = useState<Locale>(getStoredLocale());
   const toolPayload = toolResult?.result as
@@ -146,16 +155,50 @@ export default function App() {
 
   return (
     <div className="w-screen h-screen overflow-hidden bg-void">
-      <CommandCenter
-        status={status}
-        onTalk={handleTalk}
-        onEmergencyStop={handleEmergencyStop}
-        onOpenPanel={openPanel}
-        onOpenHands={(preset) => { setHandsPreset(preset); setHandsOpen(true); }}
-        toolDetail={toolDetail}
-        confirmationMessage={toolResult?.confirmation_required ? toolResult.confirmation_message ?? undefined : undefined}
-        lastError={lastError}
-      />
+      {view === "glass" ? (
+        <LiquidGlass
+          status={status}
+          onTalk={handleTalk}
+          onEmergencyStop={handleEmergencyStop}
+          onOpenPanel={openPanel}
+          onOpenHands={(preset) => { setHandsPreset(preset); setHandsOpen(true); }}
+        />
+      ) : (
+        <CommandCenter
+          status={status}
+          onTalk={handleTalk}
+          onEmergencyStop={handleEmergencyStop}
+          onOpenPanel={openPanel}
+          onOpenHands={(preset) => { setHandsPreset(preset); setHandsOpen(true); }}
+          toolDetail={toolDetail}
+          confirmationMessage={toolResult?.confirmation_required ? toolResult.confirmation_message ?? undefined : undefined}
+          lastError={lastError}
+        />
+      )}
+      <div
+        style={{
+          position: "fixed", left: 18, bottom: 44, zIndex: 60, display: "flex", gap: 2,
+          padding: 4, borderRadius: 999, backdropFilter: "blur(16px)",
+          background: "rgba(20,14,8,.55)", border: "1px solid rgba(255,196,140,.28)",
+          boxShadow: "0 12px 32px rgba(0,0,0,.5)",
+        }}
+        role="group" aria-label="View"
+      >
+        {(["glass", "command"] as const).map((v) => (
+          <button
+            key={v}
+            onClick={() => switchView(v)}
+            style={{
+              border: 0, cursor: "pointer", borderRadius: 999, padding: "6px 14px",
+              fontSize: 12, letterSpacing: ".04em",
+              color: view === v ? "#fff3e2" : "#cbb493",
+              background: view === v ? "linear-gradient(180deg, rgba(255,170,90,.4), rgba(255,130,40,.22))" : "transparent",
+            }}
+          >
+            {v === "glass" ? "Liquid Glass" : "Command"}
+          </button>
+        ))}
+      </div>
       <LanguagePanel open={languageOpen} onClose={() => setLanguageOpen(false)} />
       <PreferencesPanel open={preferencesOpen} onClose={() => setPreferencesOpen(false)} />
       <MemoryPanel open={memoryOpen} onClose={() => setMemoryOpen(false)} />

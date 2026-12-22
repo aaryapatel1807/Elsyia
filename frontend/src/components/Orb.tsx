@@ -30,9 +30,11 @@ interface ElysiaOrbProps {
    * (title, hints, gesture controls). Drag-spin / scroll-zoom stay.
    */
   embedded?: boolean;
+  /** Scene styling: blue Command Center panel vs charcoal Liquid Glass. */
+  variant?: "command" | "glass";
 }
 
-export default function ElysiaOrb({ assistantStatus = "idle", embedded = false }: ElysiaOrbProps) {
+export default function ElysiaOrb({ assistantStatus = "idle", embedded = false, variant = "command" }: ElysiaOrbProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const overlayRef = useRef<HTMLCanvasElement>(null);
@@ -46,7 +48,7 @@ export default function ElysiaOrb({ assistantStatus = "idle", embedded = false }
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    const scene = createOrbScene(container, { embedded });
+    const scene = createOrbScene(container, { embedded, variant });
     sceneRef.current = scene;
     return () => {
       trackerRef.current?.stop();
@@ -54,7 +56,7 @@ export default function ElysiaOrb({ assistantStatus = "idle", embedded = false }
       scene.dispose();
       sceneRef.current = null;
     };
-  }, [embedded]);
+  }, [embedded, variant]);
 
   const stopGestures = useCallback(() => {
     trackerRef.current?.stop();

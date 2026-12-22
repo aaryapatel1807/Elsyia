@@ -48,8 +48,9 @@ const MAX_DISTANCE = 40;
  * run at half resolution internally; MSAA on the canvas does not apply
  * to composer targets (so antialias:false here costs nothing).
  */
-export function createOrbScene(container: HTMLElement, options: { embedded?: boolean } = {}): OrbSceneApi {
+export function createOrbScene(container: HTMLElement, options: { embedded?: boolean; variant?: "command" | "glass" } = {}): OrbSceneApi {
   const embedded = options.embedded ?? false;
+  const glass = options.variant === "glass";
   const width = container.clientWidth;
   const height = container.clientHeight;
 
@@ -58,10 +59,10 @@ export function createOrbScene(container: HTMLElement, options: { embedded?: boo
   // Embedded in the Command Center core panel: deep-blue backdrop so the
   // canvas blends with the HUD panel instead of a black/brown block, and
   // a farther camera so the whole orb + platform fit the panel.
-  if (embedded) scene.background = new THREE.Color(0x020d1c);
+  if (embedded) scene.background = new THREE.Color(glass ? 0x0a0603 : 0x020d1c);
   const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 500);
   camera.position.copy(HOME_POSITION);
-  if (embedded) camera.position.set(0, 0.4, 8.8);
+  if (embedded) camera.position.set(0, 0.4, glass ? 7.0 : 8.8);
 
   // antialias:false — under EffectComposer the canvas MSAA never applies
   // to the render targets, so it only costs memory. powerPreference asks
@@ -94,7 +95,7 @@ export function createOrbScene(container: HTMLElement, options: { embedded?: boo
   // Strength is fixed; the old per-frame pulse read as flicker.
   const bloom = new UnrealBloomPass(
     new THREE.Vector2(width, height),
-    embedded ? 0.55 : 1.0, // strength (fixed; softer in Command Center so panel stays blue)
+    glass ? 0.7 : embedded ? 0.55 : 1.0, // strength (fixed; softer in Command Center so panel stays blue)
     0.4, // radius
     1.0, // threshold (HDR — only boosted emitters pass)
   );
@@ -106,7 +107,7 @@ export function createOrbScene(container: HTMLElement, options: { embedded?: boo
     uniforms: {
       tDiffuse: { value: null },
       uIntensity: { value: 0.002 },
-      uGrade: { value: embedded ? 0.06 : 0.3 },
+      uGrade: { value: glass ? 0.15 : embedded ? 0.06 : 0.3 },
     },
     vertexShader: `
       varying vec2 vUv;
@@ -845,7 +846,7 @@ export function createOrbScene(container: HTMLElement, options: { embedded?: boo
 
   function resetView() {
     camera.position.copy(HOME_POSITION);
-    if (embedded) camera.position.set(0, 0.4, 8.8);
+    if (embedded) camera.position.set(0, 0.4, glass ? 7.0 : 8.8);
     controls.target.set(0, 0, 0);
     camera.lookAt(controls.target);
     controls.update();
