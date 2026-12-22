@@ -64,10 +64,10 @@ export default function DomeOrb({ status }: { status: AssistantStatus }) {
       // height, dome top at ~32%, width ~52% of screen.
       const cx = w / 2;
       const horizon = h * 0.715;
-      const rx = Math.min(w * 0.262, h * 0.52);
+      const rx = Math.min(w * 0.2, h * 0.365);
       const ry = h * 0.398;
-      const coreX = cx - rx * 0.3;
-      const coreY = horizon - ry * 0.52;
+      const coreX = cx - rx * 0.34;
+      const coreY = horizon - ry * 0.56;
 
       // Ambient glow behind dome.
       const amb = ctx.createRadialGradient(cx, horizon - ry * 0.35, 0, cx, horizon - ry * 0.35, rx * 1.9);
@@ -103,18 +103,18 @@ export default function DomeOrb({ status }: { status: AssistantStatus }) {
       ctx.clip(dome);
       const fill = ctx.createRadialGradient(coreX, coreY, 0, coreX, coreY, rx * 1.45);
       fill.addColorStop(0, `rgba(255,246,220,${0.98 * pulse})`);
-      fill.addColorStop(0.1, "rgba(255,190,95,0.95)");
-      fill.addColorStop(0.3, "rgba(248,124,26,0.92)");
-      fill.addColorStop(0.58, "rgba(198,80,12,0.8)");
-      fill.addColorStop(0.85, "rgba(120,48,8,0.55)");
-      fill.addColorStop(1, "rgba(60,24,4,0.5)");
+      fill.addColorStop(0.08, "rgba(255,186,84,0.97)");
+      fill.addColorStop(0.28, "rgba(244,110,18,0.95)");
+      fill.addColorStop(0.55, "rgba(186,68,8,0.88)");
+      fill.addColorStop(0.82, "rgba(104,38,5,0.78)");
+      fill.addColorStop(1, "rgba(44,17,3,0.72)");
       ctx.fillStyle = fill;
       ctx.fillRect(cx - rx, horizon - ry, rx * 2, ry);
 
       // Dense grid: concentric rings around the core (latitude feel).
       ctx.lineWidth = 1;
       const maxR = rx * 1.55;
-      for (let r = 12; r < maxR; r += Math.max(8, rx / 42)) {
+      for (let r = 10; r < maxR; r += Math.max(6.5, rx / 52)) {
         const fade = 1 - r / maxR;
         ctx.beginPath();
         ctx.ellipse(coreX, coreY, r, r * (ry / rx) * 1.06, 0, 0, Math.PI * 2);
@@ -122,14 +122,14 @@ export default function DomeOrb({ status }: { status: AssistantStatus }) {
         ctx.stroke();
       }
       // Radial spokes from the core (longitude feel), slowly rotating.
-      const spokes = 96;
+      const spokes = 120;
       const rot = t / 90000;
       for (let i = 0; i < spokes; i++) {
         const a = (i / spokes) * Math.PI * 2 + rot;
         ctx.beginPath();
         ctx.moveTo(coreX, coreY);
         ctx.lineTo(coreX + Math.cos(a) * maxR, coreY + Math.sin(a) * maxR * (ry / rx) * 1.06);
-        ctx.strokeStyle = "rgba(255,195,125,0.24)";
+        ctx.strokeStyle = "rgba(255,190,115,0.3)";
         ctx.stroke();
       }
       // Horizontal latitude curves across the dome.
@@ -142,12 +142,18 @@ export default function DomeOrb({ status }: { status: AssistantStatus }) {
         ctx.strokeStyle = "rgba(255,190,120,0.13)";
         ctx.stroke();
       }
+      // Bottom shading — mockup dome darkens toward the horizon.
+      const shade = ctx.createLinearGradient(0, horizon - ry * 0.55, 0, horizon);
+      shade.addColorStop(0, "rgba(40,14,2,0)");
+      shade.addColorStop(1, "rgba(40,14,2,0.42)");
+      ctx.fillStyle = shade;
+      ctx.fillRect(cx - rx, horizon - ry, rx * 2, ry);
       ctx.restore();
 
       // Rim — bright edge with glow.
       ctx.save();
       ctx.shadowColor = "rgba(255,130,40,0.95)";
-      ctx.shadowBlur = 34 * pulse;
+      ctx.shadowBlur = 46 * pulse;
       ctx.beginPath();
       ctx.ellipse(cx, horizon, rx, ry, 0, Math.PI, 0);
       ctx.strokeStyle = "rgba(255,196,120,0.95)";
