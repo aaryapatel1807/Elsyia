@@ -112,7 +112,7 @@
 .lg-llm-grid strong { font-size: 13.5px; font-weight: 500; }
 
 /* greeting + voice bar */
-.lg-greeting { position: absolute; left: 50%; top: 79.5%; transform: translateX(-50%); text-align: center; z-index: 4; }
+.lg-greeting { position: absolute; left: 50%; top: 76.5%; transform: translateX(-50%); text-align: center; z-index: 4; }
 .lg-greeting h1 { margin: 0; font-size: clamp(26px, 3.4vh, 38px); font-weight: 300; letter-spacing: .01em; text-shadow: 0 2px 24px rgba(0,0,0,.7); }
 .lg-greeting p { margin: 6px 0 0; font-size: 15px; color: #d8c3a3; }
 .lg-voicebar {
