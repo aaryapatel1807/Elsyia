@@ -30,8 +30,11 @@ def _patch_pyav_open() -> None:
         import av
     except Exception:
         return
-    if "metadata_errors" in inspect.signature(av.open).parameters:
-        return
+    try:
+        if "metadata_errors" in inspect.signature(av.open).parameters:
+            return
+    except (ValueError, TypeError):
+        pass  # builtin without signature (PyAV 19) — patch anyway
     if getattr(av.open, "_elsyia_patched", False):
         return
     _orig_open = av.open
