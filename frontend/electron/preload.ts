@@ -40,7 +40,11 @@ contextBridge.exposeInMainWorld("elysia", {
    * the packaged app; the dev uvicorn URL otherwise). The renderer must
    * use this instead of a hardcoded port.
    */
-  backendUrl: (): string => process.env.ELSYIA_BACKEND_URL ?? "http://127.0.0.1:8000",
+  backendUrl: (): string =>
+    process.env.ELSYIA_BACKEND_URL ??
+    (process.env.ELSYIA_DEV_PORT
+      ? `http://127.0.0.1:${process.env.ELSYIA_DEV_PORT}`
+      : "http://127.0.0.1:8000"),
   /** First-run setup screen: re-check Ollama reachability. */
   retrySetup: (): void => {
     ipcRenderer.send("elsyia-setup-retry");
