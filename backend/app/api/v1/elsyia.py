@@ -235,8 +235,15 @@ async def gmail_status() -> dict[str, bool]:
 
 @router.get("/gmail/unread")
 async def gmail_unread(max_results: int = 5) -> dict[str, Any]:
-    messages = await GmailClient().list_unread(max_results=min(max_results, 10))
-    return {"unread": messages, "count": len(messages)}
+    # Not-connected is a normal dashboard state, not a server error:
+    # return an empty payload the Command Center can render honestly.
+    if not gmail_oauth().is_authorized():
+        return {"unread": [], "count": 0, "connected": False}
+    try:
+        messages = await GmailClient().list_unread(max_results=min(max_results, 10))
+    except Exception as exc:  # noqa: BLE001 - panel must degrade, not 500
+        return {"unread": [], "count": 0, "connected": True, "error": str(exc)}
+    return {"unread": messages, "count": len(messages), "connected": True}
 
 
 # --- Calendar ---
@@ -259,8 +266,13 @@ async def calendar_status() -> dict[str, bool]:
 
 @router.get("/calendar/today")
 async def calendar_today() -> dict[str, Any]:
-    events = await CalendarClient().today()
-    return {"events": events, "count": len(events)}
+    if not calendar_oauth().is_authorized():
+        return {"events": [], "count": 0, "connected": False}
+    try:
+        events = await CalendarClient().today()
+    except Exception as exc:  # noqa: BLE001 - panel must degrade, not 500
+        return {"events": [], "count": 0, "connected": True, "error": str(exc)}
+    return {"events": events, "count": len(events), "connected": True}
 
 
 # --- Dictation mode (say it, it types) ---
