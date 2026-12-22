@@ -11,14 +11,14 @@
   background: radial-gradient(42% 34% at 50% 66%, rgba(255,122,26,.16), transparent 72%);
 }
 .ml-orb-stage {
-  position: absolute; left: 50%; top: 59.5%; transform: translate(-50%, -50%);
-  width: min(66vh, 720px); height: min(66vh, 720px);
+  position: absolute; left: 50%; top: 56.5%; transform: translate(-50%, -50%);
+  width: min(60vh, 660px); height: min(60vh, 660px);
   border-radius: 50%; overflow: hidden;
   -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 71%);
   mask-image: radial-gradient(circle, #000 60%, transparent 71%);
 }
 .ml-horizon {
-  position: absolute; left: 50%; top: 68%; transform: translateX(-50%);
+  position: absolute; left: 50%; top: 64.5%; transform: translateX(-50%);
   width: min(64vw, 1100px); height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(255,170,90,.85), transparent);
   box-shadow: 0 0 26px 3px rgba(255,130,40,.45);
@@ -46,7 +46,7 @@
 
 /* command pill */
 .ml-command {
-  position: absolute; left: 50%; top: 73.5%; transform: translateX(-50%); z-index: 5;
+  position: absolute; left: 50%; top: 70.5%; transform: translateX(-50%); z-index: 5;
   display: flex; align-items: center; gap: 16px; width: min(680px, 58vw); padding: 13px 14px 13px 26px;
   border-radius: 999px; background: rgba(24,15,8,.55);
   border: 1px solid rgba(255,196,140,.26);
@@ -65,7 +65,7 @@
 .ml-arrow:hover { color: #ffe2bd; }
 
 /* stats */
-.ml-stats { position: absolute; left: 50%; top: 81.5%; transform: translateX(-50%); z-index: 4; display: flex; }
+.ml-stats { position: absolute; left: 50%; top: 78.5%; transform: translateX(-50%); z-index: 4; display: flex; }
 .ml-stat { width: 238px; padding: 0 34px; }
 .ml-stat + .ml-stat { border-left: 1px solid rgba(255,200,150,.14); }
 .ml-stat-label { font-size: 11px; letter-spacing: .3em; color: #c9ab7e; display: flex; gap: 10px; align-items: center; }
