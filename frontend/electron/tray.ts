@@ -8,7 +8,11 @@
  */
 import { app, Menu, Tray, nativeImage } from "electron";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { getSetting, setSetting } from "./app-settings.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export interface WakeWordControl {
   isEnabled: () => boolean;

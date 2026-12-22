@@ -295,7 +295,12 @@ app.whenReady().then(async () => {
   }
 
   // [elsyia-packaging] Tray icon + start-at-login, and the wake-word tray hook.
-  createTray({ onSummon: () => summonElsyia(false) });
+  try {
+    createTray({ onSummon: () => summonElsyia(false) });
+  } catch (err) {
+    // A tray failure must never block the main window from opening.
+    console.error(`[Elsyia] tray failed to start: ${err}`);
+  }
   registerWakeWordControl({
     isEnabled: () => wakeWordOn,
     setEnabled: (on: boolean) => void setWakeWordEnabled(on),
