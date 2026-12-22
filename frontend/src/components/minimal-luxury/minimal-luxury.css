@@ -65,7 +65,7 @@
 .ml-arrow:hover { color: #ffe2bd; }
 
 /* stats */
-.ml-stats { position: absolute; left: 50%; top: 78.5%; transform: translateX(-50%); z-index: 4; display: flex; }
+.ml-stats { position: absolute; left: 50%; top: 79.8%; transform: translateX(-50%); z-index: 4; display: flex; }
 .ml-stat { width: 238px; padding: 0 34px; }
 .ml-stat + .ml-stat { border-left: 1px solid rgba(255,200,150,.14); }
 .ml-stat-label { font-size: 11px; letter-spacing: .3em; color: #c9ab7e; display: flex; gap: 10px; align-items: center; }
